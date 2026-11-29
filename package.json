@@ -39,7 +39,7 @@
     ]
   },
   "dependencies": {
-    "@nuxt/fonts": "^1.2.1",
+    "@nuxt/fonts": "^1.2.2",
     "@types/three": "^0.182.0",
     "@vueuse/core": "^15.0.0",
     "@vueuse/nuxt": "^15.0.0",

@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@nuxt/fonts':
-        specifier: ^1.2.1
-        version: 1.2.1(@nuxt/schema@4.7.0)(lightningcss@1.33.0)
+        specifier: ^1.2.2
+        version: 1.2.2(@nuxt/schema@4.7.0)(lightningcss@1.33.0)
       '@types/three':
         specifier: ^0.182.0
         version: 0.182.0
@@ -1320,8 +1320,8 @@ packages:
       vite-plugin-inspect:
         optional: true
 
-  '@nuxt/fonts@1.2.1':
-    resolution: {integrity: sha512-M2wvQXI49qHnfg4dHO6v4LyMyGEEXvY4Ze1/5G4w/QDv62Ne9niZ38Tqq46gG/N3gM9BwApJnc7DrtkLHn2tsw==}
+  '@nuxt/fonts@1.2.2':
+    resolution: {integrity: sha512-0axCvfwtVpNuyY+vRU2lw8rLKR7lv2P/ykCNf8H7pSfbfjC8vBXCDYR333IrIIPW5SuVdzF7Lz0HNbqeCCYwaw==}
     peerDependencies:
       lightningcss: ^1.33.0
       subset-font: ^2.9.0
@@ -6987,7 +6987,7 @@ snapshots:
       - vue
       - webpack
 
-  '@nuxt/fonts@1.2.1(@nuxt/schema@4.7.0)(lightningcss@1.33.0)':
+  '@nuxt/fonts@1.2.2(@nuxt/schema@4.7.0)(lightningcss@1.33.0)':
     dependencies:
       '@nuxt/kit': 4.7.0(@nuxt/schema@4.7.0)(unplugin@3.7.0)
       defu: 6.1.7
