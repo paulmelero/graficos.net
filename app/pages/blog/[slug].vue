@@ -27,14 +27,11 @@ definePageMeta({
   layout: 'post',
 })
 
-defineRouteRules({
-  prerender: true,
-})
-
 const route = useRoute()
 
 // Post
 const { data: post } = await useAsyncData(
+  `blog-${route.path}`,
   () => {
     return queryCollection('blog')
       .where('path', '=', route.path)

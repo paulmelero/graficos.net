@@ -33,6 +33,7 @@ definePageMeta({
 const route = useRoute()
 
 const { data: drop } = await useAsyncData(
+  `newsletter-${route.path}`,
   () => {
     return queryCollection('newsletter')
       .where('path', '=', route.path)

@@ -55,6 +55,8 @@ export default defineNuxtConfig({
         }),
     prerender: {
       autoSubfolderIndex: false,
+      // Nitro 3 defaults to false; without it, wildcard route rules never reach dynamic pages.
+      crawlLinks: true,
       // Dumps are only used by static Content clients; this app queries D1 at runtime.
       ignore: ['/__nuxt_content/**'],
       routes: ['/feed', ...collectionCategories.map((category) => `/collections/${category.slug}`)],
@@ -77,6 +79,8 @@ export default defineNuxtConfig({
     '/contact': { prerender: true },
     '/newsletter': { prerender: true },
     '/newsletter/drops': { prerender: true },
+    '/opensource': { prerender: true },
+    '/opensource/**': { prerender: true },
     '/privacy': { prerender: true },
     '/slashes': { prerender: true },
     '/slashes/**': { prerender: true },

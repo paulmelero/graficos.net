@@ -60,6 +60,12 @@ dedupe-peer-dependents=false
 
 However, DevTools v4 logs `Nuxt DevTools only supports Vite mode, module is disabled` with Rsbuild. It is kept as a dependency but is not listed in `modules`, so it will only run after switching the builder back to Vite.
 
+## Prerendering
+
+Nitro 3 defaults `prerender.crawlLinks` to `false`, so wildcard route rules (`/blog/**`, `/slashes/**`, `/opensource/**`) only prerender their index pages. `nuxt.config.ts` sets it back to `true`.
+
+Nuxt 4.7 shares resolved async data during prerendering, keyed by the `useAsyncData` key. Dynamic pages must use a route-specific key (for example `` `blog-${route.path}` ``) or every route reuses the first route's data.
+
 ## Smoke tests
 
 `pnpm test:smoke` builds the app with the Node preset and checks:
@@ -71,7 +77,7 @@ However, DevTools v4 logs `Nuxt DevTools only supports Vite mode, module is disa
 - the 404 page
 - the Atom feed response type, XML structure, entries and article URLs
 
-Result: 17/17 passing.
+Result: 21/21 passing.
 
 ## Benchmark
 

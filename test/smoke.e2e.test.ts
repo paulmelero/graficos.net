@@ -1,6 +1,8 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { setup, url } from '@nuxt/test-utils/e2e'
+import { setup, url, useTestContext } from '@nuxt/test-utils/e2e'
 import { describe, expect, it } from 'vitest'
 
 await setup({
@@ -37,6 +39,20 @@ describe('smoke', () => {
 
     expect(response.status).toBe(200)
     expect(await response.text()).toContain('<!DOCTYPE html>')
+  })
+
+  // Guards `nitro.prerender.crawlLinks`: without it, wildcard route rules only emit the index pages.
+  it.each([
+    ['slashes/now', 'Now'],
+    ['opensource', 'Open Source Software Projects'],
+    ['opensource/graficos-net', 'graficos.net'],
+    ['blog/2026-01-13-what-is-a-senior-engineer', 'What is a Senior Engineer'],
+  ])('prerenders %s', (route, expected) => {
+    const context = useTestContext()
+    const outputDir = resolve(context.nuxt!.options.nitro.output.dir, 'public', `${route}.html`)
+
+    expect(existsSync(outputDir), `${route}.html should exist in the prerendered output`).toBe(true)
+    expect(readFileSync(outputDir, 'utf8')).toContain(expected)
   })
 
   it('renders a 404 page', async () => {
