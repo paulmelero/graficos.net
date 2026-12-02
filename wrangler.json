@@ -4,7 +4,13 @@
   "main": "./.output/server/index.mjs",
   "compatibility_date": "2025-07-20",
   "observability": {
-    "enabled": true
+    "logs": {
+      "enabled": false,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": false
+    }
   },
   "placement": {
     "mode": "smart"
