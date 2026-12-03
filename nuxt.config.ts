@@ -45,28 +45,31 @@ export default defineNuxtConfig({
 
   nitroLegacy: false,
 
+  // Every page is prerendered. Deploying the static output (wrangler.json) keeps
+  // unknown paths and missing chunks away from the bundled SSR app, which exceeded
+  // the Workers CPU limit when rendering 404s.
+  $production: {
+    nitro: {
+      preset: 'static',
+    },
+  },
+
+  $development: {
+    nitro: {
+      alias: {
+        'sqlite3.wasm': fileURLToPath(new URL('server/sqlite3-wasm.cjs', import.meta.url)),
+      },
+    },
+  },
+
   nitro: {
-    ...(process.env.NODE_ENV === 'production'
-      ? {}
-      : {
-          alias: {
-            'sqlite3.wasm': fileURLToPath(new URL('server/sqlite3-wasm.cjs', import.meta.url)),
-          },
-        }),
     prerender: {
       autoSubfolderIndex: false,
       // Nitro 3 defaults to false; without it, wildcard route rules never reach dynamic pages.
       crawlLinks: true,
-      // Dumps are only used by static Content clients; this app queries D1 at runtime.
+      // Dumps are only used by static Content clients; every page is prerendered.
       ignore: ['/__nuxt_content/**'],
       routes: ['/feed', ...collectionCategories.map((category) => `/collections/${category.slug}`)],
-    },
-    // Cloudflare's dev emulation runs the server in workerd, where some dev-only
-    // dependencies (TypeScript's inspector hook) cannot load.
-    preset: process.env.NODE_ENV === 'production' ? 'cloudflare_module' : undefined,
-    cloudflare: {
-      deployConfig: true,
-      nodeCompat: true,
     },
   },
 
@@ -97,7 +100,7 @@ export default defineNuxtConfig({
     ready: (nuxt) => {
       const template = nuxt.options.build.templates.find((t) => t.filename === 'content/components.ts')
       const getContents = template?.getContents
-      if (typeof getContents === 'function') {
+      if (template && typeof getContents === 'function') {
         template.getContents = async (context) => {
           const base = resolve(context.nuxt.options.buildDir, 'content')
           return (await getContents(context))
@@ -116,8 +119,7 @@ export default defineNuxtConfig({
     '@nuxtjs/color-mode',
     '@nuxt/fonts',
     '@vueuse/nuxt',
-    // Runs after @nuxt/content, whose Nitro hook installs the local SQLite adapter.
-    function contentCloudflareLocalAdapter(_options, nuxt) {
+    function nitroV2Compat(_options, nuxt) {
       nuxt.hook('nitro:config', (config) => {
         // @nuxtjs/color-mode still uses Nitro v2's externals.inline.
         const externals = (config as { externals?: { inline?: string[] } }).externals
@@ -129,19 +131,11 @@ export default defineNuxtConfig({
           delete (config as { externals?: unknown }).externals
           delete (nuxt.options.nitro as { externals?: unknown }).externals
         }
-
-        if (config.preset?.startsWith('cloudflare')) {
-          config.alias ||= {}
-          config.alias['#content/local-adapter'] = fileURLToPath(
-            new URL('server/content-local-adapter.stub.ts', import.meta.url)
-          )
-        }
       })
     },
   ],
 
   content: {
-    database: { bindingName: 'D1', type: 'd1' },
     build: {
       markdown: {
         highlight: {

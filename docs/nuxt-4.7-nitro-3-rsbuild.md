@@ -35,7 +35,6 @@ Migration notes for `graficos.net`.
 
 - **Dev server uses the Node preset.** Cloudflare's workerd dev emulation cannot load TypeScript's `node:inspector` import.
 - **`sqlite3.wasm` dev alias.** `server/sqlite3-wasm.cjs` gives the dev server a usable file URL for the client-only SQLite wasm import.
-- **Cloudflare local content adapter stub.** `server/content-local-adapter.stub.ts` uses `db0/connectors/better-sqlite3` only while prerendering. The worker uses D1 and never loads `node:fs`.
 - **Rsbuild content template patch.** Nuxt Content's virtual `components.ts` is parsed as JavaScript. The template contents are rewritten to remove the two `: string[]` annotations and to use absolute component import paths.
 - **pnpm hoisting and peers.** `.npmrc` hoists dependencies for Rsbuild and disables peer auto-install/dedupe, which deadlocks on the DevTools v4 graph.
 
@@ -66,6 +65,14 @@ Nitro 3 defaults `prerender.crawlLinks` to `false`, so wildcard route rules (`/b
 
 Nuxt 4.7 shares resolved async data during prerendering, keyed by the `useAsyncData` key. Dynamic pages must use a route-specific key (for example `` `blog-${route.path}` ``) or every route reuses the first route's data.
 
+## Deployment
+
+Production is fully prerendered. `$production.nitro.preset` is `static`, so `nuxt build` emits only `.output/public`. `wrangler.json` deploys that directory as an assets-only Worker: there is no `main` script, and `not_found_handling: "404-page"` serves `public/404.html` for unknown paths.
+
+This replaced the `cloudflare_module` worker, which was only invoked for paths without a matching asset. Those requests ran the bundled Nuxt SSR app; under Workers they hung or exceeded the CPU limit and returned 500/503. The worker never served a real page: HTML, `_payload.json` files and `/feed` are all prerendered assets, and D1 is only read while prerendering.
+
+Reintroduce `cloudflare_module`, a `main` entry and the `D1` binding only when a route must run at request time.
+
 ## Smoke tests
 
 `pnpm test:smoke` builds the app with the Node preset and checks:
@@ -77,7 +84,7 @@ Nuxt 4.7 shares resolved async data during prerendering, keyed by the `useAsyncD
 - the 404 page
 - the Atom feed response type, XML structure, entries and article URLs
 
-Result: 21/21 passing.
+Result: 22/22 passing.
 
 ## Benchmark
 

@@ -61,6 +61,14 @@ describe('smoke', () => {
     expect(response.status).toBe(404)
   })
 
+  it('ships the static 404 page used by Cloudflare assets', () => {
+    const context = useTestContext()
+    const page = resolve(context.nuxt!.options.nitro.output.dir, 'public', '404.html')
+
+    expect(existsSync(page), '404.html should be copied to the public output').toBe(true)
+    expect(readFileSync(page, 'utf8')).toContain('Page not found')
+  })
+
   it('serves the Atom feed', async () => {
     const response = await fetch(url('/feed'))
 
