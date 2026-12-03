@@ -69,6 +69,14 @@ describe('smoke', () => {
     expect(readFileSync(page, 'utf8')).toContain('Page not found')
   })
 
+  // Cloudflare answers prefetches to Worker routes with 503, so the hints must not be emitted.
+  it('omits deferred prefetch hints', () => {
+    const context = useTestContext()
+    const html = readFileSync(resolve(context.nuxt!.options.nitro.output.dir, 'public', 'index.html'), 'utf8')
+
+    expect(html).not.toContain('data-nuxt-prefetch')
+  })
+
   it('serves the Atom feed', async () => {
     const response = await fetch(url('/feed'))
 
