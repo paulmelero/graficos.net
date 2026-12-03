@@ -2,7 +2,8 @@
 // oxlint-disable-next-line typescript/triple-slash-reference -- path references have no import equivalent
 /// <reference path=".nuxt/nuxt.node.d.ts" />
 
-import { resolve } from 'node:path'
+import { statSync } from 'node:fs'
+import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { defineNuxtConfig } from 'nuxt/config'
@@ -12,6 +13,9 @@ import socialLinks from './app/config/social-links'
 
 const APP_NAME = 'graficos.net'
 const APP_URL = 'https://graficos.net' // do not end it in slash
+const MAX_PREFETCH_SIZE = 100 * 1024
+
+let clientDir = ''
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -96,17 +100,37 @@ export default defineNuxtConfig({
   },
 
   hooks: {
-    // Cloudflare refuses every prefetch request to a Worker route with a 503
-    // (`cf-speculation-refused`), so no chunk should emit a prefetch hint.
-    // If the site moves off Workers, re-enable specific chunks here.
-    'build:manifest': (manifest) => {
-      for (const chunk of Object.values(manifest)) {
-        chunk.prefetch = false
-      }
+    // Prefetch only low-weight chunks. Cloudflare refuses prefetch requests to Worker
+    // routes only while Speed Brain is enabled, so this is a bandwidth policy, not a fix.
+    'nitro:init': (nitro) => {
+      nitro.hooks.hook('prerender:generate', (route) => {
+        if (typeof route.contents !== 'string' || !route.contents.includes('data-nuxt-prefetch')) return
+
+        const publicDir = nitro.options.output.publicDir
+        route.contents = route.contents.replace(
+          /<template data-nuxt-prefetch>([\s\S]*?)<\/template>/g,
+          (_, links: string) => {
+            const kept = links.replace(/<link[^>]*href="([^"]+)"[^>]*>/g, (tag, href: string) => {
+              if (!href.startsWith('/_nuxt/')) return tag
+              const size = [publicDir, clientDir].reduce<number | undefined>((found, dir) => {
+                if (found !== undefined || !dir) return found
+                try {
+                  return statSync(join(dir, href)).size
+                } catch {
+                  return undefined
+                }
+              }, undefined)
+              return size === undefined || size <= MAX_PREFETCH_SIZE ? tag : ''
+            })
+            return kept ? `<template data-nuxt-prefetch>${kept}</template>` : ''
+          }
+        )
+      })
     },
 
     // Rsbuild parses @nuxt/content's virtual components template as JavaScript, so drop the only TS annotations.
     ready: (nuxt) => {
+      clientDir = join(nuxt.options.buildDir, 'dist/client')
       const template = nuxt.options.build.templates.find((t) => t.filename === 'content/components.ts')
       const getContents = template?.getContents
       if (template && typeof getContents === 'function') {

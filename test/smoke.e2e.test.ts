@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -69,12 +69,18 @@ describe('smoke', () => {
     expect(readFileSync(page, 'utf8')).toContain('Page not found')
   })
 
-  // Cloudflare answers prefetches to Worker routes with 503, so the hints must not be emitted.
-  it('omits deferred prefetch hints', () => {
+  // Cloudflare refuses prefetch requests to Worker routes while Speed Brain is on,
+  // so the prerender step caps hints to chunks of 100 KB or less.
+  it('prefetches only small chunks', () => {
     const context = useTestContext()
-    const html = readFileSync(resolve(context.nuxt!.options.nitro.output.dir, 'public', 'index.html'), 'utf8')
+    const publicDir = resolve(context.nuxt!.options.nitro.output.dir, 'public')
+    const html = readFileSync(resolve(publicDir, 'index.html'), 'utf8')
+    const links = [...html.matchAll(/<link rel="prefetch"[^>]*href="\/_nuxt\/([^"]+)"/g)].map((match) => match[1])
 
-    expect(html).not.toContain('data-nuxt-prefetch')
+    expect(links.length).toBeGreaterThan(0)
+    for (const file of links) {
+      expect(statSync(resolve(publicDir, '_nuxt', file)).size).toBeLessThanOrEqual(100 * 1024)
+    }
   })
 
   it('serves the Atom feed', async () => {
