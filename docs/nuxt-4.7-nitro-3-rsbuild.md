@@ -71,7 +71,7 @@ Production is fully prerendered. `$production.nitro.preset` is `static`, so `nux
 
 This replaced the `cloudflare_module` worker, which was only invoked for paths without a matching asset. Those requests ran the bundled Nuxt SSR app; under Workers they hung or exceeded the CPU limit and returned 500/503. The worker never served a real page: HTML, `_payload.json` files and `/feed` are all prerendered assets, and D1 is only read while prerendering.
 
-Nuxt's deferred `<link rel="prefetch">` hints are stripped in `render:html`. Cloudflare answers prefetch requests to Worker routes with an empty 503 (`cf-speculation-refused: prefetch refused: disabled for worker requests`), so they only polluted the browser console.
+Cloudflare answers prefetch requests to Worker routes with an empty 503 (`cf-speculation-refused: prefetch refused: disabled for worker requests`). The `build:manifest` hook sets `prefetch: false` on every chunk, so Nuxt emits no `<link rel="prefetch">` hints. This is per-chunk: re-enable selected chunks if the site ever stops running as a Worker.
 
 Reintroduce `cloudflare_module`, a `main` entry and the `D1` binding only when a route must run at request time.
 

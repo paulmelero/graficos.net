@@ -96,14 +96,13 @@ export default defineNuxtConfig({
   },
 
   hooks: {
-    // Cloudflare refuses prefetch requests to Worker routes with a 503 (`cf-speculation-refused`),
-    // so the deferred chunk prefetch hints only produce console noise.
-    'nitro:init': (nitro) => {
-      nitro.hooks.hook('prerender:generate', (route) => {
-        if (typeof route.contents === 'string') {
-          route.contents = route.contents.replace(/<template data-nuxt-prefetch>[\s\S]*?<\/template>/g, '')
-        }
-      })
+    // Cloudflare refuses every prefetch request to a Worker route with a 503
+    // (`cf-speculation-refused`), so no chunk should emit a prefetch hint.
+    // If the site moves off Workers, re-enable specific chunks here.
+    'build:manifest': (manifest) => {
+      for (const chunk of Object.values(manifest)) {
+        chunk.prefetch = false
+      }
     },
 
     // Rsbuild parses @nuxt/content's virtual components template as JavaScript, so drop the only TS annotations.
