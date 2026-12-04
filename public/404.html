@@ -1,50 +1,1179 @@
 <!doctype html>
+<!-- Served by Cloudflare's 404-page handling. Standalone on purpose: unknown paths can match
+     Nuxt's dynamic routes, so this page must not hydrate as one. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>Page not found - graficos.net</title>
+    <meta
+      name="description"
+      content="This page is missing from graficos.net. Start again from the home page or browse the blog."
+    />
+    <meta property="og:title" content="Page not found - graficos.net" />
+    <meta property="og:description" content="This page is missing from graficos.net." />
+    <meta property="og:url" content="https://graficos.net/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/montserrat-900-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Match nuxt-color-mode without booting the Nuxt app: the static 404 is served for
+      // paths that may also match dynamic Nuxt routes, so it must not hydrate as one.
+      ;(() => {
+        const key = 'nuxt-color-mode'
+        let preference = 'system'
+        try {
+          preference = localStorage.getItem(key) || 'system'
+        } catch {}
+        const dark =
+          preference === 'dark' || (preference !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        const root = document.documentElement
+        root.classList.add(dark ? 'dark' : 'light')
+        root.dataset.mode = preference
+        root.style.colorScheme = dark ? 'dark' : 'light'
+      })()
+    </script>
     <style>
+      @font-face {
+        font-family: 'Montserrat';
+        src: url('/fonts/montserrat-900-italic.woff2') format('woff2');
+        font-weight: 900;
+        font-style: italic;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'IBM Plex Mono';
+        src: url('/fonts/ibm-plex-mono-400.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'IBM Plex Sans';
+        src: url('/fonts/ibm-plex-sans.woff2') format('woff2');
+        font-weight: 400 700;
+        font-style: normal;
+        font-display: swap;
+      }
+
       :root {
-        color-scheme: light dark;
-        --fg: #1a1a1a;
-        --bg: #fdfcfb;
-        --accent: #0d6efd;
+        color-scheme: light;
+        --paper: #e4e4e7;
+        --panel: #fafafa;
+        --ink: #18181b;
+        --muted: #52525b;
+        --faint: #71717a;
+        --line: #a1a1aa;
+        --primary: oklch(0.71 0.2 53.96);
+        --number: #c2410c;
+        --accent: #c31b54;
+        --accent-hover: #b45309;
+        --button: #c31b54;
+        --button-hover: #a31646;
+        --button-ink: #fafafa;
+        --frame: oklab(0.67 0.29 -0.09);
+        --frame-wash: color-mix(in oklab, var(--frame) 12%, var(--panel));
+        --header-bg: #fafafa;
+        --focus: #c31b54;
+        --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'Roboto Mono', monospace;
+        --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --title: 'Montserrat', 'Arial Black', sans-serif;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --fg: #f5f5f5;
-          --bg: #171717;
-          --accent: #7aa7ff;
-        }
+
+      .dark {
+        color-scheme: dark;
+        --paper: #18181b;
+        --panel: #13131c;
+        --ink: #fafafa;
+        --muted: #a1a1aa;
+        --faint: #71717a;
+        --line: #3f3f46;
+        --number: oklch(0.71 0.2 53.96);
+        --accent: #d97706;
+        --accent-hover: #fdba74;
+        --button: #d97706;
+        --button-hover: #fdba74;
+        --button-ink: #18181b;
+        --frame: oklab(86% -0.12 0.07);
+        --frame-wash: color-mix(in oklab, var(--frame) 8%, var(--panel));
+        --header-bg: #13131c;
+        --focus: #fdba74;
       }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
-        display: grid;
-        min-height: 100vh;
         margin: 0;
-        place-items: center;
-        background: var(--bg);
-        color: var(--fg);
-        font-family: 'IBM Plex Sans', system-ui, sans-serif;
+        overflow-x: clip;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--mono);
+        font-size: 1rem;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
       }
-      h1 {
-        margin: 0 0 0.75rem;
-        font-size: 2.25rem;
+
+      body:has(.menu[open]) {
+        overflow: hidden;
       }
+
       a {
         color: var(--accent);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 2px;
       }
-      main {
-        padding: 2rem;
+
+      a:hover {
+        color: var(--accent-hover);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 3px;
+      }
+
+      ::selection {
+        background: var(--primary);
+        color: var(--ink);
+      }
+
+      .sprite {
+        position: absolute;
+        width: 0;
+        height: 0;
+        overflow: hidden;
+      }
+
+      .icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        flex: 0 0 auto;
+        fill: currentColor;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip {
+        position: fixed;
+        top: 0;
+        left: 1rem;
+        z-index: 100;
+        translate: 0 -120%;
+        background: var(--panel);
+        color: var(--ink);
+        padding: 0.75rem 1rem;
+        font-family: var(--sans);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .skip:focus {
+        translate: 0 0;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 4rem;
+        padding: 0 1.5rem;
+        background: var(--header-bg);
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        flex: 0 0 auto;
+        color: var(--ink);
+      }
+
+      .logo:hover {
+        color: var(--accent);
+      }
+
+      .logo svg {
+        height: 2rem;
+        width: auto;
+        opacity: 0.85;
+      }
+
+      .site-nav {
+        display: none;
+      }
+
+      .site-nav ul,
+      .socials,
+      .menu__links,
+      .footer-cols ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .header-tools {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .socials {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .socials a {
+        display: inline-flex;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .socials a:hover {
+        color: var(--accent);
+      }
+
+      .theme-switch {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.25rem;
+        border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--ink) 5%, transparent);
+      }
+
+      .theme-switch::before {
+        content: '';
+        position: absolute;
+        top: 0.25rem;
+        left: 0.25rem;
+        width: 2.25rem;
+        height: 2.25rem;
+        border: 1px solid color-mix(in srgb, var(--primary) 60%, transparent);
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--primary) 10%, transparent);
+        transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        translate: 2.5rem 0;
+      }
+
+      html[data-mode='dark'] .theme-switch::before {
+        translate: 0 0;
+      }
+
+      html[data-mode='system'] .theme-switch::before {
+        translate: 5rem 0;
+      }
+
+      .theme-switch button {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        padding: 0;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--faint);
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+
+      .theme-switch button:hover,
+      .theme-switch button[aria-pressed='true'] {
+        color: var(--number);
+      }
+
+      .theme-switch .icon {
+        width: 1.375rem;
+        height: 1.375rem;
+      }
+
+      .header-tools > .socials,
+      .header-tools > .theme-switch {
+        display: none;
+      }
+
+      .menu {
+        display: block;
+      }
+
+      .menu__button {
+        position: relative;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        cursor: pointer;
+        list-style: none;
+        color: var(--accent);
+      }
+
+      .menu__button::-webkit-details-marker {
+        display: none;
+      }
+
+      .menu__button::marker {
+        content: '';
+      }
+
+      .menu__bars {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        width: 1.5rem;
+      }
+
+      .menu__bars span {
+        display: block;
+        height: 2px;
+        width: 100%;
+        border-radius: 999px;
+        background: currentColor;
+        transition:
+          transform 0.3s ease,
+          opacity 0.3s ease;
+      }
+
+      .menu[open] .menu__bars span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+
+      .menu[open] .menu__bars span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu[open] .menu__bars span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+
+      .menu__panel {
+        position: fixed;
+        inset: 4rem 0 0;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 2rem;
+        overflow: auto;
+        padding: 2rem 1.5rem;
+        background: var(--panel);
+      }
+
+      .menu__links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+      }
+
+      .menu__links a {
+        color: var(--ink);
+        font-size: 1.5rem;
+        text-decoration: none;
+      }
+
+      .menu__links a:hover {
+        color: var(--accent);
+      }
+
+      .menu__tools {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .main {
+        position: relative;
+        isolation: isolate;
+        padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(3rem, 7vw, 5rem);
+      }
+
+      .main::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: url('/images/bgs/curves.svg') no-repeat;
+        background-size: 100vw;
+        background-position: 80vw -30vw;
+        pointer-events: none;
+      }
+
+      .dark .main::before {
+        opacity: 0.1;
+      }
+
+      .wrap {
+        position: relative;
+        z-index: 1;
+        width: min(100% - 3rem, 80rem);
+        margin-inline: auto;
+      }
+
+      .specimen {
+        border: 1px dashed var(--frame);
+        background: var(--frame-wash);
+      }
+
+      .specimen__meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 1.25rem 0;
+        color: var(--muted);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+      }
+
+      .specimen__body {
+        display: grid;
+        gap: 1.5rem;
+        align-items: end;
+        padding: 0.5rem 1.25rem 1.75rem;
+      }
+
+      .specimen__number {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding-left: 0.04em;
+        color: var(--number);
+        font-family: var(--title);
+        font-size: clamp(7rem, 21vw, 16rem);
+        font-weight: 900;
+        font-style: italic;
+        line-height: 0.78;
+        letter-spacing: -0.07em;
+        user-select: none;
+      }
+
+      .specimen__zero {
+        display: inline-block;
+        width: 0.56em;
+        height: 0.74em;
+        margin: 0 0.015em;
+        transform: translateX(0.05em) translateY(0.02em) skewX(-8deg);
+      }
+
+      .specimen__zero svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .specimen__message h1 {
+        margin: 0 0 0.75rem;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 400;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+
+      .specimen__message p {
+        max-width: 42ch;
+        margin: 0 0 1rem;
+        color: var(--muted);
+      }
+
+      .request {
+        font-size: 0.8125rem;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+
+      .request code {
+        padding: 0.1em 0.35em;
+        border-radius: 0.2rem;
+        background: color-mix(in srgb, var(--ink) 7%, transparent);
+        color: var(--ink);
+        font-family: inherit;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.7rem 1.5rem;
+        border-radius: 0.25rem;
+        background: var(--button);
+        color: var(--button-ink);
+        font-family: var(--sans);
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          background-color 0.15s,
+          color 0.15s;
+      }
+
+      .button:hover {
+        background: var(--button-hover);
+        color: var(--button-ink);
+      }
+
+      .link {
+        font-family: var(--sans);
+        font-size: 0.9375rem;
+      }
+
+      .report {
+        margin-top: 1.25rem !important;
+        margin-bottom: 0 !important;
+        font-size: 0.8125rem;
+        color: var(--muted);
+      }
+
+      .hatch {
+        height: 1.5em;
+        border-top: 1px dashed var(--frame);
+        background-image: repeating-linear-gradient(
+          315deg,
+          var(--frame) 0,
+          var(--frame) 1px,
+          transparent 0,
+          transparent 50%
+        );
+        background-size: 10px 10px;
+        opacity: 0.55;
+      }
+
+      .site-footer {
+        background: var(--panel);
+        color: var(--ink);
+      }
+
+      .footer-inner {
+        display: grid;
+        gap: 2.5rem;
+        width: min(100% - 3rem, 80rem);
+        margin-inline: auto;
+        padding: 3rem 0 4rem;
+      }
+
+      .footer-mark {
+        display: none;
+      }
+
+      .footer-mark svg {
+        width: 4rem;
+        height: 4rem;
+      }
+
+      .footer-id {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
         text-align: center;
       }
+
+      .footer-id img {
+        display: block;
+        width: 4rem;
+        height: auto;
+      }
+
+      .footer-name {
+        margin: 0;
+        font-size: 1.25rem;
+        line-height: 1.2;
+      }
+
+      .footer-tagline {
+        margin: 0.15rem 0 1rem;
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+
+      .dark .footer-tagline {
+        color: var(--primary);
+      }
+
+      .footer-cols {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .footer-cols h2 {
+        margin: 0 0 1rem;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .footer-cols ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .footer-cols a {
+        font-family: var(--sans);
+        font-size: 0.9375rem;
+      }
+
+      @media (min-width: 40rem) {
+        .site-header {
+          padding: 0 2rem;
+        }
+
+        .site-nav {
+          display: block;
+          flex: 1;
+        }
+
+        .site-nav ul {
+          display: flex;
+          justify-content: flex-start;
+          gap: 1rem;
+        }
+
+        .site-nav a {
+          color: var(--ink);
+          font-family: var(--sans);
+          font-size: 0.875rem;
+          text-decoration: none;
+        }
+
+        .site-nav a:hover {
+          color: var(--accent);
+        }
+
+        .header-tools > .socials,
+        .header-tools > .theme-switch {
+          display: flex;
+        }
+
+        .menu {
+          display: none;
+        }
+
+        body:has(.menu[open]) {
+          overflow: auto;
+        }
+
+        .footer-cols {
+          flex-direction: row;
+          justify-content: center;
+          gap: 3rem;
+        }
+
+        .footer-cols ul {
+          align-items: flex-start;
+        }
+      }
+
+      @media (min-width: 48rem) {
+        .main::before {
+          background-position: 85vw -9vw;
+          background-size: 40vw;
+        }
+      }
+
+      @media (min-width: 56.25rem) {
+        .specimen__body {
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+          gap: 3rem;
+          padding: 1.25rem 2.5rem 2.5rem;
+        }
+
+        .specimen__meta {
+          padding: 1rem 2.5rem 0;
+        }
+      }
+
+      @media (min-width: 64rem) {
+        .footer-inner {
+          grid-template-columns: auto 1fr auto;
+          align-items: center;
+          gap: 2rem;
+          min-height: 36vh;
+          padding: 3rem 0;
+        }
+
+        .footer-mark {
+          display: block;
+        }
+
+        .footer-id {
+          flex-direction: row;
+          justify-content: center;
+          gap: 1.25rem;
+          text-align: left;
+        }
+
+        .footer-id img {
+          width: 6rem;
+        }
+
+        .footer-cols {
+          align-items: flex-start;
+          justify-content: flex-start;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
     </style>
+    <noscript>
+      <style>
+        .theme-switch {
+          display: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
-    <main>
-      <h1>Page not found</h1>
-      <p><a href="/">Go to home</a></p>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-mu" viewBox="84.9375 174.1367 98.6758 98.6797">
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M 158.777344 272.816406 L 109.773438 272.816406 C 96.113281 272.816406 84.9375 261.636719 84.9375 247.980469 L 84.9375 198.972656 C 84.9375 185.3125 96.113281 174.136719 109.773438 174.136719 L 158.777344 174.136719 C 172.4375 174.136719 183.613281 185.3125 183.613281 198.972656 L 183.613281 247.980469 C 183.613281 261.636719 172.4375 272.816406 158.777344 272.816406 Z M 141.265625 220.113281 L 141.265625 236.507812 L 131.394531 238.246094 L 131.394531 220.113281 C 131.394531 218.65625 130.210938 217.46875 128.75 217.46875 C 127.292969 217.46875 126.109375 218.65625 126.109375 220.113281 L 126.109375 239.179688 L 116.242188 240.917969 L 116.242188 222.710938 C 116.242188 221.253906 115.054688 220.066406 113.597656 220.066406 C 112.140625 220.066406 110.957031 221.253906 110.957031 222.710938 L 110.957031 241.851562 L 101.085938 243.59375 L 101.085938 222.710938 C 101.085938 217.71875 104.019531 213.40625 108.253906 211.398438 C 109.875 210.628906 111.6875 210.199219 113.597656 210.199219 C 113.988281 210.199219 114.375 210.214844 114.757812 210.25 C 116.464844 210.410156 118.074219 210.910156 119.511719 211.6875 C 120.675781 210.414062 122.089844 209.386719 123.683594 208.675781 C 125.230469 207.988281 126.949219 207.601562 128.75 207.601562 C 129.039062 207.601562 129.324219 207.613281 129.605469 207.632812 C 136.105469 208.070312 141.265625 213.503906 141.265625 220.113281 M 167.53125 200.945312 L 167.53125 221.691406 C 167.53125 226.875 164.363281 231.332031 159.855469 233.230469 C 158.367188 233.855469 156.734375 234.203125 155.019531 234.203125 C 154.820312 234.203125 154.625 234.199219 154.429688 234.1875 L 154.421875 234.1875 C 147.800781 233.875 142.507812 228.386719 142.507812 221.691406 L 142.507812 205.359375 L 152.375 203.617188 L 152.375 221.691406 C 152.375 223.148438 153.5625 224.335938 155.019531 224.335938 C 156.476562 224.335938 157.664062 223.148438 157.664062 221.691406 L 157.664062 202.683594 Z M 167.53125 200.945312"
+        />
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M12.026 2c-5.509 0-9.974 4.465-9.974 9.974c0 4.406 2.857 8.145 6.821 9.465c.499.09.679-.217.679-.481c0-.237-.008-.865-.011-1.696c-2.775.602-3.361-1.338-3.361-1.338c-.452-1.152-1.107-1.459-1.107-1.459c-.905-.619.069-.605.069-.605c1.002.07 1.527 1.028 1.527 1.028c.89 1.524 2.336 1.084 2.902.829c.091-.645.351-1.085.635-1.334c-2.214-.251-4.542-1.107-4.542-4.93c0-1.087.389-1.979 1.024-2.675c-.101-.253-.446-1.268.099-2.64c0 0 .837-.269 2.742 1.021a9.582 9.582 0 0 1 2.496-.336a9.554 9.554 0 0 1 2.496.336c1.906-1.291 2.742-1.021 2.742-1.021c.545 1.372.203 2.387.099 2.64c.64.696 1.024 1.587 1.024 2.675c0 3.833-2.33 4.675-4.552 4.922c.355.308.675.916.675 1.846c0 1.334-.012 2.41-.012 2.737c0 .267.178.577.687.479C19.146 20.115 22 16.379 22 11.974C22 6.465 17.535 2 12.026 2"
+        />
+      </symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24">
+        <circle cx="4.983" cy="5.009" r="2.188" />
+        <path
+          d="M9.237 8.855v12.139h3.769v-6.003c0-1.584.298-3.118 2.262-3.118c1.937 0 1.961 1.811 1.961 3.218v5.904H21v-6.657c0-3.27-.704-5.783-4.526-5.783c-1.835 0-3.065 1.007-3.568 1.96h-.051v-1.66zm-6.142 0H6.87v12.139H3.095z"
+        />
+      </symbol>
+      <symbol id="i-rss" viewBox="0 0 24 24">
+        <path d="M5 4a15 15 0 0 1 15 15h-3A12 12 0 0 0 5 7V4Z" />
+        <circle cx="5" cy="19" r="2" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M12.1 3a8.9 8.9 0 1 0 8.9 9.1A7 7 0 0 1 12.1 3Z" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"
+        />
+      </symbol>
+      <symbol
+        id="i-system"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="3" y="4" width="18" height="13" rx="2" />
+        <path d="M8 21h8M12 17v4" />
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <a class="logo" href="/" aria-label="Go to Home Page">
+        <svg viewBox="0 0 747 229" role="img" aria-label="graficos.net">
+          <title>graficos.net</title>
+          <g fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" opacity="0.85">
+            <path
+              d="M137.402 126.257c-5.854 3.744-40.681 8.562-58.311 12.112-12.865 2.591 3.217-6.986 6.133-8.625 8.934-5.021 18.224-9.419 27.813-13.042 16.839-6.361 36.395-6.494 52.391-14.304 7.544-3.684 14.187-8.879 21.432-13.076 7.685-4.451 3.898-11.053 9.903-16.542 15.061-13.766 45.666-18.711 87.467 23.09 13.525 13.525-16.68 23.309-28.284 28.799-11.158 5.28 20.179 26.988 28.674 24.987-6.261-5.375-7.381-4.478-1.429-9.953 4.852-4.463 4.829-13.422 6.02-19.371 2.56-12.788 3.524-36.992 14.751-45.429 5.015-3.768 12.283-8.68 18.433-10.224 5.245-1.316 18.148 54.752 24.843 53.153 8.876-2.119 3.547-14.436 2.551-21.311-1.36-9.39-2.9-18.757-4.835-28.047-1.481-7.112-1.92-16.693-9.099-20.594-3.241-1.763-10.825-5.258-7.905-10.17 3.106-5.225 10.778-10.702 17.037-8.986 4.774 1.309 15.583 2.945 19.468 5.59 7.078 4.819 15.402 6.626 23.867 6.524 6.094-.073 15.725-3.728 21.303-.823-5.443 4.872-14.294 6.313-21.175 8.607-4.019 1.34-17.679 2.936-18.567 8.324-1.229 7.459 3.153 18.716 4.617 26.12 1.413 7.146 2.411 13.604 11.195 11.713 6.042-1.302 33.256-15.249 34.09-4.793.689 8.637 11.971 44.692 11.901 53.189-.054 6.634-14.389 12.376-19.255 15.104-7.239 4.059-9.006-11.073-10.031-15.069-2.246-8.76-4.273-17.586-6.269-26.405-1.877-8.294-2.1-15.982-12.022-10.157-7.203 4.229 16.365 58.813 19.462 67.843 3.023 8.814 8.283 16.194-.08 22.946-3.042 2.456-13.396 12.778-17.375 7.483-4.796-6.384-6.533-17.643-9.144-25.159-6.456-18.584-14.526-37.298-19.443-56.34-1.696-6.566-10.064-2.417-10.6 2.796-.765 7.442 6.133 14.053 6.26 21.253.101 5.727-12.083 11.575-16.202 14.239-8.449 5.468-10.812-10.108-12.552-15.502-2.432-7.534-3.625-10.504-11.8-7.405-5.033 1.907-5.007 4.968-4.767 9.938.294 6.091 3.939 16.494-2.361 20.517-8.001 5.111-15.64 13.355-25.655 8.246-15.886-8.107-60.764-39.894-65.826-38.449-3.842 1.098-6.989 13.042-11.551 16.249-3.258 2.291-10.849 8.584-14.835 8.508-6.053-.117 6.902-69.644-.663-66.826s-22.727 16.723-31.261 27.132c-9.751 11.894-24.549 19.92-37.876 27.143-24.269 13.151-69.174 22.098-84.126-9.241-12.32-25.82 10.26-62.691 28.132-80.453 11.794-11.721 26.419-19.87 42.077-25.343 12.379-4.328 36.684-9.604 45.99 4.04 3.845 5.638-12.869 9.186-15.905 10.092-8.581 2.561-9.138-1.261-15.915-5.289-14.822-8.809-30.946 3.842-40.699 14.605-15.951 17.604-35.734 55.349-15.98 76.65 9.629 10.383 25.321 13.482 38.919 12.863 17.998-.819 37.788-23.387 37.069-22.927zM231.5 84.375c-16 0-11.324 17.585-3.639 25.27s29.253.01 33.066-3.802S244.25 84.375 231.5 84.375zm81.278 27.036c-3.29.433-6.332 15.576-.854 16.149 9.122.96 2.096-12.421.854-16.149-.653.086 1.324 3.974 0 0zM586.443 61.542c-3.658 3.047-17.015 10.743-16.215 16.274.501 3.464 4.521 6.857 6.063 9.946 2.267 4.538 3.38 9.547 3.358 14.614-.063 14.809-7.75 29.071-19.545 37.809-11.093 8.218-29.085 19.553-43.457 15.976-15.241-3.793-17.782-21.208-23.067-33.408-2.399-5.539-32.097 16.588-38.122 18.353-25.096 7.353-27.718-61.229-1.388-68.869 6.053-1.756 35.809-12.256 28.981 5.74-2.056 5.42-11.52 7.796-16.473 9.024-8.188 2.03-7.666 14.312-7.386 20.798.169 3.925 1.28 18.371 7.771 17.757 5.891-.556 31.28-27.925 30.269-32.083-1.737-7.156 9.549-9.343 14.276-11.111 15.591-5.831 34.405-4.561 47.652-14.262 14.81-10.846 28.798-23.6 45.61-31.342 28.98-13.345 69.721-16.013 94.817 6.429 17.058 15.253 19.122 31.994 21.696 53.561 1.545 12.938-7.841 13.088-18.557 15.931-10.109 2.681-9.858-8.54-13.623-14.852-4.521-7.581-11.84-12.757-19.52-16.787-6.178-3.242-17.393-9.825-24.536-8.896-7.896 1.027-15.635 13.269-18.783 19.711-4.66 9.537-4.237 20.18.144 29.734 8.247 17.986 25.551 31.597 30.146 51.376 5.268 22.677-21.66 32.445-39.715 34.507-14.268 1.629-44.409-13.993-46.368-29.677-2.194-17.562 18.9-26.678 33.325-26.05-2.391 8.552-8.927 17.88-5.206 26.923 3.152 7.661 17.021 18.098 25.551 17.73 16.046-.691 3.378-24.748-.208-29.998-7.694-11.264-17.192-21.568-22.953-34.026-9.898-21.407-.298-44.484 17.818-58.598 10.354-8.067 24.982-12.642 34.864-12.443s22.044 6.212 34 6.92c-2.344-13.597-27.647-25.753-53.333-24.587-21.027.955-42.875 13.702-47.886 17.876zm-71.377 46.621c1.403 12 3.41 26.678 14.634 33.756 13.256 8.359 23.112-12.245 24.521-22.516.966-7.047-.833-31.648-12.923-26.914-10.298 4.035-25.186 2.934-26.232 15.674.346 2.956.694-8.446 0 0z"
+            />
+            <path d="M417.174 68.704c1.107 12.753-9.287 13.193-18.707 12.308-1.407-.133 18.038-19.943 18.707-12.308z" />
+          </g>
+        </svg>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/collections">Collections</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <ul class="socials" aria-label="Social links">
+          <li>
+            <a href="https://mu.social/profile/paulmelero.com" title="Mu" rel="me noopener noreferrer" target="_blank">
+              <svg class="icon" aria-hidden="true"><use href="#i-mu"></use></svg>
+              <span class="sr-only">Mu</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/paulmelero/" title="GitHub" rel="me noopener noreferrer" target="_blank">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+              <span class="sr-only">GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/paulmelero/"
+              title="LinkedIn"
+              rel="me noopener noreferrer"
+              target="_blank"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
+              <span class="sr-only">LinkedIn</span>
+            </a>
+          </li>
+          <li>
+            <a href="/feed" title="Go to Atom feed URL">
+              <svg class="icon" aria-hidden="true"><use href="#i-rss"></use></svg>
+              <span class="sr-only">Atom feed</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="theme-switch" role="group" aria-label="Toggle color theme">
+          <button type="button" data-set-mode="dark" aria-label="Switch to dark mode" aria-pressed="false">
+            <svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>
+          </button>
+          <button type="button" data-set-mode="light" aria-label="Switch to light mode" aria-pressed="false">
+            <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+          </button>
+          <button type="button" data-set-mode="system" aria-label="Switch to system mode" aria-pressed="false">
+            <svg class="icon" aria-hidden="true"><use href="#i-system"></use></svg>
+          </button>
+        </div>
+
+        <details class="menu">
+          <summary class="menu__button" aria-label="Menu">
+            <span class="menu__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          </summary>
+          <div class="menu__panel">
+            <nav aria-label="Mobile navigation">
+              <ul class="menu__links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/collections">Collections</a></li>
+                <li><a href="/contact">Contact</a></li>
+                <li><a href="/slashes">Slash Pages</a></li>
+                <li><a href="/opensource">Open Source</a></li>
+              </ul>
+            </nav>
+            <div class="menu__tools">
+              <ul class="socials" aria-label="Social links">
+                <li>
+                  <a
+                    href="https://mu.social/profile/paulmelero.com"
+                    title="Mu"
+                    rel="me noopener noreferrer"
+                    target="_blank"
+                  >
+                    <svg class="icon" aria-hidden="true"><use href="#i-mu"></use></svg>
+                    <span class="sr-only">Mu</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/paulmelero/" title="GitHub" rel="me noopener noreferrer" target="_blank">
+                    <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                    <span class="sr-only">GitHub</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/paulmelero/"
+                    title="LinkedIn"
+                    rel="me noopener noreferrer"
+                    target="_blank"
+                  >
+                    <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
+                    <span class="sr-only">LinkedIn</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/feed" title="Go to Atom feed URL">
+                    <svg class="icon" aria-hidden="true"><use href="#i-rss"></use></svg>
+                    <span class="sr-only">Atom feed</span>
+                  </a>
+                </li>
+              </ul>
+              <div class="theme-switch" role="group" aria-label="Toggle color theme">
+                <button type="button" data-set-mode="dark" aria-label="Switch to dark mode" aria-pressed="false">
+                  <svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>
+                </button>
+                <button type="button" data-set-mode="light" aria-label="Switch to light mode" aria-pressed="false">
+                  <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+                </button>
+                <button type="button" data-set-mode="system" aria-label="Switch to system mode" aria-pressed="false">
+                  <svg class="icon" aria-hidden="true"><use href="#i-system"></use></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <main id="main" class="main">
+      <div class="wrap">
+        <section class="specimen" aria-labelledby="not-found-title">
+          <div class="specimen__meta">
+            <span>HTTP 404</span>
+            <span>graficos.net</span>
+          </div>
+
+          <div class="specimen__body">
+            <div class="specimen__number" aria-hidden="true">
+              <span>4</span>
+              <span class="specimen__zero">
+                <svg viewBox="0 0 100 140">
+                  <ellipse
+                    cx="50"
+                    cy="70"
+                    rx="44"
+                    ry="64"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="11"
+                    stroke-dasharray="9 30"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span>4</span>
+            </div>
+
+            <div class="specimen__message">
+              <h1 id="not-found-title">This page is missing.</h1>
+              <p>
+                The link may be broken, or the page may have moved. Start again from the home page, or browse the blog
+                for something else.
+              </p>
+              <p class="request" id="request" hidden>You asked for <code id="request-path"></code></p>
+              <div class="actions">
+                <a class="button" href="/">Go to the home page</a>
+                <a class="link" href="/blog">Browse the blog</a>
+              </div>
+              <p class="report">
+                If a link on this site sent you here, <a href="/contact">tell me</a> so I can fix it.
+              </p>
+            </div>
+          </div>
+
+          <div class="hatch" aria-hidden="true"></div>
+        </section>
+      </div>
     </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-mark" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+            <pattern
+              id="pattern-checkers-footer"
+              x="0"
+              y="0"
+              width="100%"
+              height="1em"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(45)"
+              fill="var(--frame)"
+            >
+              <line x1="0" y1="8" x2="100%" y2="8" stroke="var(--frame)" stroke-dasharray="8 4" />
+            </pattern>
+            <polygon
+              stroke="var(--frame)"
+              stroke-width="2"
+              stroke-dasharray="4 4"
+              points="98,2 98,98 2,98"
+              fill="url(#pattern-checkers-footer)"
+            />
+          </svg>
+        </div>
+
+        <div class="footer-id">
+          <img
+            src="/images/sticker-404.webp"
+            width="192"
+            height="238"
+            alt="Colourful explosion around a smiling man"
+            decoding="async"
+          />
+          <div>
+            <p class="footer-name">Paul Melero</p>
+            <p class="footer-tagline">human | engineer</p>
+            <ul class="socials" aria-label="Social links">
+              <li>
+                <a
+                  href="https://mu.social/profile/paulmelero.com"
+                  title="Mu"
+                  rel="me noopener noreferrer"
+                  target="_blank"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-mu"></use></svg>
+                  <span class="sr-only">Mu</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/paulmelero/" title="GitHub" rel="me noopener noreferrer" target="_blank">
+                  <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                  <span class="sr-only">GitHub</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/paulmelero/"
+                  title="LinkedIn"
+                  rel="me noopener noreferrer"
+                  target="_blank"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
+                  <span class="sr-only">LinkedIn</span>
+                </a>
+              </li>
+              <li>
+                <a href="/feed" title="Go to Atom feed URL">
+                  <svg class="icon" aria-hidden="true"><use href="#i-rss"></use></svg>
+                  <span class="sr-only">Atom feed</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-cols">
+          <nav aria-labelledby="footer-navigation-heading">
+            <h2 id="footer-navigation-heading">Navigation</h2>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/contact">Contact</a></li>
+              <li><a href="/privacy">Privacy</a></li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="footer-sharing-heading">
+            <h2 id="footer-sharing-heading">Sharing</h2>
+            <ul>
+              <li><a href="/blog">Blog</a></li>
+              <li><a href="/collections">Collections</a></li>
+              <li><a href="/slashes">Slash Pages</a></li>
+              <li><a href="/opensource">Open Source</a></li>
+              <li><a href="/newsletter">GRAFICOZZ</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      ;(() => {
+        const key = 'nuxt-color-mode'
+        const root = document.documentElement
+        const buttons = document.querySelectorAll('[data-set-mode]')
+
+        const syncButtons = () => {
+          for (const button of buttons) {
+            button.setAttribute('aria-pressed', String(button.dataset.setMode === root.dataset.mode))
+          }
+        }
+
+        const apply = (preference) => {
+          const dark =
+            preference === 'dark' ||
+            (preference === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          root.classList.toggle('dark', dark)
+          root.classList.toggle('light', !dark)
+          root.dataset.mode = preference
+          root.style.colorScheme = dark ? 'dark' : 'light'
+          syncButtons()
+        }
+
+        syncButtons()
+
+        document.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-set-mode]')
+          if (!button) return
+          const preference = button.dataset.setMode
+          try {
+            localStorage.setItem(key, preference)
+          } catch {}
+          apply(preference)
+        })
+
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+          if (root.dataset.mode === 'system') apply('system')
+        })
+
+        const menu = document.querySelector('.menu')
+        const menuButton = menu?.querySelector('.menu__button')
+        if (menu && menuButton) {
+          menu.addEventListener('toggle', () => {
+            menuButton.setAttribute('aria-label', menu.open ? 'Close menu' : 'Open menu')
+          })
+          document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || !menu.open) return
+            menu.open = false
+            menuButton.focus()
+          })
+        }
+
+        const request = document.getElementById('request')
+        const requestPath = document.getElementById('request-path')
+        if (request && requestPath) {
+          requestPath.textContent = window.location.pathname + window.location.search
+          request.hidden = false
+        }
+      })()
+    </script>
   </body>
 </html>
