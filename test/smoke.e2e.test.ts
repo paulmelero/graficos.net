@@ -69,8 +69,8 @@ describe('smoke', () => {
     expect(readFileSync(page, 'utf8')).toContain('Page not found')
   })
 
-  // Cloudflare refuses prefetch requests to Worker routes while Speed Brain is on,
-  // so the prerender step caps hints to chunks of 100 KB or less.
+  // Keep idle prefetch bandwidth low. If Speed Brain is enabled again, Cloudflare
+  // refuses every prefetch to a Worker route, so the cap would have to be zero.
   it('prefetches only small chunks', () => {
     const context = useTestContext()
     const publicDir = resolve(context.nuxt!.options.nitro.output.dir, 'public')
