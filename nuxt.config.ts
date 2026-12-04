@@ -42,7 +42,6 @@ export default defineNuxtConfig({
   experimental: {
     inlineRouteRules: true,
     clientNodeCompat: true,
-    inlineSSRStyles: false,
     staticRoutes: true,
     viteEnvironmentApi: true,
   },

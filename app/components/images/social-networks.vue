@@ -33,7 +33,8 @@
 <script lang="ts" setup>
 import { h } from 'vue'
 
-import IconBsky from './icons/bluesky.vue'
+// import IconBsky from './icons/bluesky.vue'
+import IconMuSocial from './icons/musocial.vue'
 import IconGithub from './icons/github.vue'
 import IconLinkedin from './icons/linkedin.vue'
 
@@ -55,10 +56,10 @@ const publicConfig = useRuntimeConfig().public
 const socialNetworks = computed(() => {
   return [
     {
-      name: 'Bluesky',
+      name: 'Mu',
       kind: 'social',
-      link: publicConfig.socialLinks.bsky.link,
-      iconFile: IconBsky,
+      link: publicConfig.socialLinks.mu.link,
+      iconFile: IconMuSocial,
     },
     {
       name: 'GitHub',

@@ -3,9 +3,9 @@ export default {
     name: 'paulmelero',
     link: 'https://github.com/paulmelero/',
   },
-  bsky: {
-    name: '@gnet.click',
-    link: 'https://bsky.app/profile/gnet.click',
+  mu: {
+    name: 'paulmelero.com',
+    link: 'https://mu.social/profile/paulmelero.com',
   },
   linkedin: {
     name: 'Paul Melero',
