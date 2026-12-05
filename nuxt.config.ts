@@ -34,6 +34,7 @@ export default defineNuxtConfig({
       APP_NAME,
       APP_URL,
       NEWSLETTER_URL: 'https://newsletter.graficos.net', // do not end it in slash
+      TURNSTILE_SITE_KEY: process.env.TURNSTILE_SITE_KEY || '0x4AAAAAAGgvaELmmJN9WWfU',
       WEBMENTIONS_TOKEN: 'iNlunTkDd9uJ93CWoVrhYw',
       socialLinks,
     },

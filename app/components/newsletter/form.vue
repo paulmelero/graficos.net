@@ -43,25 +43,33 @@
       </div>
     </div>
 
-    <button
-      type="submit"
-      class="pill-button mt-4 w-full disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
-      :disabled="status === 'loading'"
-    >
-      {{ status === 'loading' ? 'Subscribing…' : 'Subscribe' }}
-    </button>
+    <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
+      <div class="flex flex-col gap-2">
+        <button
+          type="submit"
+          class="pill-button w-full disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+          :disabled="status === 'loading'"
+        >
+          {{ status === 'loading' ? 'Subscribing…' : 'Subscribe' }}
+        </button>
+
+        <div
+          v-if="message"
+          :id="messageId"
+          :role="status === 'error' ? 'alert' : 'status'"
+          class="text-sm font-bold sm:max-w-56"
+          :class="status === 'error' ? 'text-accent dark:text-actionDark' : 'text-gray-darkest dark:text-fwhite'"
+        >
+          {{ message }}
+        </div>
+      </div>
+      <div>
+        <div ref="turnstileEl" />
+      </div>
+    </div>
 
     <div :id="noteId" class="mt-3 text-xs text-gray-dark dark:text-gray-lightest">
       No spam. Unsubscribe anytime. <NuxtLink to="/privacy" class="underline">Privacy</NuxtLink>.
-    </div>
-    <div
-      v-if="message"
-      :id="messageId"
-      :role="status === 'error' ? 'alert' : 'status'"
-      class="mt-3 text-sm font-bold"
-      :class="status === 'error' ? 'text-accent dark:text-actionDark' : 'text-gray-darkest dark:text-fwhite'"
-    >
-      {{ message }}
     </div>
   </form>
 </template>
@@ -69,8 +77,69 @@
 <script lang="ts" setup>
 import { useId } from 'vue'
 
-const { NEWSLETTER_URL } = useRuntimeConfig().public
+const { NEWSLETTER_URL, TURNSTILE_SITE_KEY } = useRuntimeConfig().public
 const endpoint = `${NEWSLETTER_URL}/api/subscribe`
+
+type Turnstile = {
+  render: (
+    container: HTMLElement,
+    options: {
+      sitekey: string
+      theme: 'light' | 'dark'
+      callback: (token: string) => void
+      'expired-callback': () => void
+    }
+  ) => string
+  reset: (widgetId?: string) => void
+  remove: (widgetId?: string) => void
+}
+
+const getTurnstile = () => (window as Window & { turnstile?: Turnstile }).turnstile
+
+const colorMode = useColorMode()
+const turnstileEl = ref<HTMLElement>()
+const turnstileToken = ref('')
+let turnstileWidgetId: string | undefined
+let turnstileScript: Promise<void> | undefined
+
+const loadTurnstile = () => {
+  if (getTurnstile()) return Promise.resolve()
+
+  turnstileScript ??= new Promise<void>((resolve, reject) => {
+    const script = document.createElement('script')
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+    script.async = true
+    script.onload = () => resolve()
+    script.onerror = () => reject(new Error('Turnstile failed to load'))
+    document.head.append(script)
+  })
+
+  return turnstileScript
+}
+
+onMounted(async () => {
+  // If the script cannot load, submitting fails server-side instead of blocking the form.
+  await loadTurnstile().catch(() => {})
+
+  const turnstile = getTurnstile()
+
+  if (!turnstile || !turnstileEl.value) return
+
+  turnstileWidgetId = turnstile.render(turnstileEl.value, {
+    sitekey: TURNSTILE_SITE_KEY,
+    theme: colorMode.value === 'dark' ? 'dark' : 'light',
+    callback: (token) => {
+      turnstileToken.value = token
+    },
+    'expired-callback': () => {
+      turnstileToken.value = ''
+    },
+  })
+})
+
+onBeforeUnmount(() => {
+  if (turnstileWidgetId) getTurnstile()?.remove(turnstileWidgetId)
+})
 
 const name = ref('')
 const email = ref('')
@@ -102,7 +171,7 @@ const subscribe = async () => {
   try {
     const result = await $fetch<{ ok: boolean; pending?: boolean }>(endpoint, {
       method: 'POST',
-      body: { email: email.value, name: name.value.trim() || undefined },
+      body: { email: email.value, name: name.value.trim() || undefined, 'cf-turnstile-response': turnstileToken.value },
     })
 
     if (!result.ok) throw new Error('subscribe failed')
@@ -117,6 +186,11 @@ const subscribe = async () => {
     invalid.value = data?.error === 'invalid_email'
     status.value = 'error'
     message.value = invalid.value ? 'Enter a valid email address.' : 'Something went wrong. Try again in a minute.'
+  } finally {
+    // Tokens are single-use; reset so a retry gets a fresh one.
+    turnstileToken.value = ''
+
+    if (turnstileWidgetId) getTurnstile()?.reset(turnstileWidgetId)
   }
 }
 </script>
