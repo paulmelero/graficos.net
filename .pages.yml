@@ -51,6 +51,50 @@ content:
         sort: date
         order: desc
 
+  - name: newsletter
+    label: Newsletter Drops
+    type: collection
+    path: content/newsletter
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: subject
+        label: Subject
+        type: string
+        required: true
+      - name: preheader
+        label: Preheader
+        type: string
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: body
+        label: Content
+        type: rich-text
+    view:
+      fields:
+        - title
+        - date
+        - draft
+      primary: title
+      sort:
+        - date
+        - title
+      default:
+        sort: date
+        order: desc
+
   - name: openSource
     label: Open Source Projects
     type: collection
