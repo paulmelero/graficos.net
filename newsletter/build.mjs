@@ -21,8 +21,6 @@ export async function build() {
     const raw = await readFile(join(sourceDir, file), 'utf8')
     const { data, content } = matter(raw)
 
-    if (data.draft) continue
-
     const { html, plaintext } = await render('layout.vue', {
       props: { markdown: content, frontmatter: data, slug },
       plaintext: true,

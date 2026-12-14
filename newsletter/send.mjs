@@ -55,6 +55,12 @@ if (layoutStat && htmlStat.mtimeMs < Math.max(sourceStat.mtimeMs, layoutStat.mti
 }
 
 const { data } = matter(source)
+
+if (data.draft && shouldSend) {
+  console.error(`Drop "${slug}" is still marked as draft. Set draft: false in ${sourcePath} before sending it.`)
+  process.exit(1)
+}
+
 const subject = data.subject || data.title
 
 if (!subject) {
