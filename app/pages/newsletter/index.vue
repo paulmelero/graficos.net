@@ -17,8 +17,8 @@
       <h2>What to expect</h2>
       <ul>
         <li>New entries in the collections</li>
-        <li>Links and tools that did not make the blog</li>
-        <li>Baseline and browser platform news</li>
+        <li>Links and tools that I found interesting</li>
+        <li>Browser platform news, AI-related news</li>
         <li>Random thoughts, sometimes</li>
       </ul>
 
