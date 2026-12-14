@@ -3,7 +3,7 @@
     <BaseTextsTheTitle class="mb-24">
       <h1 class="text-2xl sm:text-3xl">Privacy</h1>
       <template #subtitle>
-        <p>What this site collects and why. Last updated: November 2026.</p>
+        <p>What this site collects and why. Last updated: December 2026.</p>
       </template>
     </BaseTextsTheTitle>
 
@@ -26,6 +26,14 @@
         site does not use advertising cookies or third-party analytics. Your theme preference is stored locally in your
         browser. Some images are served from Google Cloud Storage, and post pages load public webmentions from
         webmention.io.
+      </p>
+      <p>
+        To protect the newsletter form from bots, it uses Cloudflare Turnstile. Turnstile processes technical signals
+        such as your IP address and browser details, as described in Cloudflare's
+        <a href="https://cloudflare.com/turnstile-privacy-policy" target="_blank" rel="noopener noreferrer"
+          >Turnstile Privacy Addendum</a
+        >. After the check, Cloudflare may set a <code>cf_clearance</code> cookie (about 30 minutes by default) so you
+        are not challenged again. That cookie is strictly necessary for security, not for advertising or analytics.
       </p>
 
       <h2>Contact</h2>

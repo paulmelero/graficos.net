@@ -43,7 +43,7 @@
       </div>
     </div>
 
-    <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
+    <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center justify-between">
       <div class="flex flex-col gap-2">
         <button
           type="submit"
