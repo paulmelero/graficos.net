@@ -41,7 +41,7 @@ Those are just [some](https://github.com/pithings/unkernel/issues/63) hand-picke
 
 - Laravel got a [Rust rewrite](https://laravel.com/rust), and a day later the [Go rewrite](https://laravel.com/blog/introducing-laravel-for-go) got announced. Way to go, Taylor Otwell.
 - 🎮 GTA VI got released, but who cares when they invented 🪣 [a new bucket](https://www.wired.com/story/multipail-creator-has-big-plans-for-his-viral-bucket/)… BUT who cares when 💍 [The Hunt for Gollum's first official trailer](https://www.youtube.com/watch?v=xzusELQ8lJU) got released… BUT WHO CARES when 🐋 [DeepSeek V4.1-Flash-1214 just got released](https://x.com/deepseek_ai/status/2132452693746864478)! 😄 Now seriously, every major launch by these folks is groundbreaking, in my opinion. This new model gives us Opus 5.5-level intelligence for a fraction of the cost. It's the headline in tech that I cared about the most today, to be honest.
-- After Spotify wrapped, YouTube wrapped, and other year-in-reviews, I bring you the most important one for Web Engineers: (CSS Wrapped 2026)[https://chrome.dev/css-wrapped-2026/], where the Chrome DevRel team shares what they have shipped in 2026. Shame many still have [Baseline `Limited availability`](https://web-platform-dx.github.io/baseline/).
+- After Spotify wrapped, YouTube wrapped, and other year-in-reviews, I bring you the most important one for Web Engineers: [CSS Wrapped 2026](https://chrome.dev/css-wrapped-2026/), where the Chrome DevRel team shares what they have shipped in 2026. Shame many still have [Baseline `Limited availability`](https://web-platform-dx.github.io/baseline/).
 
 ## Closing Thought
 
