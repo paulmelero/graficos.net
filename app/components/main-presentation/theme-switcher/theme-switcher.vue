@@ -24,7 +24,7 @@
             :aria-pressed="mode === activeMode"
             :aria-label="mode === activeMode ? 'Mode ' + mode : ariaLabels[mode]"
             :title="mode === activeMode ? 'Mode ' + mode : ariaLabels[mode]"
-            @click="setColorMode(mode)"
+            @click="selectColorMode(mode)"
           >
             <GIcon :size="22" :name="mode === activeMode ? iconsActive[mode] : iconsInactive[mode]" />
           </button>
@@ -35,6 +35,8 @@
 </template>
 
 <script lang="ts" setup>
+import { colorModes, useThemeTransition, type ColorMode } from './composables/useThemeTransition'
+
 defineOptions({
   inheritAttrs: false,
 })
@@ -44,20 +46,16 @@ const emit = defineEmits<{
 }>()
 
 const colorMode = useColorMode()
-const colorModes = ['dark', 'light', 'system'] as const
-type ColorMode = (typeof colorModes)[number]
+const { setColorMode } = useThemeTransition()
+
 const isKnownColorMode = (mode: string): mode is ColorMode => colorModes.includes(mode as ColorMode)
 
 const activeMode = computed<ColorMode>(() =>
   isKnownColorMode(colorMode.preference) ? (colorMode.preference as ColorMode) : 'light'
 )
 
-const setColorMode = (mode: ColorMode) => {
-  if (colorMode.preference === mode) {
-    emit('click', mode)
-    return
-  }
-  colorMode.preference = mode
+const selectColorMode = (mode: ColorMode) => {
+  setColorMode(mode)
   emit('click', mode)
 }
 

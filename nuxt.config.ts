@@ -35,6 +35,12 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   builder: 'rsbuild',
 
+  // Theme switches animate via View Transitions; cut element transitions so
+  // each snapshot captures the final palette instead of mid-colour values.
+  colorMode: {
+    disableTransition: true,
+  },
+
   devServer: {
     port: 1337,
   },
