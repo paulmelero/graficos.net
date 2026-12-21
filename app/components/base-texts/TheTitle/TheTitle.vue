@@ -1,8 +1,8 @@
 <template>
   <div
-    class="dashed-box bg-[oklab(from_var(--border-color)_l_a_b_/_.25)] dark:bg-[oklab(from_var(--border-color-dark)_calc(l*.3)_a_b_/_.5)]"
+    class="dashed-box bg-[oklab(from_var(--border-color)_l_a_b_/_.14)] dark:bg-[oklab(from_var(--border-color-dark)_calc(l*.3)_a_b_/_.5)]"
   >
-    <header class="text-primaryDark dark:text-gray-lightest font-ibm dark:font-thin">
+    <header class="text-corbeau dark:text-perfect-white font-ibm dark:font-thin">
       <slot />
       <BaseTextsTheTitle-components-dashed-pattern v-if="hasSubtitle" class="h-0 mb-4" />
       <slot name="subtitle" />

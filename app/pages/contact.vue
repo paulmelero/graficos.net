@@ -9,7 +9,7 @@
     </BaseTextsTheTitle>
 
     <p
-      class="p-4 rounded-md border border-gray-light bg-fwhite text-gray-darkest dark:border-gray dark:bg-gray-dark dark:text-gray-lightest font-thin"
+      class="p-4 rounded-md border border-blue-graphite/20 bg-white text-corbeau dark:border-perfect-white/15 dark:bg-corbeau dark:text-perfect-white font-thin"
     >
       <BaseTextsEmail ref="emailComp" />
     </p>

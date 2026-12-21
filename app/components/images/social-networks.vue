@@ -18,10 +18,13 @@
             :is="network.iconFile"
             width="24"
             height="24"
-            class="w-6 inline-block align-text-bottom transition-[fill] fill-black hover:fill-accent dark:fill-fwhite dark:hover:fill-actionDark"
-            :class="{
-              'mr-2': shouldDisplayNames,
-            }"
+            class="w-6 inline-block align-text-bottom transition-[fill]"
+            :class="[
+              onAccent
+                ? 'fill-perfect-white hover:fill-often-orange'
+                : 'fill-corbeau hover:fill-lush-aqua dark:fill-perfect-white dark:hover:fill-often-orange',
+              { 'mr-2': shouldDisplayNames },
+            ]"
           />
           <span v-if="shouldDisplayNames">{{ network.name }}</span>
         </base-texts-external-link>
@@ -41,14 +44,16 @@ import IconLinkedin from './icons/linkedin.vue'
 import GIcon from '../GIcon.vue'
 import { tw } from '~/core/tw'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     shouldDisplayNames?: boolean
     onlySocials?: boolean
+    onAccent?: boolean
   }>(),
   {
     shouldDisplayNames: false,
     onlySocials: false,
+    onAccent: false,
   }
 )
 
@@ -82,7 +87,9 @@ const socialNetworks = computed(() => {
           name: 'material-symbols-light:rss-feed-rounded',
           width: '24',
           height: '24',
-          class: tw`text-black hover:text-accent dark:text-fwhite dark:hover:text-actionDark !transition-[color]`,
+          class: props.onAccent
+            ? tw`text-perfect-white hover:text-often-orange !transition-[color]`
+            : tw`text-corbeau hover:text-lush-aqua dark:text-perfect-white dark:hover:text-often-orange !transition-[color]`,
         }),
     },
   ]

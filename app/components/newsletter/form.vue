@@ -2,14 +2,14 @@
   <form
     :action="endpoint"
     method="POST"
-    class="rounded-md border border-gray-light bg-fwhite p-5 text-left dark:border-gray dark:bg-gray-dark sm:p-6"
+    class="rounded-md border border-blue-graphite/20 bg-white p-5 text-left dark:border-perfect-white/15 dark:bg-corbeau sm:p-6"
     :aria-busy="status === 'loading' ? 'true' : undefined"
     @submit.prevent="subscribe"
   >
     <div class="grid gap-4 sm:grid-cols-2">
       <div>
-        <label :for="nameId" class="font-ibm text-sm font-bold text-gray-dark dark:text-gray-lightest">
-          Name <span class="font-normal text-gray dark:text-gray-light">(optional)</span>
+        <label :for="nameId" class="font-ibm text-sm font-bold text-blue-graphite dark:text-perfect-white">
+          Name <span class="font-normal text-blue-graphite/75 dark:text-perfect-white/75">(optional)</span>
         </label>
         <input
           :id="nameId"
@@ -20,11 +20,13 @@
           maxlength="100"
           enterkeyhint="next"
           placeholder="Your name"
-          class="mt-1 w-full border-b border-gray-light bg-transparent py-2 font-ibm text-base text-gray-darkest outline-hidden placeholder:text-gray focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:border-gray dark:text-fwhite dark:placeholder:text-gray-light dark:focus-visible:border-actionDark dark:focus-visible:outline-actionDark"
+          class="mt-1 w-full border-b border-blue-graphite/60 bg-transparent py-2 font-ibm text-base text-corbeau outline-hidden placeholder:text-blue-graphite/75 focus-visible:border-lush-aqua focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lush-aqua dark:border-dark-ages dark:text-perfect-white dark:placeholder:text-perfect-white/70 dark:focus-visible:border-often-orange dark:focus-visible:outline-often-orange"
         />
       </div>
       <div>
-        <label :for="emailId" class="font-ibm text-sm font-bold text-gray-dark dark:text-gray-lightest">Email</label>
+        <label :for="emailId" class="font-ibm text-sm font-bold text-blue-graphite dark:text-perfect-white"
+          >Email</label
+        >
         <input
           :id="emailId"
           v-model="email"
@@ -37,7 +39,7 @@
           :aria-describedby="describedBy"
           placeholder="you@example.com"
           required
-          class="mt-1 w-full border-b border-gray-light bg-transparent py-2 font-ibm text-base text-gray-darkest outline-hidden placeholder:text-gray focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:border-gray dark:text-fwhite dark:placeholder:text-gray-light dark:focus-visible:border-actionDark dark:focus-visible:outline-actionDark"
+          class="mt-1 w-full border-b border-blue-graphite/60 bg-transparent py-2 font-ibm text-base text-corbeau outline-hidden placeholder:text-blue-graphite/75 focus-visible:border-lush-aqua focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lush-aqua dark:border-dark-ages dark:text-perfect-white dark:placeholder:text-perfect-white/70 dark:focus-visible:border-often-orange dark:focus-visible:outline-often-orange"
           @input="clearError"
         />
       </div>
@@ -58,7 +60,11 @@
           :id="messageId"
           :role="status === 'error' ? 'alert' : 'status'"
           class="text-sm font-bold sm:max-w-56"
-          :class="status === 'error' ? 'text-accent dark:text-actionDark' : 'text-gray-darkest dark:text-fwhite'"
+          :class="
+            status === 'error'
+              ? 'w-fit rounded bg-often-orange px-2 py-1 text-corbeau'
+              : 'text-corbeau dark:text-perfect-white'
+          "
         >
           {{ message }}
         </div>
@@ -68,8 +74,9 @@
       </div>
     </div>
 
-    <div :id="noteId" class="mt-3 text-xs text-gray-dark dark:text-gray-lightest">
-      No spam. Unsubscribe anytime. <NuxtLink to="/privacy" class="underline">Privacy</NuxtLink>.
+    <div :id="noteId" class="mt-3 text-xs text-blue-graphite dark:text-perfect-white/75">
+      No spam. Unsubscribe anytime.
+      <NuxtLink to="/privacy" class="underline dark:text-perfect-white">Privacy</NuxtLink>.
     </div>
   </form>
 </template>

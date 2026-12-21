@@ -1,5 +1,5 @@
 <template>
-  <div class="relative p-12 dark:bg-gray-darkest">
+  <div class="relative p-12 dark:bg-corbeau">
     <MainPresentationPatternEdges thickness="1.5em" class="opacity-20" />
 
     <div>

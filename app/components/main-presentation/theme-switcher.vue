@@ -3,12 +3,12 @@
     <ColorScheme placeholder="💬">
       <div class="ml-3" v-bind="$attrs">
         <div
-          class="relative isolate flex items-center gap-1 rounded-full border border-black/10 bg-black/5 p-1 shadow-xs backdrop-blur dark:border-white/10 dark:bg-white/5"
+          class="relative isolate flex items-center gap-1 rounded-full border border-perfect-white/20 bg-perfect-white/10 p-1 shadow-xs backdrop-blur"
           role="group"
           aria-label="Toggle color theme"
         >
           <span
-            class="pointer-events-none absolute left-[anchor(center)] top-[anchor(center)] -translate-x-1/2 -translate-y-1/2 size-9 rounded-full border border-primary/60 bg-primary/10 transition-all duration-300 ease-out"
+            class="pointer-events-none absolute left-[anchor(center)] top-[anchor(center)] -translate-x-1/2 -translate-y-1/2 size-9 rounded-full border border-perfect-white bg-perfect-white transition-all duration-300 ease-out"
             :style="`position-anchor:--color-mode-${activeMode};`"
             aria-hidden="true"
           />
@@ -17,10 +17,8 @@
             :key="mode"
             type="button"
             :class="[
-              'relative flex size-9 items-center justify-center rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary/60',
-              mode === activeMode
-                ? 'text-primary'
-                : 'text-gray-dark hover:text-accent dark:text-gray-light dark:hover:text-actionDark',
+              'relative flex size-9 items-center justify-center rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-often-orange',
+              mode === activeMode ? 'text-lush-aqua dark:text-corbeau' : 'text-perfect-white hover:text-often-orange',
             ]"
             :style="`anchor-name:--color-mode-${mode}`"
             :aria-pressed="mode === activeMode"

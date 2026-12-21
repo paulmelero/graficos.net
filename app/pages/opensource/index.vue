@@ -15,7 +15,7 @@
         <li
           v-for="project in projects"
           :key="project.path"
-          class="mb-5 first:border-b first:border-gray-light first:pb-5"
+          class="mb-5 first:border-b first:border-dark-ages first:pb-5"
         >
           <NuxtLink :to="project.path" class="text-xl font-semibold">
             {{ project.title }}

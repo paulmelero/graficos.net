@@ -7,7 +7,7 @@
       </template>
     </BaseTextsTheTitle>
 
-    <p class="font-ibm text-sm text-gray-dark dark:text-gray-light">
+    <p class="font-ibm text-sm text-blue-graphite dark:text-perfect-white/75">
       <BlogArticleDate :date="drop.date" />
     </p>
 

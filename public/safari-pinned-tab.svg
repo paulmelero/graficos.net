@@ -2,7 +2,7 @@
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
 <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="140.000000pt" height="140.000000pt"
   viewBox="0 0 140.000000 140.000000" preserveAspectRatio="xMidYMid meet">
-  <g transform="translate(0.000000,140.000000) scale(0.100000,-0.100000)" fill="oklch(0.71 0.2 53.96)" stroke="none">
+  <g transform="translate(0.000000,140.000000) scale(0.100000,-0.100000)" fill="oklab(0.715 0.1481 0.1039)" stroke="none">
     <path d="M919 1356 c-2 -2 -22 -6 -44 -9 -110 -16 -280 -86 -409 -171 -238
 -154 -444 -474 -463 -716 -19 -249 141 -412 407 -414 238 -2 425 69 634 240
 65 53 127 104 136 113 9 9 28 25 41 36 125 102 178 152 179 167 1 32 -137 45

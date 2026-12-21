@@ -24,7 +24,7 @@
 
       <button
         v-if="hasMoreTags"
-        class="text-sm font-ibm dark:font-thin text-gray-dark dark:text-gray-light hover:underline flex items-center gap-1 focus:outline-hidden focus:ring-2 focus:ring-gray-light rounded !px-1"
+        class="text-sm font-ibm dark:font-thin text-blue-graphite dark:text-perfect-white/75 hover:underline flex items-center gap-1 focus:outline-hidden focus:ring-2 focus:ring-lush-aqua dark:focus:ring-often-orange rounded !px-1"
         :aria-expanded="isExpanded"
         :aria-controls="`tags-accordion-${sectionTitle.replace(/\s+/g, '-').toLowerCase()}`"
         @click="isExpanded = !isExpanded"
@@ -35,9 +35,10 @@
         >
       </button>
     </div>
-    <p v-else class="text-sm text-gray">No tags found</p>
+    <p v-else class="text-sm text-blue-graphite dark:text-perfect-white">No tags found</p>
     <p v-if="!shouldHide" class="text-sm font-ibm dark:font-thin">
-      Go back to <nuxt-link to="/blog">the blog</nuxt-link> to see all posts.
+      Go back to <nuxt-link to="/blog" class="text-lush-aqua dark:text-often-orange">the blog</nuxt-link> to see all
+      posts.
     </p>
   </div>
 </template>

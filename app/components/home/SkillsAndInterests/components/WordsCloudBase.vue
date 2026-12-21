@@ -32,7 +32,7 @@
 
     <defs>
       <filter :id="filterIdValue" x="-.15" y="0" width="1.3" height="1">
-        <feFlood flood-color="oklch(0.71 0.2 53.96)" result="bg" />
+        <feFlood style="flood-color: var(--palette-often-orange)" result="bg" />
         <feMerge>
           <feMergeNode in="bg" />
           <feMergeNode in="SourceGraphic" />
@@ -49,7 +49,7 @@
         stroke="currentColor"
         stroke-width="1"
         stroke-linecap="round"
-        class="text-gray-dark dark:text-white transition-[opacity,color] duration-300 ease-in-out"
+        class="text-blue-graphite dark:text-perfect-white transition-[opacity,color] duration-300 ease-in-out"
         :class="{
           'opacity-100': isSkillOrInterestActive(skill.label),
           'opacity-10': !isSkillOrInterestActive(skill.label),
@@ -63,7 +63,7 @@
         stroke="currentColor"
         stroke-width="1"
         stroke-linecap="round"
-        class="text-gray-dark dark:text-white transition-[opacity,color] duration-300 ease-in-out"
+        class="text-blue-graphite dark:text-perfect-white transition-[opacity,color] duration-300 ease-in-out"
         :class="{
           'opacity-100': isSkillOrInterestActive(skill.label),
           'opacity-10': !isSkillOrInterestActive(skill.label),
@@ -78,7 +78,7 @@
       :y="skill.y"
       :font-size="fontSize"
       class="font-ibm transition-[opacity,color] duration-300 ease-in-out"
-      :class="[isSkillOrInterestActive(skill.label) ? 'opacity-100' : 'opacity-10', 'text-primaryDark']"
+      :class="[isSkillOrInterestActive(skill.label) ? 'opacity-100' : 'opacity-10', 'text-corbeau']"
       text-anchor="middle"
       dominant-baseline="middle"
       :filter="filterUrl"

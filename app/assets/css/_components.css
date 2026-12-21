@@ -5,15 +5,19 @@
   }
 
   .card {
-    @apply overflow-hidden bg-fwhite px-6 py-4 shadow-md transition-shadow dark:bg-gray-darkest;
+    @apply overflow-hidden border border-blue-graphite/15 bg-white px-6 py-4 dark:border-transparent dark:bg-corbeau;
+
+    a {
+      @apply dark:text-often-orange;
+    }
 
     &:hover {
-      @apply shadow-xl;
+      @apply border-blue-graphite/40 dark:border-perfect-white/15;
     }
   }
 
   .pill-button {
-    @apply rounded bg-accent px-8 py-3 text-fwhite transition hover:bg-accentDark hover:text-fwhite dark:bg-actionDark dark:text-white dark:hover:bg-primary dark:hover:text-fwhite;
+    @apply rounded bg-often-orange px-8 py-3 text-corbeau transition hover:bg-corbeau hover:text-perfect-white dark:bg-often-orange dark:text-corbeau dark:hover:bg-perfect-white dark:hover:text-corbeau;
   }
 
   .post-container {
@@ -39,7 +43,7 @@
     }
 
     figure figcaption {
-      @apply mb-4 mt-2 text-center text-sm text-gray-darker dark:text-gray-light;
+      @apply mb-4 mt-2 text-center text-sm text-blue-graphite dark:text-perfect-white/75;
     }
 
     :where(h1, h2, h3, h4, h5, h6):has(a) {
@@ -52,7 +56,7 @@
 
     :is(h1, h2, h3, h4, h5, h6) a:before {
       content: '## ';
-      @apply text-gray dark:text-gray-light;
+      @apply text-blue-graphite;
     }
 
     :is(h3) a:before {
@@ -108,11 +112,11 @@
     }
 
     :is(p, ul, blockquote, details) code {
-      @apply rounded-md bg-fwhite p-1 text-sm text-primaryDark dark:bg-gray-darkest dark:text-gray-lightest;
+      @apply rounded-md bg-blue-graphite/10 p-1 text-sm text-corbeau dark:bg-corbeau dark:text-perfect-white;
     }
 
     :is(h1, h2, h3, h4, h5, h6) code {
-      @apply rounded-md bg-gray-lightest p-1 dark:bg-gray-darkest;
+      @apply rounded-md bg-blue-graphite/10 p-1 dark:bg-corbeau;
     }
 
     a[data-footnote-backref] {
@@ -125,12 +129,17 @@
 
     table th,
     table td {
-      @apply border border-gray-light p-2 dark:border-gray-darkest;
+      @apply border border-dark-ages p-2 dark:border-dark-ages/50;
     }
 
     .table-wrapper {
       @apply overflow-x-auto;
     }
+  }
+
+  /* Tailwind's dark: @apply drops the variant on pseudo-elements; target .dark directly. */
+  .dark .article-post :is(h1, h2, h3, h4, h5, h6) a:before {
+    @apply text-perfect-white/75;
   }
 
   a[aria-describedby='footnote-label'] {
@@ -148,7 +157,7 @@
   blockquote p:before,
   blockquote p:after {
     text-box: trim-both cap alphabetic;
-    @apply absolute -z-1 text-5xl font-bold leading-none text-gray-darker opacity-25 dark:text-gray-light;
+    @apply absolute -z-1 text-5xl font-bold leading-none text-often-orange/60;
   }
 
   blockquote p:before {
@@ -173,7 +182,7 @@
 
   .twoslash-popup-code,
   html .shiki.shiki span {
-    @apply bg-fwhite dark:bg-gray-darkest;
+    @apply bg-white dark:bg-corbeau;
   }
 
   .v-popper__popper[data-popper-placement^='bottom'] .v-popper__arrow-inner.v-popper__arrow-inner {
@@ -186,8 +195,8 @@
 }
 
 @layer utilities {
-  /* Must beat the text-* utilities on exact-active links, as it did unlayered in v3. */
+  /* Must beat any link utilities, as it did when unlayered in v3. */
   .router-link-exact-active {
-    @apply text-secondary no-underline dark:text-secondaryDark;
+    @apply no-underline;
   }
 }

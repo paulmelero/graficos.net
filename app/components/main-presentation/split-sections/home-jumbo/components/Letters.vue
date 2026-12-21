@@ -22,7 +22,7 @@
         :class="[
           `sm:[--tw-translate-x:0]`,
           {
-            'text-primary translate-x-[--custom-translate-x] sm:translate-x-0': index === 0,
+            'text-often-orange translate-x-[--custom-translate-x] sm:translate-x-0': index === 0,
             'hidden sm:block': index !== 0,
           },
         ]"
@@ -37,7 +37,7 @@
         :y="topBaseline"
         text-anchor="middle"
         dominant-baseline="middle"
-        class="text-secondary group-hover:text-actionDark dark:group-hover:text-accentDark transition-[color] duration-300 ease-in-out hidden md:block"
+        class="text-blue-graphite group-hover:text-lush-aqua dark:text-perfect-white/70 dark:group-hover:text-perfect-white transition-[color] duration-300 ease-in-out hidden md:block"
         :font-size="8"
         :data-order="shape.letter.o"
         :data-ascii="shape.letter.a"
@@ -49,7 +49,7 @@
         :y="bottomline"
         text-anchor="middle"
         dominant-baseline="middle"
-        class="text-gray-light group-hover:text-gray-dark dark:text-gray-light dark:group-hover:text-fwhite transition-[color] duration-300 ease-in-out hidden md:block"
+        class="text-blue-graphite group-hover:text-lush-aqua dark:text-perfect-white/70 dark:group-hover:text-perfect-white transition-[color] duration-300 ease-in-out hidden md:block"
         :font-size="8"
         :data-order="shape.letter.o"
         :data-ascii="shape.letter.a"
@@ -63,7 +63,7 @@
       :x2="firstEightLine.x2"
       :y1="baselineLine"
       :y2="baselineLine"
-      class="text-gray-dark dark:text-fwhite opacity-20 hidden sm:block"
+      class="text-blue-graphite dark:text-perfect-white opacity-20 hidden sm:block"
       stroke="currentColor"
       stroke-width="2"
       stroke-linecap="round"
@@ -74,7 +74,7 @@
       :x2="lastThreeLine.x2"
       :y1="baselineLine"
       :y2="baselineLine"
-      class="text-gray-dark dark:text-fwhite opacity-20 hidden sm:block"
+      class="text-blue-graphite dark:text-perfect-white opacity-20 hidden sm:block"
       stroke="currentColor"
       stroke-width="2"
       stroke-linecap="round"
@@ -84,7 +84,7 @@
       :x="(firstEightLine.x2 - firstEightLine.x1) / 2"
       :y="baselineLine + 16"
       fill="currentColor"
-      class="font-ibm font-thin text-gray-dark dark:text-fwhite hidden md:block"
+      class="font-ibm font-thin text-blue-graphite dark:text-perfect-white hidden md:block"
       text-anchor="middle"
       dominant-baseline="middle"
       :font-size="8"
@@ -96,7 +96,7 @@
       :x="lastThreeLine.x1 + (lastThreeLine.x2 - lastThreeLine.x1) / 2"
       :y="baselineLine + 16"
       fill="currentColor"
-      class="font-ibm font-thin text-gray-dark dark:text-fwhite hidden md:block"
+      class="font-ibm font-thin text-blue-graphite dark:text-perfect-white hidden md:block"
       text-anchor="middle"
       dominant-baseline="middle"
       :font-size="8"
@@ -108,7 +108,7 @@
       :x="(lastThreeLine.x1 - firstEightLine.x2) / 2 + firstEightLine.x2"
       :y="baselineLine + 16"
       fill="currentColor"
-      class="font-ibm font-thin text-gray-dark dark:text-fwhite hidden md:block"
+      class="font-ibm font-thin text-blue-graphite dark:text-perfect-white hidden md:block"
       text-anchor="middle"
       dominant-baseline="middle"
       :font-size="8"

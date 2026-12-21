@@ -60,7 +60,7 @@ useSeoMeta({
 table,
 th,
 td {
-  @apply border border-gray-dark dark:border-gray-light;
+  @apply border border-blue-graphite dark:border-dark-ages;
 }
 
 table td {

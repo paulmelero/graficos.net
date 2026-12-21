@@ -61,23 +61,36 @@
 
       :root {
         color-scheme: light;
-        --paper: #e4e4e7;
-        --panel: #fafafa;
-        --ink: #18181b;
-        --muted: #52525b;
-        --faint: #71717a;
-        --line: #a1a1aa;
-        --primary: oklch(0.71 0.2 53.96);
-        --number: #c2410c;
-        --accent: #c31b54;
-        --accent-hover: #b45309;
-        --button: #c31b54;
-        --button-hover: #a31646;
-        --button-ink: #fafafa;
-        --frame: oklab(0.67 0.29 -0.09);
-        --frame-wash: color-mix(in oklab, var(--frame) 12%, var(--panel));
-        --header-bg: #fafafa;
-        --focus: #c31b54;
+        --corbeau: oklab(0.1912 0.0046 -0.0175);
+        --blue-graphite: oklab(0.3454 0.0059 -0.0108);
+        --dark-ages: oklab(0.6815 0.0022 -0.0161);
+        --often-orange: oklab(0.715 0.1481 0.1039);
+        --lush-aqua: oklab(0.368 -0.0426 -0.0715);
+        --perfect-white: oklab(0.9507 0.0021 0.0006);
+        --white: oklab(1 0 0);
+        --paper: var(--perfect-white);
+        --panel: var(--blue-graphite);
+        --panel-ink: var(--perfect-white);
+        --panel-accent: var(--often-orange);
+        --theme-indicator: var(--perfect-white);
+        --theme-active: var(--lush-aqua);
+        --card: var(--white);
+        --ink: var(--corbeau);
+        --muted: var(--blue-graphite);
+        --number: var(--often-orange);
+        --accent: var(--lush-aqua);
+        --accent-hover: var(--blue-graphite);
+        --button: var(--often-orange);
+        --button-hover: var(--corbeau);
+        --button-ink: var(--corbeau);
+        --button-hover-ink: var(--perfect-white);
+        --frame: var(--often-orange);
+        --footer-frame: var(--often-orange);
+        --frame-wash: color-mix(in oklab, var(--frame) 12%, var(--card));
+        --header-bg: var(--panel);
+        --focus: var(--lush-aqua);
+        --selection-bg: var(--lush-aqua);
+        --selection-ink: var(--perfect-white);
         --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'Roboto Mono', monospace;
         --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
         --title: 'Montserrat', 'Arial Black', sans-serif;
@@ -85,22 +98,29 @@
 
       .dark {
         color-scheme: dark;
-        --paper: #18181b;
-        --panel: #13131c;
-        --ink: #fafafa;
-        --muted: #a1a1aa;
-        --faint: #71717a;
-        --line: #3f3f46;
-        --number: oklch(0.71 0.2 53.96);
-        --accent: #d97706;
-        --accent-hover: #fdba74;
-        --button: #d97706;
-        --button-hover: #fdba74;
-        --button-ink: #18181b;
-        --frame: oklab(86% -0.12 0.07);
-        --frame-wash: color-mix(in oklab, var(--frame) 8%, var(--panel));
-        --header-bg: #13131c;
-        --focus: #fdba74;
+        --paper: var(--blue-graphite);
+        --panel: var(--corbeau);
+        --panel-ink: var(--perfect-white);
+        --panel-accent: var(--often-orange);
+        --theme-indicator: var(--perfect-white);
+        --theme-active: var(--corbeau);
+        --card: var(--corbeau);
+        --ink: var(--perfect-white);
+        --muted: var(--dark-ages);
+        --number: var(--often-orange);
+        --accent: var(--often-orange);
+        --accent-hover: var(--perfect-white);
+        --button: var(--often-orange);
+        --button-hover: var(--perfect-white);
+        --button-ink: var(--corbeau);
+        --button-hover-ink: var(--corbeau);
+        --frame: var(--often-orange);
+        --footer-frame: var(--often-orange);
+        --frame-wash: color-mix(in oklab, var(--frame) 8%, var(--card));
+        --header-bg: var(--panel);
+        --focus: var(--often-orange);
+        --selection-bg: var(--often-orange);
+        --selection-ink: var(--corbeau);
       }
 
       *,
@@ -144,9 +164,15 @@
         outline-offset: 3px;
       }
 
+      .site-header :focus-visible,
+      .site-footer :focus-visible,
+      .menu__panel :focus-visible {
+        outline-color: var(--panel-accent);
+      }
+
       ::selection {
-        background: var(--primary);
-        color: var(--ink);
+        background: var(--selection-bg);
+        color: var(--selection-ink);
       }
 
       .sprite {
@@ -182,7 +208,7 @@
         z-index: 100;
         translate: 0 -120%;
         background: var(--panel);
-        color: var(--ink);
+        color: var(--panel-ink);
         padding: 0.75rem 1rem;
         font-family: var(--sans);
         font-weight: 600;
@@ -210,11 +236,15 @@
         display: flex;
         align-items: center;
         flex: 0 0 auto;
-        color: var(--ink);
+        color: var(--panel-ink);
       }
 
       .logo:hover {
-        color: var(--accent);
+        color: var(--panel-accent);
+      }
+
+      .logo:hover svg {
+        opacity: 1;
       }
 
       .logo svg {
@@ -250,12 +280,12 @@
 
       .socials a {
         display: inline-flex;
-        color: var(--ink);
+        color: var(--panel-ink);
         text-decoration: none;
       }
 
       .socials a:hover {
-        color: var(--accent);
+        color: var(--panel-accent);
       }
 
       .theme-switch {
@@ -264,9 +294,9 @@
         align-items: center;
         gap: 0.25rem;
         padding: 0.25rem;
-        border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+        border: 1px solid color-mix(in oklab, var(--panel-ink) 30%, transparent);
         border-radius: 999px;
-        background: color-mix(in srgb, var(--ink) 5%, transparent);
+        background: color-mix(in oklab, var(--panel-ink) 10%, transparent);
       }
 
       .theme-switch::before {
@@ -276,9 +306,9 @@
         left: 0.25rem;
         width: 2.25rem;
         height: 2.25rem;
-        border: 1px solid color-mix(in srgb, var(--primary) 60%, transparent);
+        border: 1px solid var(--theme-indicator);
         border-radius: 999px;
-        background: color-mix(in srgb, var(--primary) 10%, transparent);
+        background: var(--theme-indicator);
         transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         translate: 2.5rem 0;
       }
@@ -302,14 +332,18 @@
         border: 0;
         border-radius: 999px;
         background: transparent;
-        color: var(--faint);
+        color: var(--panel-ink);
         cursor: pointer;
         transition: color 0.2s;
       }
 
-      .theme-switch button:hover,
-      .theme-switch button[aria-pressed='true'] {
-        color: var(--number);
+      .theme-switch button:hover {
+        color: var(--panel-accent);
+      }
+
+      .theme-switch button[aria-pressed='true'],
+      .theme-switch button[aria-pressed='true']:hover {
+        color: var(--theme-active);
       }
 
       .theme-switch .icon {
@@ -336,7 +370,7 @@
         height: 2.5rem;
         cursor: pointer;
         list-style: none;
-        color: var(--accent);
+        color: var(--panel-ink);
       }
 
       .menu__button::-webkit-details-marker {
@@ -388,6 +422,7 @@
         overflow: auto;
         padding: 2rem 1.5rem;
         background: var(--panel);
+        color: var(--panel-ink);
       }
 
       .menu__links {
@@ -398,13 +433,13 @@
       }
 
       .menu__links a {
-        color: var(--ink);
+        color: var(--panel-ink);
         font-size: 1.5rem;
         text-decoration: none;
       }
 
       .menu__links a:hover {
-        color: var(--accent);
+        color: var(--panel-accent);
       }
 
       .menu__tools {
@@ -549,7 +584,7 @@
 
       .button:hover {
         background: var(--button-hover);
-        color: var(--button-ink);
+        color: var(--button-hover-ink);
       }
 
       .link {
@@ -580,7 +615,7 @@
 
       .site-footer {
         background: var(--panel);
-        color: var(--ink);
+        color: var(--panel-ink);
       }
 
       .footer-inner {
@@ -622,12 +657,8 @@
 
       .footer-tagline {
         margin: 0.15rem 0 1rem;
-        color: var(--muted);
+        color: var(--panel-ink);
         font-size: 0.875rem;
-      }
-
-      .dark .footer-tagline {
-        color: var(--primary);
       }
 
       .footer-cols {
@@ -639,7 +670,7 @@
 
       .footer-cols h2 {
         margin: 0 0 1rem;
-        color: var(--muted);
+        color: var(--panel-ink);
         font-family: var(--sans);
         font-size: 0.9rem;
         font-weight: 700;
@@ -654,8 +685,13 @@
       }
 
       .footer-cols a {
+        color: var(--panel-ink);
         font-family: var(--sans);
         font-size: 0.9375rem;
+      }
+
+      .footer-cols a:hover {
+        text-decoration-color: var(--panel-accent);
       }
 
       @media (min-width: 40rem) {
@@ -675,14 +711,16 @@
         }
 
         .site-nav a {
-          color: var(--ink);
+          color: var(--panel-ink);
           font-family: var(--sans);
           font-size: 0.875rem;
           text-decoration: none;
         }
 
         .site-nav a:hover {
-          color: var(--accent);
+          color: var(--panel-ink);
+          text-decoration: underline;
+          text-decoration-color: var(--panel-accent);
         }
 
         .header-tools > .socials,
@@ -1030,12 +1068,12 @@
               height="1em"
               patternUnits="userSpaceOnUse"
               patternTransform="rotate(45)"
-              fill="var(--frame)"
+              fill="var(--footer-frame)"
             >
-              <line x1="0" y1="8" x2="100%" y2="8" stroke="var(--frame)" stroke-dasharray="8 4" />
+              <line x1="0" y1="8" x2="100%" y2="8" stroke="var(--footer-frame)" stroke-dasharray="8 4" />
             </pattern>
             <polygon
-              stroke="var(--frame)"
+              stroke="var(--footer-frame)"
               stroke-width="2"
               stroke-dasharray="4 4"
               points="98,2 98,98 2,98"

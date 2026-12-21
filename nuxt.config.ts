@@ -7,9 +7,21 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { defineNuxtConfig } from 'nuxt/config'
+import githubLightHighContrast from 'shiki/themes/github-light-high-contrast.mjs'
 
 import { collectionCategories } from './app/config/collections'
 import socialLinks from './app/config/social-links'
+
+const lightCodeTheme = {
+  ...githubLightHighContrast,
+  name: 'graficos-light',
+  // Darken comments from #66707b so they stay AA on Perfect White.
+  tokenColors: githubLightHighContrast.tokenColors.map((token) =>
+    token.settings?.foreground === '#66707b'
+      ? { ...token, settings: { ...token.settings, foreground: '#5f6975' } }
+      : token
+  ),
+}
 
 const APP_NAME = 'graficos.net'
 const APP_URL = 'https://graficos.net' // do not end it in slash
@@ -173,8 +185,8 @@ export default defineNuxtConfig({
       markdown: {
         highlight: {
           theme: {
-            default: 'min-light',
-            dark: 'github-dark',
+            default: lightCodeTheme,
+            dark: 'github-dark-high-contrast',
           },
           langs: ['diff', 'json', 'js', 'ts', 'html', 'css', 'vue', 'shell', 'mdc', 'md', 'yaml', 'bash', 'ps1'],
         },

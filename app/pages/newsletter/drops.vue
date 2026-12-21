@@ -3,7 +3,7 @@
     <BaseTextsTheTitle class="mb-24">
       <h1 class="text-2xl sm:text-3xl">Drops</h1>
       <template #subtitle>
-        <p class="text-lg text-gray-dark dark:text-gray-light">Every GRAFICOZZ Drop, newest first.</p>
+        <p class="text-lg text-blue-graphite dark:text-perfect-white/75">Every GRAFICOZZ Drop, newest first.</p>
       </template>
     </BaseTextsTheTitle>
 

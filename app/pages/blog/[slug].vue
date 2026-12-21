@@ -5,7 +5,7 @@
       class="py-16 bg-image bg-center bg-cover min-h-[50vh] flex-col flex content-center"
       :style="`background-image: url( ${post.thumbnail} )`"
     >
-      <div class="w-3/4 xl:w-1/2 my-auto mx-auto text-white max-w-3xl">
+      <div class="w-3/4 xl:w-1/2 my-auto mx-auto text-perfect-white max-w-3xl">
         <h1 class="mb-8 sm:text-5xl text-3xl font-title">{{ post.title }}</h1>
         <p>
           <BlogArticleDate :date="post.date" :modified-date="post.modifiedDate" />
@@ -95,7 +95,7 @@ const { formattedMinutesToRead, emojisWhileReading } = useMinutesToRead({ post }
 
   &:after {
     content: '';
-    @apply inset-0 absolute bg-black;
+    @apply inset-0 absolute bg-corbeau;
     opacity: 0.75;
     z-index: -1;
   }

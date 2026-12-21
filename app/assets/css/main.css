@@ -8,25 +8,31 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --color-*: initial;
-  --color-black: #000;
-  --color-white: #fff;
-  --color-fwhite: hsl(0, 0%, 98%);
-  --color-gray-darkest: #13131c;
-  --color-gray-darker: #3f3f46;
-  --color-gray-dark: #52525b;
-  --color-gray: #71717a;
-  --color-gray-light: #a1a1aa;
-  --color-gray-lightest: #e4e4e7;
-  --color-primary: oklch(0.71 0.2 53.96);
-  --color-primaryDark: #18181b;
-  --color-secondary: #b45309;
-  --color-secondaryDark: oklch(0.68 0.22 42.54);
-  --color-accent: #c31b54;
-  --color-accentDark: #fdba74;
-  --color-actionDark: #d97706;
+/* Palette: oklab conversions of the brand hex values. */
+:root {
+  --palette-corbeau: oklab(0.1912 0.0046 -0.0175); /* #13131c */
+  --palette-blue-graphite: oklab(0.3454 0.0059 -0.0108); /* #3A383F */
+  --palette-dark-ages: oklab(0.6815 0.0022 -0.0161); /* #9698A3 */
+  --palette-often-orange: oklab(0.715 0.1481 0.1039); /* #FF714E */
+  --palette-lush-aqua: oklab(0.368 -0.0426 -0.0715); /* #004466 */
+  --palette-perfect-white: oklab(0.9507 0.0021 0.0006); /* #F0EEEE */
+  --palette-white: oklab(1 0 0); /* #FFFFFF */
+  --border-color: var(--palette-often-orange);
+  --border-color-dark: var(--palette-often-orange);
+}
 
+@theme inline {
+  --color-*: initial;
+  --color-corbeau: var(--palette-corbeau);
+  --color-blue-graphite: var(--palette-blue-graphite);
+  --color-dark-ages: var(--palette-dark-ages);
+  --color-often-orange: var(--palette-often-orange);
+  --color-lush-aqua: var(--palette-lush-aqua);
+  --color-perfect-white: var(--palette-perfect-white);
+  --color-white: var(--palette-white);
+}
+
+@theme static {
   --font-title: Montserrat, sans-serif;
   --font-ibm: 'IBM Plex Mono', monospace;
   --font-ibm-sans: 'IBM Plex Sans', sans-serif;

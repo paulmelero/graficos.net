@@ -4,7 +4,7 @@
       :aria-label="isOpen ? 'Close menu' : 'Open menu'"
       :aria-expanded="isOpen"
       aria-controls="mobile-menu"
-      class="relative z-[60] flex flex-col justify-center items-center w-10 h-10 gap-[6px] text-accent dark:text-actionDark"
+      class="relative z-[60] flex flex-col justify-center items-center w-10 h-10 gap-[6px] text-perfect-white hover:text-often-orange"
       @click="isOpen = !isOpen"
     >
       <span
@@ -38,7 +38,7 @@
         id="mobile-menu"
         ref="menu"
         tabindex="-1"
-        class="fixed inset-0 z-50 flex gap-8 flex-col justify-between items-center bg-fwhite dark:bg-gray-darkest py-8"
+        class="fixed inset-0 z-50 flex gap-8 flex-col justify-between items-center bg-blue-graphite text-perfect-white dark:bg-corbeau py-8"
         aria-label="Mobile navigation"
       >
         <ul class="flex flex-col items-center justify-center gap-6 list-none p-0 flex-grow mb-0">
@@ -54,7 +54,7 @@
           >
             <nuxt-link
               :to="link.href"
-              class="text-2xl no-underline text-black hover:text-accent dark:text-fwhite dark:hover:text-actionDark"
+              class="text-2xl no-underline text-perfect-white hover:text-often-orange [&.router-link-exact-active]:text-often-orange"
               @click="isOpen = false"
             >
               {{ link.name }}

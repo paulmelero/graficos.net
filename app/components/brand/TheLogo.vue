@@ -20,7 +20,7 @@
 defineProps({
   class: {
     type: String,
-    default: 'text-primary mx-auto mt-6 block',
+    default: 'text-lush-aqua dark:text-often-orange mx-auto mt-6 block',
   },
 })
 </script>

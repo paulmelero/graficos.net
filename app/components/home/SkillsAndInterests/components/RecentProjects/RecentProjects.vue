@@ -10,11 +10,16 @@
     </div>
     <div class="grid lg:grid-cols-3 container pb-4 mx-auto">
       <div class="lg:col-span-2 lg:col-start-2 grid gap-4 lg:grid-cols-3">
-        <NuxtLink v-for="project in recentProjects" :key="project.link" :to="project.link" class="card no-underline">
+        <NuxtLink
+          v-for="project in recentProjects"
+          :key="project.link"
+          :to="project.link"
+          class="card text-lush-aqua dark:text-often-orange no-underline"
+        >
           <h3 class="text-2xl font-title mb-2">
             {{ project.title }}
           </h3>
-          <p class="text-sm text-gray-dark dark:text-gray-light">{{ project.description }}</p>
+          <p class="text-sm text-blue-graphite dark:text-perfect-white/75">{{ project.description }}</p>
         </NuxtLink>
       </div>
     </div>

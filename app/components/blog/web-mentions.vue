@@ -27,7 +27,7 @@
           decoding="async"
           :src="avatar"
           alt=""
-          class="w-6 h-6 object-cover !rounded-full !mb-0 border-2 border-white"
+          class="w-6 h-6 object-cover !rounded-full !mb-0 border-2 border-perfect-white"
         />
       </li>
     </ul>

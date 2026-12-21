@@ -3,7 +3,7 @@
     <h2 class="text-2xl font-title flex mb-2 flex-row flex-wrap gap-1 items-center">
       <span
         v-if="lang"
-        class="font-title mt-2 bg-gray-lightest dark:bg-gray-darker p-1 text-sm leading-tight flex-grow-0 flex-shrink basis-0 self-start uppercase"
+        class="font-title mt-2 bg-blue-graphite/15 p-1 text-sm leading-tight text-corbeau flex-grow-0 flex-shrink basis-0 self-start uppercase dark:bg-blue-graphite dark:text-perfect-white"
         :title="language"
         :aria-label="language"
         >{{ lang }}</span
@@ -16,10 +16,10 @@
     </h2>
     <base-texts-the-time
       :date="date"
-      class="text-gray-darker dark:text-gray-light font-bold leading-tight text-sm pl-12 mb-4 block"
+      class="text-blue-graphite dark:text-perfect-white/75 font-bold leading-tight text-sm pl-12 mb-4 block"
     />
     <!-- eslint-disable-next-line vue/no-v-html -->
-    <p class="text-gray-darker dark:text-gray-lightest overflow-hidden leading-loose pl-12" v-html="extract" />
+    <p class="text-blue-graphite dark:text-perfect-white overflow-hidden leading-loose pl-12" v-html="extract" />
   </article>
 </template>
 

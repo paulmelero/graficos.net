@@ -27,7 +27,7 @@
 
     <NewsletterSignup variant="page" class="mt-12" />
 
-    <p class="mt-6 text-sm text-gray-dark dark:text-gray-light">
+    <p class="mt-6 text-sm text-blue-graphite dark:text-perfect-white/75">
       I only use your email to send GRAFICOZZ. Read the
       <NuxtLink to="/privacy">privacy policy</NuxtLink>.
     </p>
