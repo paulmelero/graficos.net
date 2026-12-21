@@ -4,7 +4,7 @@
     class="border-t border-perfect-white/10 bg-blue-graphite text-perfect-white dark:bg-corbeau"
   >
     <div
-      class="container mx-auto grid min-h-[50vh] items-center gap-8 px-10 lg:grid-cols-[auto_1fr_auto]"
+      class="container mx-auto grid min-h-[50vh] items-center gap-8 px-10 py-10 lg:grid-cols-[auto_1fr_auto] lg:py-0"
     >
       <div class="hidden lg:flex lg:justify-end">
         <svg
@@ -37,9 +37,7 @@
           />
         </svg>
       </div>
-      <div
-        class="text-center text-perfect-white lg:flex lg:items-center lg:justify-center font-ibm pt-8 lg:pt-0"
-      >
+      <div class="text-center text-perfect-white lg:flex lg:items-center lg:justify-center font-ibm">
         <NuxtImg
           src="/images/sticker.webp"
           width="96"
