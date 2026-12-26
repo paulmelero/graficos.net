@@ -22,7 +22,7 @@
     "newsletter:build": "pnpm --dir newsletter build",
     "newsletter:preview": "pnpm --dir newsletter preview",
     "newsletter:send": "pnpm --dir newsletter send",
-    "comments:dev": "NODE_OPTIONS=--no-experimental-webstorage nuxt dev comments",
+    "comments:dev": "NODE_OPTIONS=--no-experimental-webstorage nuxt dev comments --dotenv ../.env",
     "comments:migrate": "wrangler d1 migrations apply graficos-net-comments --local --config comments/wrangler.json",
     "comments:migrate:auth": "wrangler d1 migrations apply graficos-net-comments --local --config comments/wrangler.auth.json",
     "comments:build": "NODE_OPTIONS=\"--max-old-space-size=6144 --no-experimental-webstorage\" nuxt build comments",
