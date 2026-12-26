@@ -6,7 +6,7 @@
     {
       "binding": "DB",
       "database_name": "graficos-net-comments",
-      "database_id": "local-graficos-net-comments",
+      "database_id": "5841e18f-9f86-41cb-b6c2-16e97db608ab",
       "migrations_dir": "./migrations-auth"
     }
   ]
