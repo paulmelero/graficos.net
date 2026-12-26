@@ -22,6 +22,11 @@
     "newsletter:build": "pnpm --dir newsletter build",
     "newsletter:preview": "pnpm --dir newsletter preview",
     "newsletter:send": "pnpm --dir newsletter send",
+    "comments:dev": "NODE_OPTIONS=--no-experimental-webstorage nuxt dev comments",
+    "comments:migrate": "wrangler d1 migrations apply graficos-net-comments --local --config comments/wrangler.json",
+    "comments:migrate:auth": "wrangler d1 migrations apply graficos-net-comments --local --config comments/wrangler.auth.json",
+    "comments:build": "NODE_OPTIONS=\"--max-old-space-size=6144 --no-experimental-webstorage\" nuxt build comments",
+    "comments:deploy": "pnpm comments:build && wrangler deploy --config comments/wrangler.json",
     "test": "vitest",
     "test:smoke": "vitest run --config vitest.smoke.config.ts"
   },
@@ -40,10 +45,13 @@
     ]
   },
   "dependencies": {
+    "@graficos/nuxt-comments": "^0.5.2",
     "@nuxt/fonts": "^1.2.2",
+    "@nuxtjs/better-auth": "^0.3.19",
     "@types/three": "^0.182.0",
     "@vueuse/core": "^15.0.0",
     "@vueuse/nuxt": "^15.0.0",
+    "better-auth": "^1.7.32",
     "better-sqlite3": "^13.2.0",
     "feed": "^5.2.0",
     "nitro": "^3.0.261103-rc",
@@ -68,6 +76,7 @@
     "@vue/test-utils": "^2.4.6",
     "happy-dom": "^20.14.5",
     "lightningcss": "^1.31.1",
+    "nitro-cloudflare-dev": "^0.2.2",
     "nuxt-content-twoslash": "^0.4.0",
     "oxfmt": "^0.79.0",
     "oxlint": "^1.94.0",
