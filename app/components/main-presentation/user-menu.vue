@@ -7,7 +7,7 @@
         popovertarget="user-menu"
         :aria-expanded="menuOpen ? 'true' : 'false'"
         aria-controls="user-menu"
-        class="flex items-center gap-1 rounded-full p-1 text-perfect-white transition-colors hover:text-often-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-often-orange aria-expanded:text-often-orange"
+        class="user-menu-trigger flex items-center gap-1 rounded-full p-1 text-perfect-white transition-colors hover:text-often-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-often-orange aria-expanded:text-often-orange"
       >
         <img
           v-if="user.image"
@@ -94,6 +94,10 @@ async function logout() {
 </script>
 
 <style scoped>
+.user-menu-trigger {
+  anchor-name: --user-menu-trigger;
+}
+
 .user-menu-panel {
   box-sizing: border-box;
   max-inline-size: calc(100vi - 2rem);
@@ -101,6 +105,7 @@ async function logout() {
 
 @supports (top: anchor(bottom)) {
   .user-menu-panel {
+    position-anchor: --user-menu-trigger;
     inset: auto;
     top: anchor(bottom);
     right: anchor(right);
