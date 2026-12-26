@@ -80,6 +80,7 @@
           </div>
         </ClientOnly>
         <MainPresentationIconsMenu
+          hide-socials
           class="transition-all duration-300 ease-out"
           :style="{
             transitionDelay: show ? `${links.length * 100}ms` : '0ms',

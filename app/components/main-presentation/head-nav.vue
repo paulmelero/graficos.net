@@ -24,25 +24,9 @@
       </template>
     </ul>
     <div class="mr-2 flex items-center gap-2 justify-self-end">
-      <ClientOnly>
-        <div v-if="ready && loggedIn" class="hidden items-center gap-3 sm:flex">
-          <NuxtLink
-            to="/profile"
-            class="my-0 text-sm text-perfect-white no-underline transition-colors hover:text-often-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-often-orange dark:text-perfect-white dark:hover:text-often-orange"
-            >Profile</NuxtLink
-          >
-          <button
-            type="button"
-            class="my-0 p-0 text-sm font-normal text-perfect-white transition-colors hover:text-often-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-often-orange dark:text-perfect-white dark:hover:text-often-orange"
-            @click="signOut()"
-          >
-            Log out
-          </button>
-          <span class="mx-1 h-6 w-px bg-perfect-white/20" aria-hidden="true" />
-        </div>
-      </ClientOnly>
+      <MainPresentationUserMenu />
       <main-presentation-burger-menu ref="burgerMenu" class="flex sm:hidden" />
-      <main-presentation-icons-menu class="hidden sm:flex" />
+      <main-presentation-icons-menu hide-socials class="hidden sm:flex" />
     </div>
   </nav>
 </template>
@@ -50,8 +34,6 @@
 <script lang="ts" setup>
 import type BurgerMenu from './burger-menu.vue'
 import { links } from '../../config/pages'
-
-const { ready, loggedIn, signOut } = useUserSession()
 
 const burgerMenu = ref<InstanceType<typeof BurgerMenu> | null>(null)
 const closeBurgerMenu = () => {
