@@ -38,7 +38,7 @@
             height="32"
             loading="lazy"
             referrerpolicy="no-referrer"
-            class="h-8 w-8 shrink-0 rounded-full border border-blue-graphite/15 object-cover dark:border-perfect-white/15"
+            class="h-8 w-8 m-0 shrink-0 rounded-full border border-blue-graphite/15 object-cover dark:border-perfect-white/15"
           />
           <span
             v-else
