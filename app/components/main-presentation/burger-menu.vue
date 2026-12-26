@@ -61,6 +61,24 @@
             </nuxt-link>
           </li>
         </ul>
+        <ClientOnly>
+          <div v-if="ready && loggedIn" class="flex flex-col items-center gap-4">
+            <NuxtLink
+              to="/profile"
+              class="text-xl text-perfect-white no-underline hover:text-often-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-often-orange"
+              @click="isOpen = false"
+            >
+              Profile
+            </NuxtLink>
+            <button
+              type="button"
+              class="p-0 text-xl font-normal text-perfect-white hover:text-often-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-often-orange"
+              @click="logoutFromMenu"
+            >
+              Log out
+            </button>
+          </div>
+        </ClientOnly>
         <MainPresentationIconsMenu
           class="transition-all duration-300 ease-out"
           :style="{
@@ -79,8 +97,15 @@ import { useMagicKeys, useScrollLock } from '@vueuse/core'
 
 import { linksWithHome as links } from '../../config/pages'
 
+const { ready, loggedIn, signOut } = useUserSession()
+
 const isOpen = ref(false)
 const show = ref(false)
+
+async function logoutFromMenu() {
+  await signOut().catch(() => {})
+  isOpen.value = false
+}
 
 defineExpose({ isOpen })
 

@@ -111,6 +111,19 @@
           </div>
         </div>
       </template>
+
+      <template #footer>
+        <p class="mt-4 mb-0 text-xs font-ibm text-blue-graphite/75 dark:text-perfect-white/60">
+          Comments are public. See how I handle your data in the
+          <NuxtLink to="/privacy" class="underline underline-offset-2 hover:text-lush-aqua dark:hover:text-often-orange"
+            >privacy policy</NuxtLink
+          >
+          and manage your account on your
+          <NuxtLink to="/profile" class="underline underline-offset-2 hover:text-lush-aqua dark:hover:text-often-orange"
+            >profile</NuxtLink
+          >.
+        </p>
+      </template>
     </Comments>
   </div>
 </template>

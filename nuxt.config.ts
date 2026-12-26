@@ -115,6 +115,7 @@ export default defineNuxtConfig({
     '/opensource': { prerender: true },
     '/opensource/**': { prerender: true },
     '/privacy': { prerender: true },
+    '/profile': { prerender: true },
     '/slashes': { prerender: true },
     '/slashes/**': { prerender: true },
   },

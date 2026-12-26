@@ -72,4 +72,10 @@ describe('comments smoke (dev)', () => {
     expect(response.status).toBe(200)
     expect(await response.json()).toBeNull()
   })
+
+  it('rejects unauthenticated account deletion', async () => {
+    const response = await fetch(url('/api/me'), { method: 'DELETE' })
+
+    expect(response.status).toBe(401)
+  })
 })

@@ -17,4 +17,9 @@ const socialProviders = {
     }),
 }
 
-export default defineServerAuth({ socialProviders })
+export default defineServerAuth({
+  // Self-service account deletion from the profile page; requires a session
+  // newer than Better Auth's default freshAge (1 day).
+  user: { deleteUser: { enabled: true } },
+  socialProviders,
+})
