@@ -1,0 +1,13 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "graficos-net-comments",
+  "compatibility_date": "2025-07-20",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "graficos-net-comments",
+      "database_id": "local-graficos-net-comments",
+      "migrations_dir": "./migrations-auth"
+    }
+  ]
+}

@@ -18,6 +18,7 @@
     <div v-if="post" class="post-container">
       <ContentRenderer :value="post" class="py-10" />
       <NewsletterSignup variant="post" />
+      <BlogComments :resource="route.path" />
     </div>
   </article>
 </template>

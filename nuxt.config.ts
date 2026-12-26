@@ -25,6 +25,8 @@ const lightCodeTheme = {
 
 const APP_NAME = 'graficos.net'
 const APP_URL = 'https://graficos.net' // do not end it in slash
+const SITE_URL =
+  process.env.NUXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === 'development' ? 'http://localhost:1337' : APP_URL)
 const MAX_PREFETCH_SIZE = 100 * 1024
 
 let clientDir = ''
@@ -51,6 +53,7 @@ export default defineNuxtConfig({
     public: {
       APP_NAME,
       APP_URL,
+      siteUrl: SITE_URL,
       NEWSLETTER_URL: 'https://newsletter.graficos.net', // do not end it in slash
       TURNSTILE_SITE_KEY: process.env.TURNSTILE_SITE_KEY || '0x4AAAAAAGgvaELmmJN9WWfU',
       WEBMENTIONS_TOKEN: 'iNlunTkDd9uJ93CWoVrhYw',
@@ -77,6 +80,11 @@ export default defineNuxtConfig({
   },
 
   $development: {
+    // Comments API + Better Auth run in the separate Worker at comments/.
+    // A route rule beats the module's own server handlers; devProxy alone does not.
+    routeRules: {
+      '/api/**': { proxy: 'http://localhost:1338/api/**' },
+    },
     nitro: {
       alias: {
         'sqlite3.wasm': fileURLToPath(new URL('server/sqlite3-wasm.cjs', import.meta.url)),
@@ -170,6 +178,7 @@ export default defineNuxtConfig({
     '@nuxtjs/color-mode',
     '@nuxt/fonts',
     '@vueuse/nuxt',
+    '@graficos/nuxt-comments',
     function nitroV2Compat(_options, nuxt) {
       nuxt.hook('nitro:config', (config) => {
         // @nuxtjs/color-mode still uses Nitro v2's externals.inline.
@@ -185,6 +194,11 @@ export default defineNuxtConfig({
       })
     },
   ],
+
+  comments: {
+    components: { prefix: '' },
+    reactions: { enabled: true, types: ['like'] },
+  },
 
   content: {
     build: {
