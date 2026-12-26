@@ -29,7 +29,7 @@
       </template>
 
       <template #comment-author="{ comment }">
-        <div class="mb-3 flex items-center gap-3">
+        <div class="mb-3 flex items-start gap-3">
           <img
             v-if="comment.authorImage"
             :src="comment.authorImage"
