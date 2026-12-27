@@ -1,6 +1,6 @@
 <template>
   <div class="post-container pb-16">
-    <BaseTextsTheTitle class="mb-12">
+    <GSectionTitle class="mb-12">
       <h1 class="text-2xl sm:text-3xl">Topics</h1>
       <template #subtitle>
         <p>
@@ -8,7 +8,7 @@
           touches it — articles, newsletter drops and collections — and has its own RSS feed.
         </p>
       </template>
-    </BaseTextsTheTitle>
+    </GSectionTitle>
 
     <section
       v-for="(group, index) in groups"
@@ -23,7 +23,7 @@
       </header>
       <ul class="m-0 grid list-none gap-4 p-0 sm:grid-cols-2">
         <li v-for="topic in group.topics" :key="topic.slug">
-          <article class="card flex h-full flex-col">
+          <GCard class="flex h-full flex-col">
             <h3 class="mb-2 text-xl font-title">
               <NuxtLink :to="`/topics/${topic.slug}`" class="no-underline hover:underline">{{ topic.title }}</NuxtLink>
             </h3>
@@ -31,7 +31,7 @@
             <p class="mt-auto mb-0 font-ibm text-xs text-blue-graphite dark:text-perfect-white/75">
               {{ topic.count }} {{ topic.count === 1 ? 'entry' : 'entries' }}
             </p>
-          </article>
+          </GCard>
         </li>
       </ul>
     </section>
@@ -41,6 +41,8 @@
 </template>
 
 <script setup lang="ts">
+import { GCard } from '@graficos/g-card'
+import { GSectionTitle } from '@graficos/g-section-title'
 import { buildCollectionPage } from '~/config/jsonld'
 import { groupTopics, topicContentCount, topicSlugFromPath } from '~/config/topics'
 

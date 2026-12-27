@@ -1,32 +1,36 @@
 <template>
   <div class="absolute container px-10 lg:pl-0 inset-x-0 top-[calc(105svh+96px)] h-[calc(95svh-96px*2)] z-20">
     <div class="grid lg:grid-cols-3 container py-4">
-      <BaseTextsTheTitle class="mb-16 lg:col-span-2 lg:col-start-2">
+      <GSectionTitle class="mb-16 lg:col-span-2 lg:col-start-2">
         <h2 class="text-2xl sm:text-3xl">Some personal projects</h2>
         <template #subtitle>
           <p>A few things I've built and maintain.</p>
         </template>
-      </BaseTextsTheTitle>
+      </GSectionTitle>
     </div>
     <div class="grid lg:grid-cols-3 container pb-4 mx-auto">
       <div class="lg:col-span-2 lg:col-start-2 grid gap-4 lg:grid-cols-3">
-        <NuxtLink
+        <GCard
           v-for="project in recentProjects"
           :key="project.link"
+          :as="NuxtLink"
           :to="project.link"
-          class="card text-lush-aqua dark:text-often-orange no-underline"
+          class="text-lush-aqua dark:text-often-orange no-underline"
         >
           <h3 class="text-2xl font-title mb-2">
             {{ project.title }}
           </h3>
           <p class="text-sm text-blue-graphite dark:text-perfect-white/75">{{ project.description }}</p>
-        </NuxtLink>
+        </GCard>
       </div>
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
+import { NuxtLink } from '#components'
+import { GCard } from '@graficos/g-card'
+import { GSectionTitle } from '@graficos/g-section-title'
 const recentProjects = Object.freeze([
   {
     title: 'FlipTheCoin.app',

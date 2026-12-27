@@ -1,23 +1,37 @@
 /* Tailwind v4 CSS-first config. Seeded from the old tailwind.config.ts. */
+@import '@graficos/g-theme/tokens.css';
 @import 'tailwindcss';
 @import './_base.css';
 @import './_components.css';
-@import './_theme-transition.css';
+@import '@graficos/g-avatar/style.css';
+@import '@graficos/g-breadcrumb/style.css';
+@import '@graficos/g-button/style.css';
+@import '@graficos/g-card/style.css';
+@import '@graficos/g-external-link/style.css';
+@import '@graficos/g-footer/style.css';
+@import '@graficos/g-header/style.css';
+@import '@graficos/g-logo/style.css';
+@import '@graficos/g-page-layout/style.css';
+@import '@graficos/g-pattern-edges/style.css';
+@import '@graficos/g-section-title/style.css';
+@import '@graficos/g-tag/style.css';
+@import '@graficos/g-theme-switcher/style.css';
+@import '@graficos/g-time/style.css';
 
 @source not "../../../newsletter";
 @source not "../../../.agents";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Palette: oklab conversions of the brand hex values. */
+/* Palette aliases: the oklab brand values live in @graficos/g-theme/tokens.css. */
 :root {
-  --palette-corbeau: oklab(0.1912 0.0046 -0.0175); /* #13131c */
-  --palette-blue-graphite: oklab(0.3454 0.0059 -0.0108); /* #3A383F */
-  --palette-dark-ages: oklab(0.6815 0.0022 -0.0161); /* #9698A3 */
-  --palette-often-orange: oklab(0.715 0.1481 0.1039); /* #FF714E */
-  --palette-lush-aqua: oklab(0.368 -0.0426 -0.0715); /* #004466 */
-  --palette-perfect-white: oklab(0.9507 0.0021 0.0006); /* #F0EEEE */
-  --palette-white: oklab(1 0 0); /* #FFFFFF */
+  --palette-corbeau: var(--g-color-corbeau);
+  --palette-blue-graphite: var(--g-color-blue-graphite);
+  --palette-dark-ages: var(--g-color-dark-ages);
+  --palette-often-orange: var(--g-color-often-orange);
+  --palette-lush-aqua: var(--g-color-lush-aqua);
+  --palette-perfect-white: var(--g-color-perfect-white);
+  --palette-white: var(--g-color-white);
   --border-color: var(--palette-often-orange);
   --border-color-dark: var(--palette-often-orange);
 }

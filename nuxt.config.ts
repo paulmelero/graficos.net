@@ -44,17 +44,23 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   builder: 'rsbuild',
 
-  // Theme switches animate via View Transitions; cut element transitions so
-  // each snapshot captures the final palette instead of mid-colour values.
-  colorMode: {
-    disableTransition: true,
-  },
-
   devServer: {
     port: 1337,
   },
 
   css: ['~/assets/css/main.css'],
+
+  app: {
+    head: {
+      script: [
+        {
+          key: 'theme-init',
+          innerHTML:
+            "(() => { try { var stored = localStorage.getItem('g-color-mode'); if (!stored) { var legacy = localStorage.getItem('nuxt-color-mode'); if (legacy === 'dark' || legacy === 'light' || legacy === 'system') { stored = legacy; localStorage.setItem('g-color-mode', legacy); } } var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches; if (stored === 'dark' || ((!stored || stored === 'system') && prefersDark)) document.documentElement.classList.add('dark'); } catch (error) {} })()",
+        },
+      ],
+    },
+  },
 
   runtimeConfig: {
     public: {
@@ -222,24 +228,9 @@ export default defineNuxtConfig({
     'nuxt-content-twoslash',
     '@nuxt/content',
     '@nuxt/image',
-    '@nuxtjs/color-mode',
     '@nuxt/fonts',
     '@vueuse/nuxt',
     '@graficos/nuxt-comments',
-    function nitroV2Compat(_options, nuxt) {
-      nuxt.hook('nitro:config', (config) => {
-        // @nuxtjs/color-mode still uses Nitro v2's externals.inline.
-        const externals = (config as { externals?: { inline?: string[] } }).externals
-        if (externals && Object.keys(externals).every((key) => key === 'inline')) {
-          config.noExternals = [
-            ...(Array.isArray(config.noExternals) ? config.noExternals : []),
-            ...(externals.inline ?? []),
-          ]
-          delete (config as { externals?: unknown }).externals
-          delete (nuxt.options.nitro as { externals?: unknown }).externals
-        }
-      })
-    },
   ],
 
   comments: {

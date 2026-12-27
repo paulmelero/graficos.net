@@ -1,8 +1,8 @@
 <template>
   <section class="post-container mx-auto py-10">
-    <BaseTextsTheTitle v-if="page" class="mb-6">
+    <GSectionTitle v-if="page" class="mb-6">
       <h1 class="text-2xl sm:text-3xl">{{ page.title }}</h1>
-    </BaseTextsTheTitle>
+    </GSectionTitle>
     <BaseTextsTheBreadcrumb
       v-if="page"
       class="mb-12"
@@ -18,6 +18,7 @@
 </template>
 
 <script lang="ts" setup>
+import { GSectionTitle } from '@graficos/g-section-title'
 definePageMeta({
   layout: 'post',
 })

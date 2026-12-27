@@ -30,23 +30,12 @@
 
       <template #comment-author="{ comment }">
         <div class="mb-3 flex items-start gap-3">
-          <img
-            v-if="comment.authorImage"
-            :src="comment.authorImage"
+          <GAvatar
+            :src="comment.authorImage || undefined"
+            :name="comment.authorName ?? undefined"
             alt=""
-            width="32"
-            height="32"
-            loading="lazy"
-            referrerpolicy="no-referrer"
-            class="h-8 w-8 m-0 shrink-0 rounded-full border border-blue-graphite/15 object-cover dark:border-perfect-white/15"
+            class="m-0 shrink-0"
           />
-          <span
-            v-else
-            aria-hidden="true"
-            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-graphite/10 font-ibm text-sm font-bold text-corbeau dark:bg-perfect-white/10 dark:text-perfect-white"
-          >
-            {{ authorInitial(comment.authorName) }}
-          </span>
           <div class="min-w-0">
             <p class="mb-0 truncate font-ibm text-sm font-bold text-corbeau dark:text-perfect-white">
               {{ comment.authorName ?? t('deletedAuthor') }}
@@ -99,15 +88,15 @@
         >
           <p class="mb-4 text-blue-graphite dark:text-perfect-white/75">Sign in to leave a comment.</p>
           <div class="flex flex-wrap gap-3">
-            <button
+            <GButton
               v-for="provider in loginProviders"
               :key="provider"
               type="button"
-              class="pill-button text-sm disabled:cursor-not-allowed disabled:opacity-50"
+              class="text-sm"
               @click="signIn(provider)"
             >
               Continue with {{ providerLabel(provider) }}
-            </button>
+            </GButton>
           </div>
         </div>
       </template>
@@ -129,6 +118,8 @@
 </template>
 
 <script setup lang="ts">
+import { GAvatar } from '@graficos/g-avatar'
+import { GButton } from '@graficos/g-button'
 defineProps<{ resource: string }>()
 
 const { t } = useCommentsMessages()
@@ -138,10 +129,6 @@ const providers = ['github', 'google']
 const providerLabels: Record<string, string> = { github: 'GitHub', google: 'Google' }
 function providerLabel(provider: string) {
   return providerLabels[provider] ?? provider
-}
-
-function authorInitial(name?: string | null) {
-  return (name ?? '').trim().charAt(0).toUpperCase() || '?'
 }
 
 const dateFormatter = new Intl.DateTimeFormat('en-GB', {

@@ -1,19 +1,19 @@
 <template>
   <div v-if="topic" class="post-container pb-16">
-    <BaseTextsTheTitle class="mb-4">
+    <GSectionTitle class="mb-4">
       <p class="mb-2 font-ibm text-sm text-blue-graphite dark:text-perfect-white/75">Topic</p>
       <h1 class="text-2xl sm:text-3xl">{{ topic.title }}</h1>
       <template #subtitle>
         <p>{{ topic.description }}</p>
       </template>
-    </BaseTextsTheTitle>
+    </GSectionTitle>
     <BaseTextsTheBreadcrumb class="mb-8" :parent="{ to: '/topics', label: 'Topics' }" :current="topic.title" />
 
     <div class="mb-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-      <a :href="feedPath" class="pill-button inline-flex items-center gap-2 font-ibm text-sm no-underline">
+      <GButton :href="feedPath" class="inline-flex items-center gap-2 font-ibm text-sm font-normal no-underline">
         <GIcon name="material-symbols-light:rss-feed-rounded" :size="18" aria-hidden="true" />
         RSS feed
-      </a>
+      </GButton>
     </div>
 
     <div v-if="relatedTopics.length" class="mb-12">
@@ -53,6 +53,8 @@
 </template>
 
 <script setup lang="ts">
+import { GButton } from '@graficos/g-button'
+import { GSectionTitle } from '@graficos/g-section-title'
 import { buildCollectionPage } from '~/config/jsonld'
 import { findTopic, topicContentItems, topicSlugFromPath } from '~/config/topics'
 

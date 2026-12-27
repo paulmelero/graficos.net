@@ -2,30 +2,14 @@
   <ClientOnly>
     <div v-if="ready && loggedIn && user" class="hidden sm:block">
       <button
-        id="user-menu-trigger"
+        :id="triggerId"
         type="button"
-        popovertarget="user-menu"
+        :popovertarget="menuId"
         :aria-expanded="menuOpen ? 'true' : 'false'"
-        aria-controls="user-menu"
+        :aria-controls="menuId"
         class="user-menu-trigger flex items-center gap-1 rounded-full p-1 text-perfect-white transition-colors hover:text-often-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-often-orange aria-expanded:text-often-orange"
       >
-        <img
-          v-if="user.image"
-          :src="user.image"
-          alt=""
-          width="32"
-          height="32"
-          referrerpolicy="no-referrer"
-          aria-hidden="true"
-          class="h-8 w-8 rounded-full border border-perfect-white/25 object-cover"
-        />
-        <span
-          v-else
-          aria-hidden="true"
-          class="flex h-8 w-8 items-center justify-center rounded-full bg-perfect-white/10 font-ibm text-sm font-bold text-perfect-white"
-        >
-          {{ initial }}
-        </span>
+        <GAvatar :src="user.image || undefined" :name="user.name ?? undefined" alt="" class="user-avatar" />
         <svg
           viewBox="0 0 20 20"
           fill="currentColor"
@@ -43,7 +27,7 @@
       </button>
 
       <nav
-        id="user-menu"
+        :id="menuId"
         ref="menu"
         popover="auto"
         aria-label="Account"
@@ -63,15 +47,40 @@
       </nav>
     </div>
   </ClientOnly>
+
+  <ClientOnly>
+    <div v-if="ready && loggedIn" class="flex flex-col items-center gap-4 sm:hidden">
+      <NuxtLink
+        to="/profile"
+        class="text-xl text-perfect-white no-underline hover:text-often-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-often-orange"
+        @click="emit('navigate')"
+      >
+        Profile
+      </NuxtLink>
+      <button
+        type="button"
+        class="p-0 text-xl font-normal text-perfect-white hover:text-often-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-often-orange"
+        @click="logoutFromMenu"
+      >
+        Log out
+      </button>
+    </div>
+  </ClientOnly>
 </template>
 
 <script setup lang="ts">
+import { GAvatar } from '@graficos/g-avatar'
+
+const emit = defineEmits<{
+  navigate: []
+}>()
+
 const { user, ready, loggedIn, signOut } = useUserSession()
 
+const triggerId = useId()
+const menuId = useId()
 const menu = useTemplateRef<HTMLElement>('menu')
 const menuOpen = ref(false)
-
-const initial = computed(() => (user.value?.name ?? '').trim().charAt(0).toUpperCase() || '?')
 
 const menuItemClass =
   'flex w-full items-center rounded px-2 py-1.5 text-left font-ibm text-sm font-normal text-corbeau no-underline transition-colors hover:bg-blue-graphite/5 hover:text-lush-aqua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lush-aqua dark:text-perfect-white dark:hover:bg-perfect-white/10 dark:hover:text-often-orange dark:focus-visible:outline-often-orange'
@@ -91,11 +100,22 @@ async function logout() {
   closeMenu()
   await signOut().catch(() => {})
 }
+
+async function logoutFromMenu() {
+  await signOut().catch(() => {})
+  emit('navigate')
+}
 </script>
 
 <style scoped>
 .user-menu-trigger {
   anchor-name: --user-menu-trigger;
+}
+
+.user-menu-trigger .user-avatar {
+  --g-border: color-mix(in oklab, var(--g-color-perfect-white) 25%, transparent);
+  --g-bg-inset: color-mix(in oklab, var(--g-color-perfect-white) 10%, transparent);
+  --g-text: var(--g-color-perfect-white);
 }
 
 .user-menu-panel {

@@ -1,8 +1,8 @@
 <template>
   <section class="post-container mx-auto py-10">
-    <BaseTextsTheTitle v-if="page" class="mb-6">
+    <GSectionTitle v-if="page" class="mb-6">
       <h1 class="text-2xl sm:text-3xl">{{ page.title }}</h1>
-    </BaseTextsTheTitle>
+    </GSectionTitle>
     <BaseTextsTheBreadcrumb
       v-if="page"
       class="mb-12"
@@ -18,13 +18,13 @@
         <tr v-if="page.url">
           <td class="pr-2">Website:</td>
           <td>
-            <BaseTextsExternalLink :href="page.url" has-icon>{{ page.url }}</BaseTextsExternalLink>
+            <GExternalLink :href="page.url" has-icon>{{ page.url }}</GExternalLink>
           </td>
         </tr>
         <tr v-if="page.repositoryUrl">
           <td class="pr-2">Repository:</td>
           <td>
-            <BaseTextsExternalLink :href="page.repositoryUrl" has-icon>{{ page.repositoryUrl }}</BaseTextsExternalLink>
+            <GExternalLink :href="page.repositoryUrl" has-icon>{{ page.repositoryUrl }}</GExternalLink>
           </td>
         </tr>
       </tbody>
@@ -38,6 +38,8 @@
 </template>
 
 <script lang="ts" setup>
+import { GExternalLink } from '@graficos/g-external-link'
+import { GSectionTitle } from '@graficos/g-section-title'
 import { buildSoftwareSourceCode } from '~/config/jsonld'
 
 definePageMeta({

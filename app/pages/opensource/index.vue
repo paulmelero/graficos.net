@@ -1,6 +1,6 @@
 <template>
   <article class="post-container">
-    <BaseTextsTheTitle class="mb-24">
+    <GSectionTitle class="mb-24">
       <h1 class="text-2xl sm:text-3xl">Open Source Software Projects</h1>
       <template #subtitle>
         <p>
@@ -9,11 +9,11 @@
         </p>
         <p>If you want to contribute, please do so!</p>
       </template>
-    </BaseTextsTheTitle>
+    </GSectionTitle>
     <section>
       <ul class="m-0 flex w-full list-none flex-col p-0">
         <li v-for="project in projects" :key="project.path" class="mb-8">
-          <article class="card">
+          <GCard>
             <h2 class="mb-2 flex flex-wrap items-center gap-1 text-2xl font-title">
               <span
                 v-if="project.yearCreated"
@@ -31,7 +31,7 @@
             <p class="overflow-hidden pl-12 leading-loose text-blue-graphite dark:text-perfect-white">
               {{ project.summary }}
             </p>
-          </article>
+          </GCard>
         </li>
       </ul>
     </section>
@@ -39,6 +39,8 @@
 </template>
 
 <script lang="ts" setup>
+import { GCard } from '@graficos/g-card'
+import { GSectionTitle } from '@graficos/g-section-title'
 import { buildCollectionPage } from '~/config/jsonld'
 
 const { APP_URL } = useRuntimeConfig().public

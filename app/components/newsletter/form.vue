@@ -47,13 +47,9 @@
 
     <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center justify-between">
       <div class="flex flex-col gap-2">
-        <button
-          type="submit"
-          class="pill-button w-full disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
-          :disabled="status === 'loading'"
-        >
+        <GButton type="submit" class="w-full sm:w-auto" :disabled="status === 'loading'">
           {{ status === 'loading' ? 'Subscribing…' : 'Subscribe' }}
-        </button>
+        </GButton>
 
         <div
           v-if="message"
@@ -83,6 +79,8 @@
 
 <script lang="ts" setup>
 import { useId } from 'vue'
+import { GButton } from '@graficos/g-button'
+import { useColorMode } from '@graficos/g-theme-switcher'
 
 const { NEWSLETTER_URL, TURNSTILE_SITE_KEY } = useRuntimeConfig().public
 const endpoint = `${NEWSLETTER_URL}/api/subscribe`
@@ -103,7 +101,7 @@ type Turnstile = {
 
 const getTurnstile = () => (window as Window & { turnstile?: Turnstile }).turnstile
 
-const colorMode = useColorMode()
+const { resolved: resolvedColorMode } = useColorMode()
 const turnstileEl = ref<HTMLElement>()
 const turnstileToken = ref('')
 let turnstileWidgetId: string | undefined
@@ -134,7 +132,7 @@ onMounted(async () => {
 
   turnstileWidgetId = turnstile.render(turnstileEl.value, {
     sitekey: TURNSTILE_SITE_KEY,
-    theme: colorMode.value === 'dark' ? 'dark' : 'light',
+    theme: resolvedColorMode.value === 'dark' ? 'dark' : 'light',
     callback: (token) => {
       turnstileToken.value = token
     },

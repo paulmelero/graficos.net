@@ -1,5 +1,5 @@
 <template>
-  <div class="card">
+  <GCard as="div">
     <h3 class="font-ibm dark:font-thin mb-4">{{ sectionTitle }}</h3>
     <div v-if="Object.keys(tags).length">
       <ul class="flex gap-2 flex-wrap mb-4">
@@ -40,10 +40,12 @@
       Go back to <nuxt-link to="/blog" class="text-lush-aqua dark:text-often-orange">the blog</nuxt-link> to see all
       posts.
     </p>
-  </div>
+  </GCard>
 </template>
 
 <script lang="ts" setup>
+import { GCard } from '@graficos/g-card'
+
 const props = withDefaults(
   defineProps<{
     tags: Record<string, number>

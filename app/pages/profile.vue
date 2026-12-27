@@ -1,11 +1,11 @@
 <template>
   <article class="post-container">
-    <BaseTextsTheTitle class="mb-12">
+    <GSectionTitle class="mb-12">
       <h1 class="text-2xl sm:text-3xl">Profile</h1>
       <template #subtitle>
         <p>Your account and the data linked to your comments.</p>
       </template>
-    </BaseTextsTheTitle>
+    </GSectionTitle>
 
     <ClientOnly>
       <div v-if="ready && loggedIn && user">
@@ -14,22 +14,12 @@
         >
           <h2 class="mb-4 font-ibm text-lg font-bold">Account</h2>
           <div class="flex items-start gap-4">
-            <img
-              v-if="user.image"
-              :src="user.image"
+            <GAvatar
+              :src="user.image || undefined"
+              :name="user.name ?? undefined"
               alt=""
-              width="56"
-              height="56"
-              referrerpolicy="no-referrer"
-              class="h-14 w-14 shrink-0 rounded-full border border-blue-graphite/15 object-cover dark:border-perfect-white/15"
+              style="--g-avatar-size: 3.5rem; --g-avatar-font-size: 1.125rem"
             />
-            <span
-              v-else
-              aria-hidden="true"
-              class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-blue-graphite/10 font-ibm text-lg font-bold text-corbeau dark:bg-perfect-white/10 dark:text-perfect-white"
-            >
-              {{ authorInitial(user.name) }}
-            </span>
             <div class="min-w-0">
               <p class="mb-0 truncate font-ibm font-bold">{{ user.name }}</p>
               <p class="mb-0 truncate text-sm text-blue-graphite/75 dark:text-perfect-white/70">{{ user.email }}</p>
@@ -66,9 +56,9 @@
             >
               <p class="mb-3 text-sm font-bold">Are you sure? This cannot be undone.</p>
               <div class="flex flex-wrap items-center gap-3">
-                <button type="button" class="pill-button text-sm" :disabled="deleting" @click="confirmDelete">
+                <GButton type="button" class="text-sm" :disabled="deleting" @click="confirmDelete">
                   {{ deleting ? 'Deleting…' : 'Yes, delete everything' }}
-                </button>
+                </GButton>
                 <button type="button" :class="secondaryButton" :disabled="deleting" @click="deleteOpen = false">
                   Cancel
                 </button>
@@ -106,15 +96,15 @@
           Sign in to manage your account and comment data.
         </p>
         <div class="flex flex-wrap gap-3">
-          <button
+          <GButton
             v-for="provider in providers"
             :key="provider"
             type="button"
-            class="pill-button text-sm"
+            class="text-sm"
             @click="signIn(provider)"
           >
             Continue with {{ providerLabel(provider) }}
-          </button>
+          </GButton>
         </div>
       </section>
 
@@ -132,6 +122,9 @@
 </template>
 
 <script setup lang="ts">
+import { GAvatar } from '@graficos/g-avatar'
+import { GButton } from '@graficos/g-button'
+import { GSectionTitle } from '@graficos/g-section-title'
 // User data must never land in prerendered HTML, so the page content is
 // client-only. The worker session is fetched after hydration.
 useSeoMeta({
@@ -146,10 +139,6 @@ const providers = ['github', 'google']
 const providerLabels: Record<string, string> = { github: 'GitHub', google: 'Google' }
 function providerLabel(provider: string) {
   return providerLabels[provider] ?? provider
-}
-
-function authorInitial(name?: string | null) {
-  return (name ?? '').trim().charAt(0).toUpperCase() || '?'
 }
 
 const secondaryButton =

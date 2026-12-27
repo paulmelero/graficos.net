@@ -8,12 +8,7 @@
   >
     <template v-for="(network, i) in socialNetworks" :key="i">
       <li v-if="!onlySocials || network.kind === 'social'">
-        <base-texts-external-link
-          :href="network.link"
-          :title="network.name"
-          class="no-underline"
-          @click="$emit('click')"
-        >
+        <GExternalLink :href="network.link" :title="network.name" class="no-underline" @click="$emit('click')">
           <component
             :is="network.iconFile"
             width="24"
@@ -27,7 +22,7 @@
             ]"
           />
           <span v-if="shouldDisplayNames">{{ network.name }}</span>
-        </base-texts-external-link>
+        </GExternalLink>
       </li>
     </template>
   </ul>
@@ -35,6 +30,7 @@
 
 <script lang="ts" setup>
 import { h } from 'vue'
+import { GExternalLink } from '@graficos/g-external-link'
 
 // import IconBsky from './icons/bluesky.vue'
 import IconMuSocial from './icons/musocial.vue'

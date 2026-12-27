@@ -1,11 +1,11 @@
 <template>
   <div class="post-container mx-auto">
-    <BaseTextsTheTitle class="mb-24">
+    <GSectionTitle class="mb-24">
       <h1 class="text-2xl sm:text-3xl">Drops</h1>
       <template #subtitle>
         <p class="text-lg text-blue-graphite dark:text-perfect-white/75">Every GRAFICOZZ Drop, newest first.</p>
       </template>
-    </BaseTextsTheTitle>
+    </GSectionTitle>
 
     <blog-article-list v-if="drops?.length" :articles="drops" />
     <p v-else class="font-ibm">No Drops yet.</p>
@@ -17,6 +17,7 @@
 </template>
 
 <script setup lang="ts">
+import { GSectionTitle } from '@graficos/g-section-title'
 import type { PostInList } from '~/types'
 import { buildCollectionPage } from '~/config/jsonld'
 

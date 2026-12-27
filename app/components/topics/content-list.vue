@@ -3,25 +3,22 @@
     <li v-for="item in items" :key="item.href" class="py-5 first:pt-0 last:pb-0">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
         <h3 class="m-0 text-lg font-title sm:text-xl">
-          <BaseTextsExternalLink
+          <GExternalLink
             v-if="item.kind === 'collection'"
             :href="item.href"
             has-icon
             class="no-underline hover:underline"
           >
             {{ item.title }}<span class="sr-only"> (opens in a new tab)</span>
-          </BaseTextsExternalLink>
+          </GExternalLink>
           <NuxtLink v-else :to="item.href" class="no-underline hover:underline">{{ item.title }}</NuxtLink>
         </h3>
-        <span
-          v-if="item.collectionCategory"
-          class="bg-often-orange px-1.5 py-0.5 font-ibm text-xs tracking-wider text-corbeau uppercase"
-        >
+        <GTag v-if="item.collectionCategory" variant="solid">
           {{ collectionCategoryLabel(item.collectionCategory) }}
-        </span>
+        </GTag>
       </div>
       <p class="mt-1 mb-0 font-ibm text-xs text-blue-graphite dark:text-perfect-white/75">
-        <BaseTextsTheTime :date="item.date" />
+        <GTime :date="item.date" />
       </p>
       <MDC
         v-if="item.description"
@@ -33,6 +30,10 @@
 </template>
 
 <script setup lang="ts">
+import { GExternalLink } from '@graficos/g-external-link'
+import { GTag } from '@graficos/g-tag'
+import { GTime } from '@graficos/g-time'
+
 import type { TopicContentItem } from '~/config/topics'
 import { collectionCategoryLabel } from '~/config/collections'
 

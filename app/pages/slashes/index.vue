@@ -1,15 +1,14 @@
 <template>
   <article class="post-container">
-    <BaseTextsTheTitle class="mb-24">
+    <GSectionTitle class="mb-24">
       <h1 class="text-2xl sm:text-3xl">Slash Pages</h1>
       <template #subtitle>
         <p>
           Slash pages list of graficos.net. See
-          <BaseTextsExternalLink has-icon href="https://slashpages.net/">https://slashpages.net/</BaseTextsExternalLink
-          >.
+          <GExternalLink has-icon href="https://slashpages.net/">https://slashpages.net/</GExternalLink>.
         </p>
       </template>
-    </BaseTextsTheTitle>
+    </GSectionTitle>
     <section>
       <ul class="list-disc pl-5">
         <li v-for="article in list" :key="article.path" class="mb-5">
@@ -23,6 +22,8 @@
 </template>
 
 <script lang="ts" setup>
+import { GExternalLink } from '@graficos/g-external-link'
+import { GSectionTitle } from '@graficos/g-section-title'
 useHead({
   title: 'Slashes',
   meta: [

@@ -1,6 +1,6 @@
 <template>
   <div class="post-container pb-16">
-    <BaseTextsTheTitle class="mb-12">
+    <GSectionTitle class="mb-12">
       <h1 class="text-2xl sm:text-3xl">Collections</h1>
       <template #subtitle>
         <p>
@@ -8,7 +8,7 @@
           3D, games, etc.
         </p>
       </template>
-    </BaseTextsTheTitle>
+    </GSectionTitle>
 
     <nav aria-label="Collection categories" class="mb-10 overflow-x-auto">
       <ul class="m-0 flex min-w-max list-none gap-1 border-b border-dark-ages p-0 dark:border-perfect-white/20">
@@ -57,6 +57,7 @@
 </template>
 
 <script setup lang="ts">
+import { GSectionTitle } from '@graficos/g-section-title'
 import {
   collectionCategories,
   collectionCategoryLabel,

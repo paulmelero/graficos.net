@@ -4,31 +4,11 @@
     font-optical-sizing: auto;
   }
 
-  .card {
-    @apply overflow-hidden border border-blue-graphite/15 bg-white px-6 py-4 dark:border-transparent dark:bg-corbeau;
-
-    a {
-      @apply dark:text-often-orange;
-    }
-
-    &:hover {
-      @apply border-blue-graphite/40 dark:border-perfect-white/15;
-    }
-  }
-
-  .pill-button {
-    @apply rounded bg-often-orange px-8 py-3 text-corbeau transition hover:bg-corbeau hover:text-perfect-white dark:bg-often-orange dark:text-corbeau dark:hover:bg-perfect-white dark:hover:text-corbeau;
-  }
-
   .post-container {
     @apply mx-auto w-3/4 max-w-3xl sm:text-lg xl:w-1/2;
   }
 
   .article-post {
-    a {
-      @apply dark:text-often-orange;
-    }
-
     img:not(:is(figure img)),
     pre {
       @apply mb-4 rounded-lg;
@@ -150,6 +130,11 @@
     @apply text-perfect-white/75;
   }
 
+  /* Explicit .dark selector so DS links inside article-post keep the dark orange link colour. */
+  .dark .article-post a {
+    color: var(--palette-often-orange);
+  }
+
   a[aria-describedby='footnote-label'] {
     @apply scroll-mt-24;
   }
@@ -175,16 +160,6 @@
     content: ' »';
   }
 
-  .dashed-box {
-    border-style: dashed;
-    border-width: 1px;
-    border-color: var(--border-color);
-  }
-
-  .dark .dashed-box {
-    border-color: var(--border-color-dark);
-  }
-
   .twoslash-popup-code,
   html .shiki.shiki span {
     @apply bg-white dark:bg-corbeau;
@@ -203,5 +178,11 @@
   /* Must beat any link utilities, as it did when unlayered in v3. */
   .router-link-exact-active {
     @apply no-underline;
+  }
+}
+
+@layer components {
+  .g-header__logo.router-link-exact-active {
+    color: var(--palette-often-orange);
   }
 }

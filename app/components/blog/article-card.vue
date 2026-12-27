@@ -1,5 +1,5 @@
 <template>
-  <article class="card">
+  <GCard>
     <h2 class="text-2xl font-title flex mb-2 flex-row flex-wrap gap-1 items-center">
       <span
         v-if="lang"
@@ -14,7 +14,7 @@
         >{{ title }}</nuxt-link
       >
     </h2>
-    <base-texts-the-time
+    <GTime
       :date="date"
       class="text-blue-graphite dark:text-perfect-white/75 font-bold leading-tight text-sm pl-12 mb-4 block"
     />
@@ -23,48 +23,31 @@
     <div v-if="topics.length" class="pl-12">
       <TopicsTopicLinks :topics="topics" />
     </div>
-  </article>
+  </GCard>
 </template>
 
-<script>
-export default {
-  props: {
-    url: {
-      type: String,
-      required: false,
-      default: () => '',
-    },
-    title: {
-      type: String,
-      required: true,
-      default: () => '',
-    },
-    extract: {
-      type: String,
-      required: false,
-      default: () => '',
-    },
-    lang: {
-      // TODO: https://github.com/nuxt-community/nuxt-i18n
-      type: String,
-      required: true,
-      default: () => 'EN',
-    },
-    date: {
-      type: String,
-      required: true,
-      default: () => '',
-    },
-    topics: {
-      type: Array,
-      required: false,
-      default: () => [],
-    },
-  },
-  computed: {
-    language() {
-      return ((this.lang + '').toLowerCase() === 'en' && 'English') || 'Spanish'
-    },
-  },
-}
+<script setup lang="ts">
+import { GCard } from '@graficos/g-card'
+import { GTime } from '@graficos/g-time'
+
+const props = withDefaults(
+  defineProps<{
+    url?: string
+    title?: string
+    extract?: string
+    lang?: string
+    date?: string
+    topics?: string[]
+  }>(),
+  {
+    url: '',
+    title: '',
+    extract: '',
+    lang: 'EN',
+    date: '',
+    topics: () => [],
+  }
+)
+
+const language = computed(() => (props.lang.toLowerCase() === 'en' ? 'English' : 'Spanish'))
 </script>

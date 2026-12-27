@@ -1,8 +1,8 @@
 <template>
   <div :key="tag" class="post-container mx-auto">
-    <BaseTextsTheTitle class="mb-24">
+    <GSectionTitle class="mb-24">
       <h1 class="text-2xl sm:text-3xl">Blog posts on <span class="capitalize">"{{ tag }}"</span></h1>
-    </BaseTextsTheTitle>
+    </GSectionTitle>
     <section class="sm:flex sm:justify-between">
       <blog-article-list v-if="posts" :articles="posts" />
       <aside class="sm:mt-0 mt-6 sm:ml-6 sm:sticky h-max sm:top-24 sm:max-w-56">
@@ -13,6 +13,7 @@
 </template>
 
 <script setup lang="ts">
+import { GSectionTitle } from '@graficos/g-section-title'
 import { buildCollectionPage } from '~/config/jsonld'
 
 const route = useRoute()

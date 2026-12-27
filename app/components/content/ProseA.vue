@@ -1,7 +1,7 @@
 <template>
-  <BaseTextsExternalLink v-if="isExternal" :href="props.href" :has-icon="true" v-bind="attrs">
+  <GExternalLink v-if="isExternal" :href="props.href" :has-icon="true" v-bind="attrs">
     <slot />
-  </BaseTextsExternalLink>
+  </GExternalLink>
 
   <NuxtLink v-else :href="props.href" :target="props.target" v-bind="attrs">
     <slot />
@@ -9,6 +9,7 @@
 </template>
 
 <script setup lang="ts">
+import { GExternalLink } from '@graficos/g-external-link'
 import { computed } from 'vue'
 import type { PropType } from 'vue'
 

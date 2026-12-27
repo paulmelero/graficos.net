@@ -2,12 +2,12 @@
   <div>
     <section v-if="variant === 'home'" class="w-screen">
       <div class="container mx-auto px-10">
-        <BaseTextsTheTitle class="mb-12">
+        <GSectionTitle class="mb-12">
           <h2 class="text-2xl sm:text-3xl">GRAFICOZZ (graficos.net's Newsletter)</h2>
           <template #subtitle>
             <p>Curated news in Web development, drops of cool links curated by hand, whenever I have enough.</p>
           </template>
-        </BaseTextsTheTitle>
+        </GSectionTitle>
 
         <div class="sm:grid sm:grid-cols-3 sm:gap-10">
           <div class="mb-8 font-ibm text-sm text-blue-graphite dark:text-perfect-white/75 sm:mb-0">
@@ -32,6 +32,7 @@
 </template>
 
 <script lang="ts" setup>
+import { GSectionTitle } from '@graficos/g-section-title'
 withDefaults(defineProps<{ variant?: 'home' | 'page' | 'post' }>(), {
   variant: 'home',
 })

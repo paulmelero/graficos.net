@@ -8,6 +8,51 @@ importers:
 
   .:
     dependencies:
+      '@graficos/g-avatar':
+        specifier: ^0.2.2
+        version: 0.2.2(vue@3.5.46(typescript@5.9.3))
+      '@graficos/g-breadcrumb':
+        specifier: ^0.2.1
+        version: 0.2.1(vue@3.5.46(typescript@5.9.3))
+      '@graficos/g-button':
+        specifier: ^0.2.0
+        version: 0.2.0(vue@3.5.46(typescript@5.9.3))
+      '@graficos/g-card':
+        specifier: ^0.2.0
+        version: 0.2.0(vue@3.5.46(typescript@5.9.3))
+      '@graficos/g-external-link':
+        specifier: ^0.2.0
+        version: 0.2.0(vue@3.5.46(typescript@5.9.3))
+      '@graficos/g-footer':
+        specifier: ^0.2.1
+        version: 0.2.1(vue@3.5.46(typescript@5.9.3))
+      '@graficos/g-header':
+        specifier: ^0.2.2
+        version: 0.2.2(vue@3.5.46(typescript@5.9.3))
+      '@graficos/g-logo':
+        specifier: ^0.2.0
+        version: 0.2.0(vue@3.5.46(typescript@5.9.3))
+      '@graficos/g-page-layout':
+        specifier: ^0.2.1
+        version: 0.2.1(vue@3.5.46(typescript@5.9.3))
+      '@graficos/g-pattern-edges':
+        specifier: ^0.2.0
+        version: 0.2.0(vue@3.5.46(typescript@5.9.3))
+      '@graficos/g-section-title':
+        specifier: ^0.2.0
+        version: 0.2.0(vue@3.5.46(typescript@5.9.3))
+      '@graficos/g-tag':
+        specifier: ^0.2.0
+        version: 0.2.0(vue@3.5.46(typescript@5.9.3))
+      '@graficos/g-theme':
+        specifier: ^0.2.0
+        version: 0.2.0
+      '@graficos/g-theme-switcher':
+        specifier: ^0.2.1
+        version: 0.2.1(vue@3.5.46(typescript@5.9.3))
+      '@graficos/g-time':
+        specifier: ^0.2.0
+        version: 0.2.0(vue@3.5.46(typescript@5.9.3))
       '@graficos/nuxt-comments':
         specifier: ^0.5.2
         version: 0.5.2(@nuxt/schema@4.7.0)(@nuxtjs/better-auth@0.3.19(@nuxt/schema@4.7.0)(@nuxt/test-utils@4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@20.14.5)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3)))(better-auth@1.7.32(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3)))(nitro@3.0.261103-rc))
@@ -78,9 +123,6 @@ importers:
       '@nuxt/test-utils':
         specifier: ^4.4.0
         version: 4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@20.14.5)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3))
-      '@nuxtjs/color-mode':
-        specifier: ^4.1.0
-        version: 4.1.0(@nuxt/schema@4.7.0)
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5
@@ -929,6 +971,84 @@ packages:
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
 
+  '@graficos/g-avatar@0.2.2':
+    resolution: {integrity: sha512-1r7l83iYqvKBRoGvJ3LYho0d94ibVmJmuRy2yVinToddbG9h6Vsqj9r8/+oGi7p/XlDAKFiEUcM9k941LyhXZA==}
+    peerDependencies:
+      vue: ^3.5.0
+
+  '@graficos/g-breadcrumb@0.2.1':
+    resolution: {integrity: sha512-i4t0oh5GbIvY9cm8Z1tfDC2lXZWY+flcZQc3n2XV5Gbdfd8LZ7sxvXFRxP465/JVIPKtk/CgE5e6KFBov+5lJA==}
+    peerDependencies:
+      vue: ^3.5.0
+
+  '@graficos/g-button@0.2.0':
+    resolution: {integrity: sha512-AzpG70zm2qX6KewyDdlobz1O5E2FLcPEpii1BWeb/qyJxetBjc7j3U2oSsideB8Cd2PYNmdr1qtd60Dr63t8Aw==}
+    peerDependencies:
+      vue: ^3.5.0
+
+  '@graficos/g-card@0.2.0':
+    resolution: {integrity: sha512-qvikLMBXlJeodG4CcYYJd6skvlwV1kD9PyQPUGumbna3MXoSaPbISrWQx+3WMVwPQfUTdTUsVLbEpYnENgc97A==}
+    peerDependencies:
+      vue: ^3.5.0
+
+  '@graficos/g-dashed-box@0.2.0':
+    resolution: {integrity: sha512-cLDCIeSXS1nThc+ke/IwDVVAZ2bR5bct+6fjfgEiieNs+XK9AIIt25x2cveQp54UC1s6mjce1oyUjx5gZCojbg==}
+    peerDependencies:
+      vue: ^3.5.0
+
+  '@graficos/g-external-link@0.2.0':
+    resolution: {integrity: sha512-Wx8enJx3XaSYR0bs30S6RCfaYnO/F6/1WkXP30+qREFSRGkROCn9jGyFtdyyJHZG1RJCQ5Nwd2GZnCAFfvIFSQ==}
+    peerDependencies:
+      vue: ^3.5.0
+
+  '@graficos/g-footer@0.2.1':
+    resolution: {integrity: sha512-iD+VRjFZcZIPOALx4WspEYvmP0nFAfIScWU0BCdaL/4Z8W9FYRczRyqqot+B5N+MijaaKnths86dz2L9NKZLDQ==}
+    peerDependencies:
+      vue: ^3.5.0
+
+  '@graficos/g-header@0.2.2':
+    resolution: {integrity: sha512-gipFLNTJABuOcA5A94JD6kfmxr+K+4NDBQwbEsSBDZE/tJC4MnS5FSSJERt4fTL/NL8JLKGYAPMgz6RbXdSycg==}
+    peerDependencies:
+      vue: ^3.5.0
+
+  '@graficos/g-logo@0.2.0':
+    resolution: {integrity: sha512-cC1zwA0tQ4tiSh+DCXvNQtqFBGjKunoKzprvQWj5X474llKz0NahiA+SojhzcDuzTCmA9d4+prUcUeYdLSF8Ig==}
+    peerDependencies:
+      vue: ^3.5.0
+
+  '@graficos/g-page-layout@0.2.1':
+    resolution: {integrity: sha512-SOC3WE3G4gOqpfwsAEA5WnvTfDGgJrvye9qffRYosXfQny4E1ke/+KbomWWkgRJ6Xqu2LdlUoMIvM/zZoeNjDA==}
+    peerDependencies:
+      vue: ^3.5.0
+
+  '@graficos/g-pattern-edges@0.2.0':
+    resolution: {integrity: sha512-1A3MKnwobbMY2wQxW8l4NjAzF9cc/T6COnvqlIH0WDzwEOgQDMvgEnC+fIlhjmA8W7jCFrijoAh/YJ9kWSRE7w==}
+    peerDependencies:
+      vue: ^3.5.0
+
+  '@graficos/g-section-title@0.2.0':
+    resolution: {integrity: sha512-Oa7KUDRvc/Of5d3n6c1cgqNkFZfvTVpcv3/1P1f3GvNUPkz3aAqKO++gCnLEeHt8MsQRFlMzBr4vNxxaLqKb+g==}
+    peerDependencies:
+      vue: ^3.5.0
+
+  '@graficos/g-tag@0.2.0':
+    resolution: {integrity: sha512-FqniDW/D9BrE9B45nxpHqR6KNgpfEz+OYFWJR/4oa4RAO0F3C1H4opR4bukFngB9af/722A36r03Sr6cWnyRaQ==}
+    peerDependencies:
+      vue: ^3.5.0
+
+  '@graficos/g-theme-switcher@0.2.1':
+    resolution: {integrity: sha512-T0uGzop57m8O5Uf54mtNQTsayFPbm83/Cy9uAi41Q2VJKNU/H6yrweavJhuKrfTIf6BS2QOFzZ58i7PL5s/aiQ==}
+    peerDependencies:
+      vue: ^3.5.0
+
+  '@graficos/g-theme@0.2.0':
+    resolution: {integrity: sha512-wkAD9ion7HIlRHQVLecZpRknU3hwLTWCvqlXQe4/fbIw2RMSwfI1yXXVfwIXvbnF7OtZagXsiwkXwRij3csPMQ==}
+
+  '@graficos/g-time@0.2.0':
+    resolution: {integrity: sha512-1zrkNtmWQvf7aS3eCxJhMVesg+qgyjFgxfjaK7XmLpSIGRawNc4pmipgKDdDzmEM+LAhPITZ0hyErEaQVEbsMg==}
+    peerDependencies:
+      vue: ^3.5.0
+
   '@graficos/nuxt-comments@0.5.2':
     resolution: {integrity: sha512-0bDSZa2Jm9oi5P0B252uo01t6qqwJrD9uagaQKv9FwXy96/eqAw/+FJ0hKU7KSHf4X/Vscp0YLx9YYbHQAKrOA==}
     engines: {node: '>=20.0.0'}
@@ -1605,9 +1725,6 @@ packages:
         optional: true
       auth:
         optional: true
-
-  '@nuxtjs/color-mode@4.1.0':
-    resolution: {integrity: sha512-RWXqS42JJjw6ngewTnWRlSsxajGKWEiI10zN4syr7p32HDIkQtwUr5qVqRpBnXcRXznu+2sZ0m40u2S/p8J2Hw==}
 
   '@nuxtjs/mdc@0.23.4':
     resolution: {integrity: sha512-aVG/1Q/xubEpA9xM2mpfAmwQT89CjWlmM5oaDSNWZET+GhaupqbtR0TOlIRoooXc7xyJTLjaugy+CB1tQC69+A==}
@@ -6720,6 +6837,85 @@ snapshots:
 
   '@floating-ui/utils@0.2.11': {}
 
+  '@graficos/g-avatar@0.2.2(vue@3.5.46(typescript@5.9.3))':
+    dependencies:
+      '@graficos/g-theme': 0.2.0
+      vue: 3.5.46(typescript@5.9.3)
+
+  '@graficos/g-breadcrumb@0.2.1(vue@3.5.46(typescript@5.9.3))':
+    dependencies:
+      '@graficos/g-theme': 0.2.0
+      vue: 3.5.46(typescript@5.9.3)
+
+  '@graficos/g-button@0.2.0(vue@3.5.46(typescript@5.9.3))':
+    dependencies:
+      '@graficos/g-theme': 0.2.0
+      vue: 3.5.46(typescript@5.9.3)
+
+  '@graficos/g-card@0.2.0(vue@3.5.46(typescript@5.9.3))':
+    dependencies:
+      '@graficos/g-theme': 0.2.0
+      vue: 3.5.46(typescript@5.9.3)
+
+  '@graficos/g-dashed-box@0.2.0(vue@3.5.46(typescript@5.9.3))':
+    dependencies:
+      '@graficos/g-theme': 0.2.0
+      vue: 3.5.46(typescript@5.9.3)
+
+  '@graficos/g-external-link@0.2.0(vue@3.5.46(typescript@5.9.3))':
+    dependencies:
+      '@graficos/g-theme': 0.2.0
+      vue: 3.5.46(typescript@5.9.3)
+
+  '@graficos/g-footer@0.2.1(vue@3.5.46(typescript@5.9.3))':
+    dependencies:
+      '@graficos/g-theme': 0.2.0
+      vue: 3.5.46(typescript@5.9.3)
+
+  '@graficos/g-header@0.2.2(vue@3.5.46(typescript@5.9.3))':
+    dependencies:
+      '@graficos/g-logo': 0.2.0(vue@3.5.46(typescript@5.9.3))
+      '@graficos/g-theme': 0.2.0
+      vue: 3.5.46(typescript@5.9.3)
+
+  '@graficos/g-logo@0.2.0(vue@3.5.46(typescript@5.9.3))':
+    dependencies:
+      '@graficos/g-theme': 0.2.0
+      vue: 3.5.46(typescript@5.9.3)
+
+  '@graficos/g-page-layout@0.2.1(vue@3.5.46(typescript@5.9.3))':
+    dependencies:
+      '@graficos/g-theme': 0.2.0
+      vue: 3.5.46(typescript@5.9.3)
+
+  '@graficos/g-pattern-edges@0.2.0(vue@3.5.46(typescript@5.9.3))':
+    dependencies:
+      '@graficos/g-theme': 0.2.0
+      vue: 3.5.46(typescript@5.9.3)
+
+  '@graficos/g-section-title@0.2.0(vue@3.5.46(typescript@5.9.3))':
+    dependencies:
+      '@graficos/g-dashed-box': 0.2.0(vue@3.5.46(typescript@5.9.3))
+      '@graficos/g-theme': 0.2.0
+      vue: 3.5.46(typescript@5.9.3)
+
+  '@graficos/g-tag@0.2.0(vue@3.5.46(typescript@5.9.3))':
+    dependencies:
+      '@graficos/g-theme': 0.2.0
+      vue: 3.5.46(typescript@5.9.3)
+
+  '@graficos/g-theme-switcher@0.2.1(vue@3.5.46(typescript@5.9.3))':
+    dependencies:
+      '@graficos/g-theme': 0.2.0
+      vue: 3.5.46(typescript@5.9.3)
+
+  '@graficos/g-theme@0.2.0': {}
+
+  '@graficos/g-time@0.2.0(vue@3.5.46(typescript@5.9.3))':
+    dependencies:
+      '@graficos/g-theme': 0.2.0
+      vue: 3.5.46(typescript@5.9.3)
+
   '@graficos/nuxt-comments@0.5.2(@nuxt/schema@4.7.0)(@nuxtjs/better-auth@0.3.19(@nuxt/schema@4.7.0)(@nuxt/test-utils@4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@20.14.5)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3)))(better-auth@1.7.32(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3)))(nitro@3.0.261103-rc))':
     dependencies:
       '@nuxt/kit': 4.7.0(@nuxt/schema@4.7.0)
@@ -7969,26 +8165,6 @@ snapshots:
       - rolldown
       - unplugin
       - vite
-
-  '@nuxtjs/color-mode@4.1.0(@nuxt/schema@4.7.0)':
-    dependencies:
-      '@nuxt/kit': 4.7.0(@nuxt/schema@4.7.0)
-      defu: 6.1.7
-      exsolve: 1.2.0
-      pathe: 2.0.3
-      pkg-types: 2.4.0
-      verkit: 0.5.0
-    transitivePeerDependencies:
-      - '@nuxt/schema'
-      - confbox
-      - dotenv
-      - giget
-      - jiti
-      - magic-string
-      - mlly
-      - oxc-parser
-      - rolldown
-      - unplugin
 
   '@nuxtjs/mdc@0.23.4(@nuxt/schema@4.7.0)(jiti@2.7.0)(unplugin@3.7.0)':
     dependencies:

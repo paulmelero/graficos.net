@@ -1,12 +1,15 @@
 import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
 type Oklab = [number, number, number]
 
-const css = readFileSync(fileURLToPath(new URL('./main.css', import.meta.url)), 'utf8')
+const require = createRequire(import.meta.url)
+const mainCss = readFileSync(fileURLToPath(new URL('./main.css', import.meta.url)), 'utf8')
+const css = readFileSync(require.resolve('@graficos/g-theme/tokens.css'), 'utf8')
 const tokens = Object.fromEntries(
-  [...css.matchAll(/--palette-([a-z-]+):\s*oklab\(([^)]+)\)/g)].map(([, name, value]) => [
+  [...css.matchAll(/--g-color-([a-z-]+):\s*oklab\(([^)]+)\)/g)].map(([, name, value]) => [
     name,
     value.split(/\s+/).map(Number) as Oklab,
   ])
@@ -63,6 +66,9 @@ describe('palette contrast', () => {
       'perfect-white',
       'white',
     ])
+    for (const name of Object.keys(tokens)) {
+      expect(mainCss).toContain(`--palette-${name}: var(--g-color-${name});`)
+    }
   })
 
   it.each([

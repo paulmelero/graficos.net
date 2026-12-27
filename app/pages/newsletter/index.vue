@@ -1,11 +1,11 @@
 <template>
   <article class="post-container">
-    <BaseTextsTheTitle class="mb-24">
+    <GSectionTitle class="mb-24">
       <h1 class="text-2xl sm:text-3xl">GRAFICOZZ (graficos.net's Newsletter)</h1>
       <template #subtitle>
         <p>Curated news in Web development, drops of cool links curated by hand.</p>
       </template>
-    </BaseTextsTheTitle>
+    </GSectionTitle>
 
     <div class="article-post font-ibm">
       <p>
@@ -39,6 +39,7 @@
 </template>
 
 <script lang="ts" setup>
+import { GSectionTitle } from '@graficos/g-section-title'
 import { buildPeriodical } from '~/config/jsonld'
 
 const { APP_URL } = useRuntimeConfig().public

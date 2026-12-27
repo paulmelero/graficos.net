@@ -1,11 +1,11 @@
 <template>
-  <article
-    class="card group relative flex h-full flex-col focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-lush-aqua dark:focus-within:outline-often-orange"
+  <GCard
+    class="group relative flex h-full flex-col focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-lush-aqua dark:focus-within:outline-often-orange"
   >
     <header v-if="!minimalInfo" class="mb-1">
-      <p class="inline-block bg-often-orange px-1.5 py-0.5 font-ibm text-xs tracking-wider text-corbeau uppercase">
+      <GTag variant="solid" class="mb-4">
         {{ categoryLabel }}
-      </p>
+      </GTag>
     </header>
     <h3 class="mb-2 flex items-start gap-2 text-2xl font-title">
       <img
@@ -20,7 +20,7 @@
         class="mt-1 h-5 w-5 shrink-0 rounded-sm"
         @error="showFavicon = false"
       />
-      <BaseTextsExternalLink
+      <GExternalLink
         :href="item.link"
         has-icon
         class="no-underline [text-box-trim:trim-both]"
@@ -30,7 +30,7 @@
       >
         {{ item.title }}
         <span class="sr-only">(opens in a new tab)</span>
-      </BaseTextsExternalLink>
+      </GExternalLink>
     </h3>
     <MDC
       :value="item.description"
@@ -40,12 +40,17 @@
       <TopicsTopicLinks :topics="item.topics" />
     </div>
     <footer class="mt-auto pt-2 font-ibm text-xs text-blue-graphite dark:text-perfect-white/75">
-      <BaseTextsTheTime :date="item.createdAt" />
+      <GTime :date="item.createdAt" />
     </footer>
-  </article>
+  </GCard>
 </template>
 
 <script setup lang="ts">
+import { GCard } from '@graficos/g-card'
+import { GExternalLink } from '@graficos/g-external-link'
+import { GTag } from '@graficos/g-tag'
+import { GTime } from '@graficos/g-time'
+
 import type { CollectionInList } from '~/types'
 import { collectionCategoryLabel } from '../../config/collections'
 

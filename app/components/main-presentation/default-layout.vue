@@ -1,28 +1,20 @@
 <template>
-  <div class="flex flex-col content-around min-h-screen relative">
-    <header role="banner" class="isolate z-10 sticky top-0">
+  <GPageLayout class="site-layout relative" :container="container">
+    <template #header>
       <main-presentation-head-nav />
-    </header>
+    </template>
 
-    <main
-      :class="[
-        container === 'contained' ? 'container mx-auto pt-10' : 'w-full' + ' flex-grow',
-        {
-          'pb-24': container === 'contained',
-        },
-      ]"
-      role="main"
-    >
-      <div class="relative z-[2]"><slot /></div>
-      <div v-if="container === 'contained'" class="isolate"><div class="bg-container" aria-hidden="true" /></div>
-    </main>
+    <div class="relative z-[2]"><slot /></div>
+    <div v-if="container === 'contained'" class="isolate"><div class="bg-container" aria-hidden="true" /></div>
 
-    <main-presentation-the-footer />
-  </div>
+    <template #footer>
+      <main-presentation-the-footer />
+    </template>
+  </GPageLayout>
 </template>
 
 <script lang="ts" setup>
-const colorMode = useColorMode()
+import { GPageLayout } from '@graficos/g-page-layout'
 
 withDefaults(
   defineProps<{
@@ -32,16 +24,14 @@ withDefaults(
     container: 'contained',
   }
 )
-
-useHead({
-  htmlAttrs: {
-    class: colorMode.preference || 'dark',
-  },
-})
 </script>
 
 <style scoped>
 @reference '../../assets/css/main.css';
+
+.site-layout :deep(.g-page-layout__main--contained) {
+  flex: 0 0 auto;
+}
 
 .bg-container {
   &:after {

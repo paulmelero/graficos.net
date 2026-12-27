@@ -1,18 +1,19 @@
 <template>
   <div class="post-container mx-auto">
-    <BaseTextsTheTitle class="mb-24">
+    <GSectionTitle class="mb-24">
       <h1 class="text-2xl sm:text-3xl">{{ title }}</h1>
       <template #subtitle>
         <p class="text-lg text-blue-graphite dark:text-perfect-white/75">
           Where I share my thoughts and experiences about web development, programming, technology, and more.
         </p>
       </template>
-    </BaseTextsTheTitle>
+    </GSectionTitle>
     <blog-article-list v-if="posts" :articles="posts" />
   </div>
 </template>
 
 <script setup lang="ts">
+import { GSectionTitle } from '@graficos/g-section-title'
 import type { PostInList } from '~/types'
 import { buildBlog } from '~/config/jsonld'
 
