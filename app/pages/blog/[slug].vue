@@ -16,6 +16,7 @@
       </div>
     </header>
     <div v-if="post" class="post-container">
+      <BaseTextsTheBreadcrumb class="mt-10" :parent="{ to: '/blog', label: 'Blog' }" :current="post.title" />
       <ContentRenderer :value="post" class="py-10" />
       <div v-if="post.topics?.length" class="mb-10">
         <TopicsTopicLinks :topics="post.topics" />

@@ -1,8 +1,14 @@
 <template>
   <section class="post-container mx-auto py-10">
-    <BaseTextsTheTitle v-if="page" class="mb-24">
+    <BaseTextsTheTitle v-if="page" class="mb-6">
       <h1 class="text-2xl sm:text-3xl">{{ page.title }}</h1>
     </BaseTextsTheTitle>
+    <BaseTextsTheBreadcrumb
+      v-if="page"
+      class="mb-12"
+      :parent="{ to: '/slashes', label: 'Slash Pages' }"
+      :current="page.title"
+    />
     <article class="article-post">
       <div v-if="page">
         <ContentRenderer :value="page" class="py-10" />

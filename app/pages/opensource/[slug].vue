@@ -1,8 +1,14 @@
 <template>
   <section class="post-container mx-auto py-10">
-    <BaseTextsTheTitle v-if="page" class="mb-24">
+    <BaseTextsTheTitle v-if="page" class="mb-6">
       <h1 class="text-2xl sm:text-3xl">{{ page.title }}</h1>
     </BaseTextsTheTitle>
+    <BaseTextsTheBreadcrumb
+      v-if="page"
+      class="mb-12"
+      :parent="{ to: '/opensource', label: 'Open Source' }"
+      :current="page.title"
+    />
     <table v-if="page" class="mt-4 mb-6 border-collapse w-full table-fixed">
       <tbody>
         <tr>

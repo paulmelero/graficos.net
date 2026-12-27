@@ -181,6 +181,24 @@ describe('smoke', () => {
     )
   })
 
+  it.each([
+    ['/blog/2026-01-13-what-is-a-senior-engineer', '/blog', 'Blog'],
+    ['/newsletter/drop-001', '/newsletter/drops', 'Drops'],
+    ['/topics/css', '/topics', 'Topics'],
+    ['/opensource/graficos-net', '/opensource', 'Open Source'],
+    ['/slashes/uses', '/slashes', 'Slash Pages'],
+  ])('renders breadcrumb and BreadcrumbList JSON-LD on %s', async (route, parent, label) => {
+    const response = await fetch(url(route))
+    expect(response.status).toBe(200)
+
+    const body = await response.text()
+    expect(body).toContain('aria-label="Breadcrumb"')
+    expect(body).toContain(`href="${parent}"`)
+    expect(body).toContain(`>${label}<`)
+    expect(body).toContain('"@type":"BreadcrumbList"')
+    expect(body).toContain(`"item":"https://graficos.net${parent}"`)
+  })
+
   it('prerenders topic pages and feeds for static hosting', () => {
     const context = useTestContext()
     const publicDir = resolve(context.nuxt!.options.nitro.output.dir, 'public')

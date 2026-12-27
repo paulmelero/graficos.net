@@ -1,11 +1,12 @@
 <template>
   <section v-if="drop" class="post-container mx-auto py-10">
-    <BaseTextsTheTitle class="mb-16">
+    <BaseTextsTheTitle class="mb-6">
       <h1 class="text-2xl sm:text-3xl">{{ drop.title }}</h1>
       <template #subtitle>
         <p>{{ drop.summary }}</p>
       </template>
     </BaseTextsTheTitle>
+    <BaseTextsTheBreadcrumb class="mb-8" :parent="{ to: '/newsletter/drops', label: 'Drops' }" :current="drop.title" />
 
     <p class="font-ibm text-sm text-blue-graphite dark:text-perfect-white/75">
       <BlogArticleDate :date="drop.date" />
