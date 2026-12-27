@@ -65,6 +65,8 @@ import {
   isCollectionCategory,
 } from '~/config/collections'
 
+import { buildCollectionPage } from '~/config/jsonld'
+
 definePageMeta({
   key: 'collections',
   validate: (route) => {
@@ -75,6 +77,7 @@ definePageMeta({
 
 const route = useRoute()
 const router = useRouter()
+const { APP_URL } = useRuntimeConfig().public
 
 const navigateTab = async (event: MouseEvent, to: string) => {
   if (
@@ -143,6 +146,19 @@ const filteredItems = computed(() => {
 })
 
 const groups = computed(() => groupCollectionsByCategory(collections.value ?? []))
+
+useJsonLd(
+  'collections-jsonld',
+  computed(() => {
+    const items = activeCategory.value ? filteredItems.value : groups.value.flatMap((group) => group.items)
+    return buildCollectionPage(APP_URL, {
+      url: route.path,
+      name: title.value,
+      description: description.value,
+      items: items.map((item) => ({ name: item.title, url: item.link, description: item.description })),
+    })
+  })
+)
 </script>
 
 <style scoped>

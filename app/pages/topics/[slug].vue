@@ -53,7 +53,8 @@
 </template>
 
 <script setup lang="ts">
-import { findTopic, topicSlugFromPath } from '~/config/topics'
+import { buildCollectionPage } from '~/config/jsonld'
+import { findTopic, topicContentItems, topicSlugFromPath } from '~/config/topics'
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug))
@@ -96,6 +97,28 @@ useSeoMeta({
 })
 
 useCanonicalUrl(route.path)
+
+useJsonLd(
+  'topic-jsonld',
+  computed(() =>
+    buildCollectionPage(APP_URL, {
+      url: route.path,
+      name: topicData.title,
+      description: topicData.description,
+      about: {
+        '@type': 'DefinedTerm',
+        name: topicData.title,
+        description: topicData.description,
+        url: ogUrl,
+      },
+      items: topicContentItems(content.value).map((item) => ({
+        name: item.title,
+        url: item.href,
+        description: item.description,
+      })),
+    })
+  )
+)
 
 useHead({
   link: [

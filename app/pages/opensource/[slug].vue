@@ -38,14 +38,34 @@
 </template>
 
 <script lang="ts" setup>
+import { buildSoftwareSourceCode } from '~/config/jsonld'
+
 definePageMeta({
   layout: 'post',
 })
 
 const route = useRoute()
+const { APP_URL } = useRuntimeConfig().public
 
 const { data: page } = await useAsyncData(`opensource-${route.path}`, () =>
   queryCollection('openSource').where('path', '=', route.path).first()
+)
+
+useJsonLd(
+  'software-source-code-jsonld',
+  computed(() => {
+    const current = page.value
+    if (!current) return {}
+    return buildSoftwareSourceCode(APP_URL, {
+      pageUrl: route.path,
+      name: current.title,
+      description: current.description || current.summary,
+      url: current.url,
+      repositoryUrl: current.repositoryUrl,
+      license: current.license,
+      keywords: current.tags,
+    })
+  })
 )
 
 useSeoMeta({

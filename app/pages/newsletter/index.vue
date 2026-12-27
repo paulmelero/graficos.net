@@ -39,9 +39,16 @@
 </template>
 
 <script lang="ts" setup>
+import { buildPeriodical } from '~/config/jsonld'
+
+const { APP_URL } = useRuntimeConfig().public
+const description =
+  'GRAFICOZZ is a newsletter about the web platform, collections, and things worth sharing. Each issue is a Drop. No fixed schedule.'
+
 useSeoMeta({
   title: 'GRAFICOZZ',
-  description:
-    'GRAFICOZZ is a newsletter about the web platform, collections, and things worth sharing. Each issue is a Drop. No fixed schedule.',
+  description,
 })
+
+useJsonLd('newsletter-jsonld', buildPeriodical(APP_URL, { name: 'GRAFICOZZ', description }))
 </script>

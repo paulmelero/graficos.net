@@ -12,9 +12,13 @@
 </template>
 
 <script lang="ts" setup>
+import { buildWebsite } from '~/config/jsonld'
+
 definePageMeta({
   layout: 'full',
 })
+
+const { APP_URL } = useRuntimeConfig().public
 
 useHead({
   title: 'Home',
@@ -25,6 +29,8 @@ useHead({
     },
   ],
 })
+
+useJsonLd('website-jsonld', buildWebsite(APP_URL))
 
 const LazyHydrationHomeSkillsAndInterests = defineLazyHydrationComponent(
   'visible',

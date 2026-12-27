@@ -14,12 +14,15 @@
 
 <script setup lang="ts">
 import type { PostInList } from '~/types'
+import { buildBlog } from '~/config/jsonld'
 
+const { APP_URL } = useRuntimeConfig().public
 const title = 'Blog'
+const description = 'Blog - Web development related posts by Paul Melero. Web Engineer located in Spain.'
 
 useSeoMeta({
   title,
-  description: 'Blog - Web development related posts by Paul Melero. Web Engineer located in Spain.',
+  description,
 })
 
 const { data: posts } = await useAsyncData<PostInList[]>('blog', async () => {
@@ -30,4 +33,15 @@ const { data: posts } = await useAsyncData<PostInList[]>('blog', async () => {
 
   return content as PostInList[]
 })
+
+useJsonLd(
+  'blog-jsonld',
+  computed(() =>
+    buildBlog(APP_URL, {
+      name: title,
+      description,
+      posts: (posts.value ?? []).map((post) => ({ url: post.path, title: post.title, date: post.date })),
+    })
+  )
+)
 </script>

@@ -13,7 +13,10 @@
 </template>
 
 <script setup lang="ts">
+import { buildCollectionPage } from '~/config/jsonld'
+
 const route = useRoute()
+const { APP_URL } = useRuntimeConfig().public
 const tag = computed(() => route.params.tag as string)
 
 useSeoMeta({
@@ -38,6 +41,22 @@ const { data: posts } = await useAsyncData(`posts-${tag.value}`, () => {
       })
     })
 })
+
+useJsonLd(
+  'blog-tag-jsonld',
+  computed(() =>
+    buildCollectionPage(APP_URL, {
+      url: route.path,
+      name: `Blog posts on "${tag.value}"`,
+      description: `Blog posts on "${tag.value}" by Paul Melero. Web Engineer located in Spain.`,
+      items: (posts.value ?? []).map((post) => ({
+        name: post.title,
+        url: post.path,
+        description: post.summary,
+      })),
+    })
+  )
+)
 
 const tags = computed(() => {
   if (!posts.value) return {}

@@ -18,6 +18,9 @@
 
 <script setup lang="ts">
 import type { PostInList } from '~/types'
+import { buildCollectionPage } from '~/config/jsonld'
+
+const { APP_URL } = useRuntimeConfig().public
 
 const { data: drops } = await useAsyncData<PostInList[]>('newsletter-drops', async () => {
   const content = await queryCollection('newsletter')
@@ -41,4 +44,20 @@ useSeoMeta({
   title: 'Drops',
   description: 'Every GRAFICOZZ Drop, newest first.',
 })
+
+useJsonLd(
+  'newsletter-drops-jsonld',
+  computed(() =>
+    buildCollectionPage(APP_URL, {
+      url: '/newsletter/drops',
+      name: 'Drops',
+      description: 'Every GRAFICOZZ Drop, newest first.',
+      items: (drops.value ?? []).map((drop) => ({
+        name: drop.title,
+        url: drop.path,
+        description: drop.summary,
+      })),
+    })
+  )
+)
 </script>

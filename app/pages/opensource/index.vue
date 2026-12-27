@@ -39,12 +39,17 @@
 </template>
 
 <script lang="ts" setup>
+import { buildCollectionPage } from '~/config/jsonld'
+
+const { APP_URL } = useRuntimeConfig().public
+const description = 'Open Source projects of graficos.net.'
+
 useHead({
   title: 'Open Source',
   meta: [
     {
       name: 'description',
-      content: 'Open Source projects of graficos.net.',
+      content: description,
     },
   ],
 })
@@ -63,4 +68,20 @@ const { data: projects } = await useAsyncData('openSourceList', async () => {
   }
   return list
 })
+
+useJsonLd(
+  'opensource-jsonld',
+  computed(() =>
+    buildCollectionPage(APP_URL, {
+      url: '/opensource',
+      name: 'Open Source Software Projects',
+      description,
+      items: (projects.value ?? []).map((project) => ({
+        name: project.title,
+        url: project.path,
+        description: project.summary,
+      })),
+    })
+  )
+)
 </script>

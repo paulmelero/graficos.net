@@ -15,6 +15,11 @@ await setup({
   },
 })
 
+const extractJsonLd = (html: string): Record<string, unknown>[] =>
+  [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(
+    (match) => JSON.parse(match[1]) as Record<string, unknown>
+  )
+
 const routes = [
   '/',
   '/blog',
@@ -197,6 +202,47 @@ describe('smoke', () => {
     expect(body).toContain(`>${label}<`)
     expect(body).toContain('"@type":"BreadcrumbList"')
     expect(body).toContain(`"item":"https://graficos.net${parent}"`)
+  })
+
+  it('renders WebSite and Person JSON-LD on the home page', async () => {
+    const response = await fetch(url('/'))
+    expect(response.status).toBe(200)
+
+    const blocks = extractJsonLd(await response.text())
+    const graph = blocks.find((block) => Array.isArray(block['@graph']))?.['@graph'] as Record<string, unknown>[]
+
+    expect(graph).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ '@type': 'WebSite', name: 'graficos.net', url: 'https://graficos.net/' }),
+        expect.objectContaining({
+          '@type': 'Person',
+          name: 'Paul Melero',
+          sameAs: expect.arrayContaining(['https://github.com/paulmelero/']),
+        }),
+      ])
+    )
+  })
+
+  it.each([
+    ['/blog', 'Blog'],
+    ['/blog/2026-01-13-what-is-a-senior-engineer', 'BlogPosting'],
+    ['/blog/tag/typescript', 'CollectionPage'],
+    ['/collections', 'CollectionPage'],
+    ['/collections/fonts', 'CollectionPage'],
+    ['/topics', 'CollectionPage'],
+    ['/newsletter', 'Periodical'],
+    ['/newsletter/drops', 'CollectionPage'],
+    ['/newsletter/drop-001', 'Article'],
+    ['/opensource', 'CollectionPage'],
+    ['/opensource/graficos-net', 'SoftwareSourceCode'],
+  ])('renders %s JSON-LD containing %s', async (route, type) => {
+    const response = await fetch(url(route))
+    expect(response.status).toBe(200)
+
+    const blocks = extractJsonLd(await response.text())
+    expect(blocks.map((block) => JSON.stringify(block))).toEqual(
+      expect.arrayContaining([expect.stringContaining(`"@type":"${type}"`)])
+    )
   })
 
   it('prerenders topic pages and feeds for static hosting', () => {

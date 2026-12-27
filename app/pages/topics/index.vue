@@ -41,6 +41,7 @@
 </template>
 
 <script setup lang="ts">
+import { buildCollectionPage } from '~/config/jsonld'
 import { groupTopics, topicContentCount, topicSlugFromPath } from '~/config/topics'
 
 const { APP_URL } = useRuntimeConfig().public
@@ -76,4 +77,22 @@ useSeoMeta({
 })
 
 useCanonicalUrl('/topics')
+
+useJsonLd(
+  'topics-jsonld',
+  computed(() =>
+    buildCollectionPage(APP_URL, {
+      url: '/topics',
+      name: title,
+      description,
+      items: groups.value.flatMap((group) =>
+        group.topics.map((topic) => ({
+          name: topic.title,
+          url: `/topics/${topic.slug}`,
+          description: topic.description,
+        }))
+      ),
+    })
+  )
+)
 </script>

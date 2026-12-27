@@ -28,6 +28,8 @@
 </template>
 
 <script lang="ts" setup>
+import { buildBlogPosting } from '~/config/jsonld'
+
 definePageMeta({
   layout: 'post',
 })
@@ -76,6 +78,24 @@ useSeoMeta({
 })
 
 useCanonicalUrl(route.fullPath)
+
+useJsonLd(
+  'blog-posting-jsonld',
+  computed(() => {
+    const current = post.value
+    if (!current) return {}
+    return buildBlogPosting(APP_URL, {
+      url: route.path,
+      title: current.title,
+      description: current.description || current.summary,
+      image: socialImageUrl,
+      datePublished: current.date,
+      dateModified: current.modifiedDate,
+      lang: current.lang,
+      keywords: current.tags,
+    })
+  })
+)
 
 useHead({
   // preload LCP iamge with fetchpriority="high"

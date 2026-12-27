@@ -27,6 +27,8 @@
 </template>
 
 <script lang="ts" setup>
+import { buildNewsletterArticle } from '~/config/jsonld'
+
 definePageMeta({
   layout: 'post',
 })
@@ -71,4 +73,14 @@ useSeoMeta({
 })
 
 useCanonicalUrl(route.fullPath)
+
+useJsonLd(
+  'newsletter-article-jsonld',
+  buildNewsletterArticle(APP_URL, {
+    url: route.path,
+    title: dropData.title,
+    description: dropData.summary,
+    datePublished: dropData.date,
+  })
+)
 </script>

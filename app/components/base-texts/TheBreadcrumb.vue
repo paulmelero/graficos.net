@@ -34,13 +34,5 @@ const breadcrumbJsonLd = computed(() => ({
   })),
 }))
 
-useHead({
-  script: [
-    {
-      type: 'application/ld+json',
-      key: 'breadcrumb-jsonld',
-      textContent: breadcrumbJsonLd,
-    },
-  ],
-})
+useJsonLd('breadcrumb-jsonld', breadcrumbJsonLd)
 </script>
