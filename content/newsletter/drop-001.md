@@ -4,6 +4,14 @@ subject: 'GRAFICOZZ — Drop 001: Intro to the newsletter'
 preheader: "Hi, this is my first drop! Let's start sharing some cool stuff here"
 summary: 'First drop is out. This is GRAFICOZZ.'
 date: 2026-11-26
+topics:
+  - browser-computing
+  - webassembly
+  - css
+  - digital-sustainability
+  - indieweb
+  - open-source
+  - artificial-intelligence
 ---
 
 ## Intro

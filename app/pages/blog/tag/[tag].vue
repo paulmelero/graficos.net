@@ -29,7 +29,7 @@ const { allTags } = useBlogTags()
 
 const { data: posts } = await useAsyncData(`posts-${tag.value}`, () => {
   return queryCollection('blog')
-    .select('path', 'title', 'lang', 'summary', 'tags')
+    .select('path', 'title', 'lang', 'summary', 'tags', 'topics')
     .where('tags', 'LIKE', `%${tag.value}%`)
     .all()
     .then((res) => {

@@ -61,6 +61,9 @@ useHead({
 
     { rel: 'mask-icon', href: '/safari-pinned-tab.svg', color: '#FF714E' },
 
+    // Feeds
+    { rel: 'alternate', type: 'application/rss+xml', title: 'graficos.net', href: '/feed.xml' },
+
     // Webmention
     { rel: 'webmention', href: 'https://webmention.io/graficos.net/webmention' },
     { rel: 'pingback', href: 'https://webmention.io/graficos.net/xmlrpc' },

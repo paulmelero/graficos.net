@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -22,6 +22,8 @@ const routes = [
   '/blog/tag/typescript',
   '/collections',
   '/collections/fonts',
+  '/topics',
+  '/topics/css',
   '/contact',
   '/newsletter',
   '/newsletter/drops',
@@ -95,5 +97,96 @@ describe('smoke', () => {
     expect(body).toContain('<title>graficos.net</title>')
     expect(body).toContain('<entry>')
     expect(body).toContain('https://graficos.net/blog/2026-01-13-what-is-a-senior-engineer')
+  })
+
+  it('lists every published topic', async () => {
+    const response = await fetch(url('/topics'))
+    expect(response.status).toBe(200)
+
+    const body = await response.text()
+    const slugs = readdirSync(fileURLToPath(new URL('../content/topics', import.meta.url)))
+      .filter((name) => name.endsWith('.md'))
+      .map((name) => name.slice(0, -3))
+
+    expect(slugs.length).toBeGreaterThan(0)
+    for (const slug of slugs) {
+      expect(body).toContain(`href="/topics/${slug}"`)
+    }
+    expect(body).toContain('href="/feed.xml"')
+  })
+
+  it('aggregates content across sections on a topic page', async () => {
+    const response = await fetch(url('/topics/css'))
+    expect(response.status).toBe(200)
+
+    const body = await response.text()
+
+    expect(body).toContain('Newsletter Drops')
+    expect(body).toContain('Collections')
+    expect(body).toContain('Blog posts')
+    expect(body).toContain('href="/newsletter/drops"')
+    expect(body).toContain('href="/collections"')
+    expect(body).toContain('href="/blog"')
+    expect(body).toContain('href="/newsletter/drop-002"')
+    expect(body).toContain('href="/newsletter/drop-001"')
+    expect(body).toContain('https://www.gss-lang.dev/')
+    expect(body).toContain('href="/blog/2026-12-21-beyond-the-circle-slanted-theme-switch-with-view-transitions"')
+    expect(body.indexOf('/newsletter/drop-002')).toBeLessThan(body.indexOf('/newsletter/drop-001'))
+    expect(body).toContain('href="/topics/web-apis"')
+    expect(body).toContain('rel="canonical"')
+    expect(body).toContain('https://graficos.net/topics/css')
+    expect(body).toContain('application/rss+xml')
+    expect(body).toContain('/topics/css/feed.xml')
+  })
+
+  it('returns 404 for unknown topics and topic feeds', async () => {
+    expect((await fetch(url('/topics/not-a-real-topic'))).status).toBe(404)
+    expect((await fetch(url('/topics/not-a-real-topic/feed.xml'))).status).toBe(404)
+  })
+
+  it('serves the mixed RSS feed', async () => {
+    const response = await fetch(url('/feed.xml'))
+    expect(response.status).toBe(200)
+    expect(response.headers.get('content-type')).toContain('application/rss+xml')
+
+    const body = await response.text()
+    expect(body).toContain('<rss version="2.0"')
+    expect(body).toContain('<category>Article</category>')
+    expect(body).toContain('<category>Collection</category>')
+    expect(body).toContain('<category>Newsletter</category>')
+    expect(body).toContain(
+      'https://graficos.net/blog/2026-12-21-beyond-the-circle-slanted-theme-switch-with-view-transitions'
+    )
+    expect(body).toContain('https://github.com/OskarLebuda/untainer')
+    expect(body).toContain('https://graficos.net/newsletter/drop-002')
+  })
+
+  it('serves topic RSS feeds with all content types', async () => {
+    const response = await fetch(url('/topics/css/feed.xml'))
+    expect(response.status).toBe(200)
+    expect(response.headers.get('content-type')).toContain('application/rss+xml')
+
+    const body = await response.text()
+    expect(body).toContain('<rss version="2.0"')
+    expect(body).toContain('https://graficos.net/topics/css/feed.xml')
+    expect(body).toContain('<category>Article</category>')
+    expect(body).toContain('<category>Collection</category>')
+    expect(body).toContain('<category>Newsletter</category>')
+    expect(body).toContain(
+      'https://graficos.net/blog/2026-12-21-beyond-the-circle-slanted-theme-switch-with-view-transitions'
+    )
+    expect(body).toContain('<guid isPermaLink="false">https://www.gss-lang.dev/</guid>')
+    expect(body.indexOf(new Date('2026-12-21').toUTCString())).toBeLessThan(
+      body.indexOf(new Date('2026-11-17').toUTCString())
+    )
+  })
+
+  it('prerenders topic pages and feeds for static hosting', () => {
+    const context = useTestContext()
+    const publicDir = resolve(context.nuxt!.options.nitro.output.dir, 'public')
+
+    expect(existsSync(resolve(publicDir, 'topics/css.html'))).toBe(true)
+    expect(existsSync(resolve(publicDir, 'topics/css/feed.xml'))).toBe(true)
+    expect(existsSync(resolve(publicDir, 'feed.xml'))).toBe(true)
   })
 })

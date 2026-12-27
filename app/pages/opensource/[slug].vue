@@ -12,13 +12,13 @@
         <tr v-if="page.url">
           <td class="pr-2">Website:</td>
           <td>
-            <a :href="page.url" target="_blank" rel="noopener noreferrer">{{ page.url }}</a>
+            <BaseTextsExternalLink :href="page.url" has-icon>{{ page.url }}</BaseTextsExternalLink>
           </td>
         </tr>
         <tr v-if="page.repositoryUrl">
           <td class="pr-2">Repository:</td>
           <td>
-            <a :href="page.repositoryUrl" target="_blank" rel="noopener noreferrer">{{ page.repositoryUrl }}</a>
+            <BaseTextsExternalLink :href="page.repositoryUrl" has-icon>{{ page.repositoryUrl }}</BaseTextsExternalLink>
           </td>
         </tr>
       </tbody>

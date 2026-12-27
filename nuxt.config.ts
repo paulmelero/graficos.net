@@ -2,7 +2,7 @@
 // oxlint-disable-next-line typescript/triple-slash-reference -- path references have no import equivalent
 /// <reference path=".nuxt/nuxt.node.d.ts" />
 
-import { statSync } from 'node:fs'
+import { readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -10,6 +10,7 @@ import { defineNuxtConfig } from 'nuxt/config'
 import githubLightHighContrast from 'shiki/themes/github-light-high-contrast.mjs'
 
 import { collectionCategories } from './app/config/collections'
+import { findInvalidTopicReferences } from './app/config/topics'
 import socialLinks from './app/config/social-links'
 
 const lightCodeTheme = {
@@ -28,6 +29,12 @@ const APP_URL = 'https://graficos.net' // do not end it in slash
 const SITE_URL =
   process.env.NUXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === 'development' ? 'http://localhost:1337' : APP_URL)
 const MAX_PREFETCH_SIZE = 100 * 1024
+const TOPICS_DIR = fileURLToPath(new URL('./content/topics', import.meta.url))
+const getTopicSlugs = () =>
+  readdirSync(TOPICS_DIR)
+    .filter((name) => name.endsWith('.md'))
+    .map((name) => name.slice(0, -3))
+const invalidTopicReferences: string[] = []
 
 let clientDir = ''
 
@@ -99,7 +106,12 @@ export default defineNuxtConfig({
       crawlLinks: true,
       // Dumps are only used by static Content clients; every page is prerendered.
       ignore: ['/__nuxt_content/**'],
-      routes: ['/feed', ...collectionCategories.map((category) => `/collections/${category.slug}`)],
+      routes: [
+        '/feed',
+        '/feed.xml',
+        ...getTopicSlugs().flatMap((slug) => [`/topics/${slug}`, `/topics/${slug}/feed.xml`]),
+        ...collectionCategories.map((category) => `/collections/${category.slug}`),
+      ],
     },
   },
 
@@ -110,6 +122,7 @@ export default defineNuxtConfig({
     '/collections': { prerender: true },
     '/collections/**': { prerender: true },
     '/contact': { prerender: true },
+    '/feed.xml': { prerender: true },
     '/newsletter': { prerender: true },
     '/newsletter/drops': { prerender: true },
     '/opensource': { prerender: true },
@@ -118,6 +131,8 @@ export default defineNuxtConfig({
     '/profile': { prerender: true },
     '/slashes': { prerender: true },
     '/slashes/**': { prerender: true },
+    '/topics': { prerender: true },
+    '/topics/**': { prerender: true },
   },
 
   postcss: {
@@ -127,6 +142,34 @@ export default defineNuxtConfig({
   },
 
   hooks: {
+    // Nuxt Content catches parse-hook errors and ignores the file, so also collect them
+    // and fail once content is processed (ready hook) to keep builds honest.
+    'content:file:afterParse': ({ file, content, collection }) => {
+      const knownSlugs = getTopicSlugs()
+      const report = (message: string) => {
+        invalidTopicReferences.push(`${message} in ${file.path}`)
+        throw new Error(message)
+      }
+
+      if (collection.name === 'topics') {
+        const related = Array.isArray(content.related) ? content.related : []
+        const invalid = findInvalidTopicReferences(related, knownSlugs)
+        if (invalid.length) report(`Unknown related topic(s) ${invalid.join(', ')}`)
+        return
+      }
+
+      if (!['blog', 'newsletter', 'collections'].includes(collection.name)) return
+
+      const topics = Array.isArray(content.topics) ? content.topics : []
+      if (topics.length !== new Set(topics).size) {
+        report('Duplicate topic references')
+      }
+      const invalid = findInvalidTopicReferences(topics, knownSlugs)
+      if (invalid.length) {
+        report(`Unknown topic reference(s) ${invalid.join(', ')}`)
+      }
+    },
+
     // Prefetch only low-weight chunks. Cloudflare refuses prefetch requests to Worker
     // routes only while Speed Brain is enabled, so this is a bandwidth policy, not a fix.
     'nitro:init': (nitro) => {
@@ -157,6 +200,9 @@ export default defineNuxtConfig({
 
     // Rsbuild parses @nuxt/content's virtual components template as JavaScript, so drop the only TS annotations.
     ready: (nuxt) => {
+      if (invalidTopicReferences.length) {
+        throw new Error(`Invalid topic references:\n${invalidTopicReferences.join('\n')}`)
+      }
       clientDir = join(nuxt.options.buildDir, 'dist/client')
       const template = nuxt.options.build.templates.find((t) => t.filename === 'content/components.ts')
       const getContents = template?.getContents

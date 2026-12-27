@@ -23,6 +23,10 @@ content:
         label: Tags
         type: string
         list: true
+      - name: topics
+        label: Topics
+        type: string
+        list: true
       - name: lang
         label: Language
         type: string
@@ -79,6 +83,10 @@ content:
         label: Draft
         type: boolean
         default: false
+      - name: topics
+        label: Topics
+        type: string
+        list: true
       - name: body
         label: Content
         type: rich-text
@@ -183,6 +191,10 @@ content:
         label: Featured
         type: boolean
         default: false
+      - name: topics
+        label: Topics
+        type: string
+        list: true
     view:
       fields:
         - title
@@ -196,6 +208,44 @@ content:
       default:
         sort: createdAt
         order: desc
+
+  - name: topics
+    label: Topics
+    type: collection
+    path: content/topics
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+        required: true
+      - name: group
+        label: Group
+        type: select
+        options:
+          values:
+            - web-development
+            - infrastructure
+            - design-creativity
+            - open-web
+      - name: related
+        label: Related topics
+        type: string
+        list: true
+    view:
+      fields:
+        - title
+        - group
+        - related
+      primary: title
+      sort:
+        - title
+      default:
+        sort: title
+        order: asc
 
   - name: homeSections
     label: Home Sections

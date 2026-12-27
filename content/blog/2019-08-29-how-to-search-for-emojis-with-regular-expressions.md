@@ -7,6 +7,8 @@ tags:
   - js
   - regexp
   - emoji
+topics:
+  - javascript
 description: 'How to look for emojis in a string using Javascript Regular Expressions with a handy shorthand.'
 summary: 'How to look for emojis in a string using Javascript Regular Expressions with a handy shorthand.'
 ---

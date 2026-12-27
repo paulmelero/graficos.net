@@ -9,6 +9,11 @@ tags:
   - View Transitions API
   - Nuxt
   - Animation
+topics:
+  - css
+  - web-apis
+  - nuxt
+  - animation
 description: 'How graficos.net swaps themes with a full-page slanted wipe instead of the usual circular reveal — and why freezing CSS transitions matters.'
 summary: 'How graficos.net swaps themes with a full-page slanted wipe instead of the usual circular reveal — and why freezing CSS transitions matters.'
 ---

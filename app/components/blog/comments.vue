@@ -95,7 +95,7 @@
 
       <template #login="{ signIn, providers: loginProviders }">
         <div
-          class="rounded-md border border-blue-graphite/20 bg-white p-5 dark:border-perfect-white/15 dark:bg-corbeau sm:p-6"
+          class="rounded-md border border-blue-graphite/20 bg-white p-5 dark:border-perfect-white/15 dark:bg-corbeau sm:p-6 mt-6"
         >
           <p class="mb-4 text-blue-graphite dark:text-perfect-white/75">Sign in to leave a comment.</p>
           <div class="flex flex-wrap gap-3">

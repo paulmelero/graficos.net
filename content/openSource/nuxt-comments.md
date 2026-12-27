@@ -4,6 +4,7 @@ summary: A reusable Nuxt 4 module that adds threaded comments to any Nuxt site, 
 description: nuxt-comments is an embeddable, unstyled comments module for Nuxt 4, backed by Cloudflare D1 and authenticated via Better Auth. It is open source.
 tags: [open-source, nuxt, nuxt-module, cloudflare, cloudflare-d1, better-auth, comments, typescript]
 yearCreated: 2026
+url: https://nuxt-comments.graficos.net/
 repositoryUrl: https://github.com/graficos/nuxt-comments
 license: Apache-2.0
 ---
@@ -24,4 +25,4 @@ I built it to add comments multiple sites I own without depending on an external
 
 ## Status
 
-The project is still a work in progress (`v0.5.1` at the time of writing this) and there is no hosted demo or website yet. The module and its documentation live on [GitHub](https://github.com/graficos/nuxt-comments).
+The project is still a work in progress (`v0.5.1` at the time of writing this). You can try it at [nuxt-comments.graficos.net](https://nuxt-comments.graficos.net/), and the module and its documentation live on [GitHub](https://github.com/graficos/nuxt-comments).

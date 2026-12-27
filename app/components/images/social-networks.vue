@@ -79,9 +79,9 @@ const socialNetworks = computed(() => {
       iconFile: IconLinkedin,
     },
     {
-      name: 'Go to Atom feed URL',
+      name: 'Go to RSS feed URL',
       kind: 'content-syndication',
-      link: '/feed',
+      link: '/feed.xml',
       iconFile: () =>
         h(GIcon, {
           name: 'material-symbols-light:rss-feed-rounded',

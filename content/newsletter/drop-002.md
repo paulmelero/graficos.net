@@ -6,6 +6,14 @@ preheader: >-
   years to build. The year is ending but a new era is starting.
 summary: ❄️ The Advent of AI
 date: 2026-12-10
+topics:
+  - browser-computing
+  - webassembly
+  - containers
+  - open-source
+  - css
+  - animation
+  - artificial-intelligence
 ---
 
 ## Intro

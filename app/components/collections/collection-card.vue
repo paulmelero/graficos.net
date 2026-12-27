@@ -2,16 +2,10 @@
   <article
     class="card group relative flex h-full flex-col focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-lush-aqua dark:focus-within:outline-often-orange"
   >
-    <header v-if="!minimalInfo" class="mb-1 flex items-start justify-between gap-2">
+    <header v-if="!minimalInfo" class="mb-1">
       <p class="inline-block bg-often-orange px-1.5 py-0.5 font-ibm text-xs tracking-wider text-corbeau uppercase">
         {{ categoryLabel }}
       </p>
-      <GIcon
-        name="material-symbols-light:open-in-new"
-        :size="16"
-        class="shrink-0 text-base text-blue-graphite dark:text-dark-ages"
-        aria-hidden="true"
-      />
     </header>
     <h3 class="mb-2 flex items-start gap-2 text-2xl font-title">
       <img
@@ -26,10 +20,9 @@
         class="mt-1 h-5 w-5 shrink-0 rounded-sm"
         @error="showFavicon = false"
       />
-      <a
+      <BaseTextsExternalLink
         :href="item.link"
-        target="_blank"
-        rel="noopener noreferrer"
+        has-icon
         class="no-underline [text-box-trim:trim-both]"
         :class="{
           'card-link group-hover:underline focus-visible:outline-hidden': fullLink,
@@ -37,12 +30,15 @@
       >
         {{ item.title }}
         <span class="sr-only">(opens in a new tab)</span>
-      </a>
+      </BaseTextsExternalLink>
     </h3>
     <MDC
       :value="item.description"
       class="collection-description mb-4 text-sm text-blue-graphite dark:text-perfect-white/75"
     />
+    <div v-if="item.topics?.length" class="mb-3">
+      <TopicsTopicLinks :topics="item.topics" />
+    </div>
     <footer class="mt-auto pt-2 font-ibm text-xs text-blue-graphite dark:text-perfect-white/75">
       <BaseTextsTheTime :date="item.createdAt" />
     </footer>

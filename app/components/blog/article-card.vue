@@ -20,6 +20,9 @@
     />
     <!-- eslint-disable-next-line vue/no-v-html -->
     <p class="text-blue-graphite dark:text-perfect-white overflow-hidden leading-loose pl-12" v-html="extract" />
+    <div v-if="topics.length" class="pl-12">
+      <TopicsTopicLinks :topics="topics" />
+    </div>
   </article>
 </template>
 
@@ -51,6 +54,11 @@ export default {
       type: String,
       required: true,
       default: () => '',
+    },
+    topics: {
+      type: Array,
+      required: false,
+      default: () => [],
     },
   },
   computed: {

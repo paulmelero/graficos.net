@@ -17,6 +17,9 @@
     </header>
     <div v-if="post" class="post-container">
       <ContentRenderer :value="post" class="py-10" />
+      <div v-if="post.topics?.length" class="mb-10">
+        <TopicsTopicLinks :topics="post.topics" />
+      </div>
       <BlogComments :resource="route.path" />
       <NewsletterSignup variant="post" />
     </div>
@@ -36,7 +39,7 @@ const { data: post } = await useAsyncData(
   () => {
     return queryCollection('blog')
       .where('path', '=', route.path)
-      .select('title', 'lang', 'summary', 'tags', 'date', 'thumbnail', 'body', 'description', 'modifiedDate')
+      .select('title', 'lang', 'summary', 'tags', 'topics', 'date', 'thumbnail', 'body', 'description', 'modifiedDate')
       .first()
   },
   {

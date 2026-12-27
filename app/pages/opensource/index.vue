@@ -11,17 +11,29 @@
       </template>
     </BaseTextsTheTitle>
     <section>
-      <ol class="pl-5 list-decimal">
-        <li
-          v-for="project in projects"
-          :key="project.path"
-          class="mb-5 first:border-b first:border-dark-ages first:pb-5"
-        >
-          <NuxtLink :to="project.path" class="text-xl font-semibold">
-            {{ project.title }}
-          </NuxtLink>
+      <ul class="m-0 flex w-full list-none flex-col p-0">
+        <li v-for="project in projects" :key="project.path" class="mb-8">
+          <article class="card">
+            <h2 class="mb-2 flex flex-wrap items-center gap-1 text-2xl font-title">
+              <span
+                v-if="project.yearCreated"
+                class="mt-2 flex-grow-0 flex-shrink basis-0 self-start bg-blue-graphite/15 p-1 font-ibm text-sm leading-tight text-corbeau uppercase dark:bg-blue-graphite dark:text-perfect-white"
+              >
+                {{ project.yearCreated }}
+              </span>
+              <NuxtLink
+                :to="project.path"
+                class="ml-3 flex-grow flex-shrink-0 basis-0 self-start leading-normal no-underline transition-colors"
+              >
+                {{ project.title }}
+              </NuxtLink>
+            </h2>
+            <p class="overflow-hidden pl-12 leading-loose text-blue-graphite dark:text-perfect-white">
+              {{ project.summary }}
+            </p>
+          </article>
         </li>
-      </ol>
+      </ul>
     </section>
   </article>
 </template>
@@ -39,7 +51,7 @@ useHead({
 
 const { data: projects } = await useAsyncData('openSourceList', async () => {
   const list = await queryCollection('openSource')
-    .select('path', 'title', 'yearCreated')
+    .select('path', 'title', 'summary', 'yearCreated')
     .order('yearCreated', 'DESC')
     .all()
 

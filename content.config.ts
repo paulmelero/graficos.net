@@ -2,6 +2,7 @@ import { defineCollection, defineContentConfig } from '@nuxt/content'
 import { z } from 'zod'
 
 import { collectionCategorySlugs } from './app/config/collections'
+import { topicGroupSlugs } from './app/config/topics'
 
 export default defineContentConfig({
   collections: {
@@ -21,6 +22,7 @@ export default defineContentConfig({
         summary: z.string(),
         description: z.string().default(''),
         tags: z.array(z.string()).default([]),
+        topics: z.array(z.string()).default([]),
         lang: z.string().default('en'),
         date: z.string().default(new Date().toISOString()),
         modifiedDate: z.string().default(new Date().toISOString()).optional(),
@@ -37,6 +39,7 @@ export default defineContentConfig({
         subject: z.string(),
         preheader: z.string().default(''),
         draft: z.boolean().default(false),
+        topics: z.array(z.string()).default([]),
       }),
     }),
     slashes: defineCollection({
@@ -74,11 +77,25 @@ export default defineContentConfig({
         description: z.string(),
         category: z.enum(collectionCategorySlugs),
         featured: z.boolean().default(false),
+        topics: z.array(z.string()).default([]),
+      }),
+    }),
+    topics: defineCollection({
+      // Load every file inside the `content/topics` directory
+      source: 'topics/*.md',
+      // Specify the type of content in this collection
+      type: 'page',
+      schema: z.object({
+        title: z.string(),
+        description: z.string(),
+        group: z.enum(topicGroupSlugs).optional(),
+        related: z.array(z.string()).default([]),
       }),
     }),
     homeSections: defineCollection({
       // Load every file inside the `content/homeSections` directory
       source: 'homeSections/*.md',
+      // Specify the type of content in this collection
       type: 'page',
     }),
   },

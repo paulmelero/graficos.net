@@ -8,12 +8,7 @@
         </p>
       </template>
     </BaseTextsTheTitle>
-    <section class="sm:flex sm:justify-between">
-      <blog-article-list v-if="posts" :articles="posts" />
-      <aside class="sm:mt-0 mt-6 sm:ml-6 sm:sticky h-max sm:top-24 sm:max-w-56">
-        <blog-tag-cloud :tags="tags" :should-hide="true" />
-      </aside>
-    </section>
+    <blog-article-list v-if="posts" :articles="posts" />
   </div>
 </template>
 
@@ -27,22 +22,12 @@ useSeoMeta({
   description: 'Blog - Web development related posts by Paul Melero. Web Engineer located in Spain.',
 })
 
-const { allTags } = useBlogTags()
-
 const { data: posts } = await useAsyncData<PostInList[]>('blog', async () => {
   const content = await queryCollection('blog')
-    .select('path', 'title', 'lang', 'summary', 'tags', 'date')
+    .select('path', 'title', 'lang', 'summary', 'topics', 'date')
     .order('path', 'DESC')
     .all()
 
   return content as PostInList[]
 })
-
-const tags = allTags
 </script>
-
-<style scoped>
-.top-2 {
-  top: 2em;
-}
-</style>

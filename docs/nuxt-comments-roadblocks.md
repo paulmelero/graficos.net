@@ -55,7 +55,7 @@ Build error:
 [MISSING_EXPORT] "isRequestScopedDatabase" is not exported by ".nuxt/better-auth/database.mjs".
 ```
 
-`@nuxtjs/better-auth@0.3.19` imports `{ createDatabase, db, isRequestScopedDatabase }` from `#auth/database`. The generated code from `@graficos/nuxt-comments@0.5.2` (`buildD1DatabaseCode` in `src/module.ts`) only exports `createDatabase` and `db`. The module's peer range (`>=0.3.0 <1.0.0`) still claims compatibility.
+`@0.3.19` imports `{ createDatabase, db, isRequestScopedDatabase }` from `#auth/database`. The generated code from `@graficos/nuxt-comments@0.5.2` (`buildD1DatabaseCode` in `src/module.ts`) only exports `createDatabase` and `db`. The module's peer range (`>=0.3.0 <1.0.0`) still claims compatibility.
 
 **Workaround here:** `commentsD1Compat` in `comments/nuxt.config.ts` appends `export function isRequestScopedDatabase() { return false }` to the provider's code.
 
@@ -69,7 +69,7 @@ More importantly, Nitro 3's Cloudflare handler exposes bindings on `event.req.ru
 
 **Workaround here:** `comments/server/plugins/cloudflare-context.ts` copies `event.req.runtime.cloudflare` / `__env__` to `event.context.cloudflare` in a `request` hook.
 
-**Suggested fix/docs:** support Nitro 3 (`event.context.cloudflare?.env ?? event.req.runtime?.cloudflare?.env`), add a Nuxt 4.7 / Nitro 3 compatibility note, and fix the `cloudflare` preset name. The build also warns `[NUXT_B9003] Nitro v2 compatibility was applied to server code from 1 module` because `nuxt-comments` imports `#imports` and `h3`; it still works today but is transitional to Nuxt 6.
+**Suggested fix/docs:** support Nitro 3 (`event.context.cloudflare?.env ?? event.req.runtime?.cloudflare?.env`), add a Nuxt 4.7 / Nitro 3 compatibility note, and fix the `cloudflare` preset name. The build also warns `[NUXT_B9003] Nitro v2 compatibility was applied to server code from 1 module` because `nuxt-comments` imports `#imports` and `h3`; it still works today but is transitional to Nuxt 5.
 
 ### 4. `cloudflare-module` dev mode fails under Nitro 3's workerd runner
 

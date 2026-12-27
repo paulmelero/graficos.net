@@ -61,8 +61,8 @@
       <p>
         To protect the newsletter form from bots, it uses Cloudflare Turnstile. Turnstile processes technical signals
         such as your IP address and browser details, as described in Cloudflare's
-        <a href="https://cloudflare.com/turnstile-privacy-policy" target="_blank" rel="noopener noreferrer"
-          >Turnstile Privacy Addendum</a
+        <BaseTextsExternalLink href="https://cloudflare.com/turnstile-privacy-policy" has-icon
+          >Turnstile Privacy Addendum</BaseTextsExternalLink
         >. After the check, Cloudflare may set a <code>cf_clearance</code> cookie (about 30 minutes by default) so you
         are not challenged again. That cookie is strictly necessary for security, not for advertising or analytics.
       </p>
@@ -87,7 +87,7 @@
         You can ask for a copy of your data (including your comments, reactions and account details), correct it, delete
         it, or object to processing. You can delete your account directly from your profile page. If you are in the EU
         or UK, you also have the right to complain to your data protection authority. In Spain, that is the
-        <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">AEPD</a>.
+        <BaseTextsExternalLink href="https://www.aepd.es" has-icon>AEPD</BaseTextsExternalLink>.
       </p>
     </div>
   </article>
