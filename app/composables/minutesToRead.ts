@@ -1,3 +1,6 @@
+import type { Ref } from 'vue'
+import { computed, ref, watchEffect } from 'vue'
+
 import type { MarkdownRoot, MinimalNode } from '@nuxt/content'
 import type { Post } from '~/types'
 
