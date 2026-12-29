@@ -99,7 +99,7 @@
     "nuxt-content-twoslash": "^0.4.0",
     "oxfmt": "^0.79.0",
     "oxlint": "^1.94.0",
-    "satori": "^0.26.0",
+    "satori": "^0.33.5",
     "sharp": "^0.35.5",
     "shiki": "^4.4.3",
     "tailwindcss": "^4.3.5",
