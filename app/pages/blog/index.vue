@@ -1,48 +1,48 @@
 <template>
   <div class="post-container mx-auto">
-    <BaseTextsTheTitle class="mb-24">
+    <GSectionTitle class="mb-24">
       <h1 class="text-2xl sm:text-3xl">{{ title }}</h1>
       <template #subtitle>
-        <p class="text-lg text-gray-dark dark:text-gray-light">
+        <p class="text-lg text-blue-graphite dark:text-perfect-white/75">
           Where I share my thoughts and experiences about web development, programming, technology, and more.
         </p>
       </template>
-    </BaseTextsTheTitle>
-    <section class="sm:flex sm:justify-between">
-      <blog-article-list v-if="posts" :articles="posts" />
-      <aside class="sm:mt-0 mt-6 sm:ml-6 sm:sticky h-max sm:top-24 sm:max-w-56">
-        <blog-tag-cloud :tags="tags" :should-hide="true" />
-      </aside>
-    </section>
+    </GSectionTitle>
+    <blog-article-list v-if="posts" :articles="posts" />
   </div>
 </template>
 
 <script setup lang="ts">
+import { GSectionTitle } from '@graficos/g-section-title'
 import type { PostInList } from '~/types'
+import { buildBlog } from '~/config/jsonld'
 
+const { APP_URL } = useRuntimeConfig().public
 const title = 'Blog'
+const description = 'Blog - Web development related posts by Paul Melero. Web Engineer located in Spain.'
 
 useSeoMeta({
   title,
-  description: 'Blog - Web development related posts by Paul Melero. Web Engineer located in Spain.',
+  description,
 })
-
-const { allTags } = useBlogTags()
 
 const { data: posts } = await useAsyncData<PostInList[]>('blog', async () => {
   const content = await queryCollection('blog')
-    .select('path', 'title', 'lang', 'summary', 'tags', 'date')
+    .select('path', 'title', 'lang', 'summary', 'topics', 'date')
     .order('path', 'DESC')
     .all()
 
   return content as PostInList[]
 })
 
-const tags = allTags
+useJsonLd(
+  'blog-jsonld',
+  computed(() =>
+    buildBlog(APP_URL, {
+      name: title,
+      description,
+      posts: (posts.value ?? []).map((post) => ({ url: post.path, title: post.title, date: post.date })),
+    })
+  )
+)
 </script>
-
-<style scoped>
-.top-2 {
-  top: 2em;
-}
-</style>

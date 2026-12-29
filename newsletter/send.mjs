@@ -18,6 +18,14 @@ if (!slug || slug.startsWith('--') || (!testEmail && !shouldSend) || (testEmail 
   process.exit(1)
 }
 
+const sent = JSON.parse(await readFile('sent.json', 'utf8').catch(() => '{}'))
+
+if (shouldSend && sent[slug]) {
+  console.error(`Drop "${slug}" was already sent at ${sent[slug]}. Refusing to send it again.`)
+  console.error('Remove its entry from newsletter/sent.json if you really need to resend.')
+  process.exit(1)
+}
+
 const sourcePath = `../content/newsletter/${slug}.md`
 const htmlPath = `dist/${slug}.html`
 
@@ -47,6 +55,12 @@ if (layoutStat && htmlStat.mtimeMs < Math.max(sourceStat.mtimeMs, layoutStat.mti
 }
 
 const { data } = matter(source)
+
+if (data.draft && shouldSend) {
+  console.error(`Drop "${slug}" is still marked as draft. Set draft: false in ${sourcePath} before sending it.`)
+  process.exit(1)
+}
+
 const subject = data.subject || data.title
 
 if (!subject) {
@@ -94,7 +108,6 @@ if (!response.ok) {
 }
 
 if (shouldSend) {
-  const sent = JSON.parse(await readFile('sent.json', 'utf8').catch(() => '{}'))
   sent[slug] = new Date().toISOString()
   await writeFile('sent.json', JSON.stringify(sent, null, 2) + '\n')
 }

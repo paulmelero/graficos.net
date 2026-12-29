@@ -11,6 +11,10 @@ tags:
   - TypeScript
   - Vitest
   - Testing
+topics:
+  - javascript
+  - typescript
+  - testing
 description: "A tiny Unicode detail can break your tests: `☕` and `☕️` look the same but are different strings because of the "Variation Selector-16" (`U+FE0F`). This post explains why it happens and how to avoid flaky assertions."
 summary: "A tiny Unicode detail can break your tests: `☕` and `☕️` look the same but are different strings because of the Variation Selector-16 (`U+FE0F`). This post explains why it happens and how to avoid flaky assertions."
 ---

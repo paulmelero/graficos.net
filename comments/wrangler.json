@@ -1,0 +1,21 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "graficos-net-comments",
+  "compatibility_date": "2025-07-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "./.output/server/index.mjs",
+  "routes": [
+    {
+      "pattern": "graficos.net/api/*",
+      "zone_name": "graficos.net"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "graficos-net-comments",
+      "database_id": "5841e18f-9f86-41cb-b6c2-16e97db608ab",
+      "migrations_dir": "./migrations"
+    }
+  ]
+}

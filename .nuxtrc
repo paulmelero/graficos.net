@@ -1,1 +1,2 @@
 setups.@nuxt/test-utils="4.4.0"
+setups.@nuxtjs/better-auth="0.3.19"

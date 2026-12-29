@@ -1,6 +1,6 @@
 <template>
-  <div class="relative p-12 dark:bg-gray-darkest">
-    <MainPresentationPatternEdges thickness="1.5em" class="opacity-20" />
+  <div class="relative p-12 dark:bg-corbeau">
+    <GPatternEdges thickness="1.5em" class="opacity-20" />
 
     <div>
       <h1 class="sr-only">graficos.net</h1>
@@ -10,6 +10,7 @@
 </template>
 
 <script lang="ts" setup>
+import { GPatternEdges } from '@graficos/g-pattern-edges'
 const letters = [
   {
     l: 'g',

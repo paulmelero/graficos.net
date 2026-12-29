@@ -1,12 +1,12 @@
 <template>
   <section v-if="featured.length" class="w-screen">
     <div class="container mx-auto px-10">
-      <BaseTextsTheTitle class="mb-12">
+      <GSectionTitle class="mb-12">
         <h2 class="text-2xl sm:text-3xl">Collections</h2>
         <template #subtitle>
           <p>Some cool things I discovered on the Internet!</p>
         </template>
-      </BaseTextsTheTitle>
+      </GSectionTitle>
 
       <div class="sm:grid grid-cols-3 place-items-center flex flex-col-reverse gap-10">
         <ContentRenderer v-if="section" :value="section" class="article-post font-ibm" />
@@ -21,6 +21,7 @@
 </template>
 
 <script setup lang="ts">
+import { GSectionTitle } from '@graficos/g-section-title'
 import { getFeaturedCollections } from '../../config/collections'
 
 const { collections } = useCollections()

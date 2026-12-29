@@ -7,6 +7,7 @@
         :url="article.path"
         :extract="article.summary"
         :date="article.date"
+        :topics="article.topics"
         class="mb-8"
       />
     </li>

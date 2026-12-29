@@ -11,8 +11,6 @@ const APP_NAME = 'graficos.net'
 const APP_URL = 'https://graficos.net' // do not end it in slash
 const APP_COVER_IMG = '/cover.png'
 
-const boxColours = useBorderColours()
-
 useHead({
   htmlAttrs: {
     lang: 'en',
@@ -61,7 +59,10 @@ useHead({
 
     { rel: 'manifest', href: '/site.webmanifest' },
 
-    { rel: 'mask-icon', href: '/safari-pinned-tab.svg', color: '#5bbad5' },
+    { rel: 'mask-icon', href: '/safari-pinned-tab.svg', color: '#FF714E' },
+
+    // Feeds
+    { rel: 'alternate', type: 'application/rss+xml', title: 'graficos.net', href: '/feed.xml' },
 
     // Webmention
     { rel: 'webmention', href: 'https://webmention.io/graficos.net/webmention' },
@@ -69,12 +70,6 @@ useHead({
     // preconnect
     { rel: 'preconnect', href: 'https://storage.googleapis.com/', crossorigin: 'anonymous' },
     { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' },
-  ],
-  style: [
-    `:root {
-      --border-color: ${boxColours.value[0]};
-      --border-color-dark: ${boxColours.value[1]};
-    }`,
   ],
 })
 </script>

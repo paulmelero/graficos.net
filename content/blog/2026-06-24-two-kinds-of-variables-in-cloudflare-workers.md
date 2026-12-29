@@ -11,6 +11,9 @@ tags:
   - Environment Variables
   - SSR
   - DevOps
+topics:
+  - cloudflare
+  - nuxt
 description: "Why an environment variable can 'exist' in your Cloudflare config and still be missing at runtime — the build vs. runtime split, and the Nuxt useRuntimeConfig vs. process.env footgun."
 summary: "Why an environment variable can 'exist' in your Cloudflare config and still be missing at runtime — the build vs. runtime split, and the Nuxt useRuntimeConfig vs. process.env footgun."
 ---

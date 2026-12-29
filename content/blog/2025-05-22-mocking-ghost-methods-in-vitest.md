@@ -8,6 +8,9 @@ tags:
   - Vitest
   - Testing
   - Tip
+topics:
+  - typescript
+  - testing
 description: Mocking "ghost" methods in Vitest is hack I discovered while mocking with Vitest. It allows you to create virtual methods for testing purposes. This article explores how to implement this concept effectively.
 summary: Mocking "ghost" methods in Vitest is hack I discovered while mocking with Vitest. It allows you to create virtual methods for testing purposes. This article explores how to implement this concept effectively.
 ---

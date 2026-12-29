@@ -1,13 +1,14 @@
 <template>
   <section v-if="drop" class="post-container mx-auto py-10">
-    <BaseTextsTheTitle class="mb-16">
+    <GSectionTitle class="mb-6">
       <h1 class="text-2xl sm:text-3xl">{{ drop.title }}</h1>
       <template #subtitle>
         <p>{{ drop.summary }}</p>
       </template>
-    </BaseTextsTheTitle>
+    </GSectionTitle>
+    <BaseTextsTheBreadcrumb class="mb-8" :parent="{ to: '/newsletter/drops', label: 'Drops' }" :current="drop.title" />
 
-    <p class="font-ibm text-sm text-gray-dark dark:text-gray-light">
+    <p class="font-ibm text-sm text-blue-graphite dark:text-perfect-white/75">
       <BlogArticleDate :date="drop.date" />
     </p>
 
@@ -26,6 +27,9 @@
 </template>
 
 <script lang="ts" setup>
+import { GSectionTitle } from '@graficos/g-section-title'
+import { buildNewsletterArticle } from '~/config/jsonld'
+
 definePageMeta({
   layout: 'post',
 })
@@ -33,6 +37,7 @@ definePageMeta({
 const route = useRoute()
 
 const { data: drop } = await useAsyncData(
+  `newsletter-${route.path}`,
   () => {
     return queryCollection('newsletter')
       .where('path', '=', route.path)
@@ -69,4 +74,14 @@ useSeoMeta({
 })
 
 useCanonicalUrl(route.fullPath)
+
+useJsonLd(
+  'newsletter-article-jsonld',
+  buildNewsletterArticle(APP_URL, {
+    url: route.path,
+    title: dropData.title,
+    description: dropData.summary,
+    datePublished: dropData.date,
+  })
+)
 </script>

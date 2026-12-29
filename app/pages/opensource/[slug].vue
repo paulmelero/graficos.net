@@ -1,8 +1,14 @@
 <template>
   <section class="post-container mx-auto py-10">
-    <BaseTextsTheTitle v-if="page" class="mb-24">
+    <GSectionTitle v-if="page" class="mb-6">
       <h1 class="text-2xl sm:text-3xl">{{ page.title }}</h1>
-    </BaseTextsTheTitle>
+    </GSectionTitle>
+    <BaseTextsTheBreadcrumb
+      v-if="page"
+      class="mb-12"
+      :parent="{ to: '/opensource', label: 'Open Source' }"
+      :current="page.title"
+    />
     <table v-if="page" class="mt-4 mb-6 border-collapse w-full table-fixed">
       <tbody>
         <tr>
@@ -12,13 +18,13 @@
         <tr v-if="page.url">
           <td class="pr-2">Website:</td>
           <td>
-            <a :href="page.url" target="_blank" rel="noopener noreferrer">{{ page.url }}</a>
+            <GExternalLink :href="page.url" has-icon>{{ page.url }}</GExternalLink>
           </td>
         </tr>
         <tr v-if="page.repositoryUrl">
           <td class="pr-2">Repository:</td>
           <td>
-            <a :href="page.repositoryUrl" target="_blank" rel="noopener noreferrer">{{ page.repositoryUrl }}</a>
+            <GExternalLink :href="page.repositoryUrl" has-icon>{{ page.repositoryUrl }}</GExternalLink>
           </td>
         </tr>
       </tbody>
@@ -32,14 +38,36 @@
 </template>
 
 <script lang="ts" setup>
+import { GExternalLink } from '@graficos/g-external-link'
+import { GSectionTitle } from '@graficos/g-section-title'
+import { buildSoftwareSourceCode } from '~/config/jsonld'
+
 definePageMeta({
   layout: 'post',
 })
 
 const route = useRoute()
+const { APP_URL } = useRuntimeConfig().public
 
 const { data: page } = await useAsyncData(`opensource-${route.path}`, () =>
   queryCollection('openSource').where('path', '=', route.path).first()
+)
+
+useJsonLd(
+  'software-source-code-jsonld',
+  computed(() => {
+    const current = page.value
+    if (!current) return {}
+    return buildSoftwareSourceCode(APP_URL, {
+      pageUrl: route.path,
+      name: current.title,
+      description: current.description || current.summary,
+      url: current.url,
+      repositoryUrl: current.repositoryUrl,
+      license: current.license,
+      keywords: current.tags,
+    })
+  })
 )
 
 useSeoMeta({
@@ -60,7 +88,7 @@ useSeoMeta({
 table,
 th,
 td {
-  @apply border border-gray-dark dark:border-gray-light;
+  @apply border border-blue-graphite dark:border-dark-ages;
 }
 
 table td {

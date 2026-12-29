@@ -1,8 +1,8 @@
 <template>
   <div :key="tag" class="post-container mx-auto">
-    <BaseTextsTheTitle class="mb-24">
+    <GSectionTitle class="mb-24">
       <h1 class="text-2xl sm:text-3xl">Blog posts on <span class="capitalize">"{{ tag }}"</span></h1>
-    </BaseTextsTheTitle>
+    </GSectionTitle>
     <section class="sm:flex sm:justify-between">
       <blog-article-list v-if="posts" :articles="posts" />
       <aside class="sm:mt-0 mt-6 sm:ml-6 sm:sticky h-max sm:top-24 sm:max-w-56">
@@ -13,7 +13,11 @@
 </template>
 
 <script setup lang="ts">
+import { GSectionTitle } from '@graficos/g-section-title'
+import { buildCollectionPage } from '~/config/jsonld'
+
 const route = useRoute()
+const { APP_URL } = useRuntimeConfig().public
 const tag = computed(() => route.params.tag as string)
 
 useSeoMeta({
@@ -29,7 +33,7 @@ const { allTags } = useBlogTags()
 
 const { data: posts } = await useAsyncData(`posts-${tag.value}`, () => {
   return queryCollection('blog')
-    .select('path', 'title', 'lang', 'summary', 'tags')
+    .select('path', 'title', 'lang', 'summary', 'tags', 'topics')
     .where('tags', 'LIKE', `%${tag.value}%`)
     .all()
     .then((res) => {
@@ -38,6 +42,22 @@ const { data: posts } = await useAsyncData(`posts-${tag.value}`, () => {
       })
     })
 })
+
+useJsonLd(
+  'blog-tag-jsonld',
+  computed(() =>
+    buildCollectionPage(APP_URL, {
+      url: route.path,
+      name: `Blog posts on "${tag.value}"`,
+      description: `Blog posts on "${tag.value}" by Paul Melero. Web Engineer located in Spain.`,
+      items: (posts.value ?? []).map((post) => ({
+        name: post.title,
+        url: post.path,
+        description: post.summary,
+      })),
+    })
+  )
+)
 
 const tags = computed(() => {
   if (!posts.value) return {}

@@ -4,18 +4,6 @@
     font-optical-sizing: auto;
   }
 
-  .card {
-    @apply overflow-hidden bg-fwhite px-6 py-4 shadow-md transition-shadow dark:bg-gray-darkest;
-
-    &:hover {
-      @apply shadow-xl;
-    }
-  }
-
-  .pill-button {
-    @apply rounded bg-accent px-8 py-3 text-fwhite transition hover:bg-accentDark hover:text-fwhite dark:bg-actionDark dark:text-white dark:hover:bg-primary dark:hover:text-fwhite;
-  }
-
   .post-container {
     @apply mx-auto w-3/4 max-w-3xl sm:text-lg xl:w-1/2;
   }
@@ -39,7 +27,7 @@
     }
 
     figure figcaption {
-      @apply mb-4 mt-2 text-center text-sm text-gray-darker dark:text-gray-light;
+      @apply mb-4 mt-2 text-center text-sm text-blue-graphite dark:text-perfect-white/75;
     }
 
     :where(h1, h2, h3, h4, h5, h6):has(a) {
@@ -52,7 +40,7 @@
 
     :is(h1, h2, h3, h4, h5, h6) a:before {
       content: '## ';
-      @apply text-gray dark:text-gray-light;
+      @apply text-blue-graphite;
     }
 
     :is(h3) a:before {
@@ -108,11 +96,15 @@
     }
 
     :is(p, ul, blockquote, details) code {
-      @apply rounded-md bg-fwhite p-1 text-sm text-primaryDark dark:bg-gray-darkest dark:text-gray-lightest;
+      @apply rounded-md bg-blue-graphite/10 p-1 text-sm text-corbeau dark:bg-corbeau dark:text-perfect-white;
+    }
+
+    a code {
+      @apply dark:text-often-orange;
     }
 
     :is(h1, h2, h3, h4, h5, h6) code {
-      @apply rounded-md bg-gray-lightest p-1 dark:bg-gray-darkest;
+      @apply rounded-md bg-blue-graphite/10 p-1 dark:bg-corbeau;
     }
 
     a[data-footnote-backref] {
@@ -125,12 +117,22 @@
 
     table th,
     table td {
-      @apply border border-gray-light p-2 dark:border-gray-darkest;
+      @apply border border-dark-ages p-2 dark:border-dark-ages/50;
     }
 
     .table-wrapper {
       @apply overflow-x-auto;
     }
+  }
+
+  /* Tailwind's dark: @apply drops the variant on pseudo-elements; target .dark directly. */
+  .dark .article-post :is(h1, h2, h3, h4, h5, h6) a:before {
+    @apply text-perfect-white/75;
+  }
+
+  /* Explicit .dark selector so DS links inside article-post keep the dark orange link colour. */
+  .dark .article-post a {
+    color: var(--palette-often-orange);
   }
 
   a[aria-describedby='footnote-label'] {
@@ -142,38 +144,25 @@
   }
 
   blockquote p {
-    @apply relative italic;
+    @apply italic;
   }
 
   blockquote p:before,
   blockquote p:after {
-    text-box: trim-both cap alphabetic;
-    @apply absolute -z-1 text-5xl font-bold leading-none text-gray-darker opacity-25 dark:text-gray-light;
+    @apply text-2xl font-bold leading-none not-italic text-often-orange/50;
   }
 
   blockquote p:before {
-    content: ' «';
-    @apply -left-4 top-0;
+    content: '« ';
   }
 
   blockquote p:after {
-    content: '»';
-    @apply bottom-0 right-0;
-  }
-
-  .dashed-box {
-    border-style: dashed;
-    border-width: 1px;
-    border-color: var(--border-color);
-  }
-
-  .dark .dashed-box {
-    border-color: var(--border-color-dark);
+    content: ' »';
   }
 
   .twoslash-popup-code,
   html .shiki.shiki span {
-    @apply bg-fwhite dark:bg-gray-darkest;
+    @apply bg-white dark:bg-corbeau;
   }
 
   .v-popper__popper[data-popper-placement^='bottom'] .v-popper__arrow-inner.v-popper__arrow-inner {
@@ -186,8 +175,14 @@
 }
 
 @layer utilities {
-  /* Must beat the text-* utilities on exact-active links, as it did unlayered in v3. */
+  /* Must beat any link utilities, as it did when unlayered in v3. */
   .router-link-exact-active {
-    @apply text-secondary no-underline dark:text-secondaryDark;
+    @apply no-underline;
+  }
+}
+
+@layer components {
+  .g-header__logo.router-link-exact-active {
+    color: var(--palette-often-orange);
   }
 }

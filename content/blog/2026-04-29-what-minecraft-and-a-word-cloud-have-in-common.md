@@ -14,6 +14,9 @@ tags:
   - Web Development
   - Mathematics
   - TypeScript
+topics:
+  - creative-coding
+  - typescript
 description: "How a grid, a seeded PRNG, and a 50-year-old bin-packing heuristic power both Minecraft's infinite worlds and a simple SVG word cloud — and why that's not a coincidence."
 summary: "How a grid, a seeded PRNG, and a 50-year-old bin-packing heuristic power both Minecraft's infinite worlds and a simple SVG word cloud — and why that's not a coincidence."
 ---

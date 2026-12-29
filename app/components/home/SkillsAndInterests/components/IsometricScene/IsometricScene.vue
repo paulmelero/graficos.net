@@ -53,11 +53,10 @@ const edgeQuaternion = new THREE.Quaternion()
 const EDGE_UP_AXIS = new THREE.Vector3(0, 1, 0)
 let storyProgress = 0
 
-// Colors based on Tailwind config (Zinc 500, Amber 600)
+// Palette colors (Dark Ages, Often Orange) from main.css
 const COLORS = {
-  primary: 0x71717a, // gray-500
-  accent: 0xd97706, // amber-600
-  bg: 0xf4f4f5, // gray-100 (light background)
+  primary: 0x9698a3, // Dark Ages
+  accent: 0xff714e, // Often Orange
 }
 
 // Shader Uniforms

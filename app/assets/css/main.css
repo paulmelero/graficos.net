@@ -1,32 +1,53 @@
 /* Tailwind v4 CSS-first config. Seeded from the old tailwind.config.ts. */
+@import '@graficos/g-theme/tokens.css';
 @import 'tailwindcss';
 @import './_base.css';
 @import './_components.css';
+@import '@graficos/g-avatar/style.css';
+@import '@graficos/g-breadcrumb/style.css';
+@import '@graficos/g-button/style.css';
+@import '@graficos/g-card/style.css';
+@import '@graficos/g-external-link/style.css';
+@import '@graficos/g-footer/style.css';
+@import '@graficos/g-header/style.css';
+@import '@graficos/g-logo/style.css';
+@import '@graficos/g-page-layout/style.css';
+@import '@graficos/g-pattern-edges/style.css';
+@import '@graficos/g-section-title/style.css';
+@import '@graficos/g-tag/style.css';
+@import '@graficos/g-theme-switcher/style.css';
+@import '@graficos/g-time/style.css';
 
 @source not "../../../newsletter";
 @source not "../../../.agents";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --color-*: initial;
-  --color-black: #000;
-  --color-white: #fff;
-  --color-fwhite: hsl(0, 0%, 98%);
-  --color-gray-darkest: #13131c;
-  --color-gray-darker: #3f3f46;
-  --color-gray-dark: #52525b;
-  --color-gray: #71717a;
-  --color-gray-light: #a1a1aa;
-  --color-gray-lightest: #e4e4e7;
-  --color-primary: oklch(0.71 0.2 53.96);
-  --color-primaryDark: #18181b;
-  --color-secondary: #b45309;
-  --color-secondaryDark: oklch(0.68 0.22 42.54);
-  --color-accent: #c31b54;
-  --color-accentDark: #fdba74;
-  --color-actionDark: #d97706;
+/* Palette aliases: the oklab brand values live in @graficos/g-theme/tokens.css. */
+:root {
+  --palette-corbeau: var(--g-color-corbeau);
+  --palette-blue-graphite: var(--g-color-blue-graphite);
+  --palette-dark-ages: var(--g-color-dark-ages);
+  --palette-often-orange: var(--g-color-often-orange);
+  --palette-lush-aqua: var(--g-color-lush-aqua);
+  --palette-perfect-white: var(--g-color-perfect-white);
+  --palette-white: var(--g-color-white);
+  --border-color: var(--palette-often-orange);
+  --border-color-dark: var(--palette-often-orange);
+}
 
+@theme inline {
+  --color-*: initial;
+  --color-corbeau: var(--palette-corbeau);
+  --color-blue-graphite: var(--palette-blue-graphite);
+  --color-dark-ages: var(--palette-dark-ages);
+  --color-often-orange: var(--palette-often-orange);
+  --color-lush-aqua: var(--palette-lush-aqua);
+  --color-perfect-white: var(--palette-perfect-white);
+  --color-white: var(--palette-white);
+}
+
+@theme static {
   --font-title: Montserrat, sans-serif;
   --font-ibm: 'IBM Plex Mono', monospace;
   --font-ibm-sans: 'IBM Plex Sans', sans-serif;

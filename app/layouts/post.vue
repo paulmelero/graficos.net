@@ -1,11 +1,17 @@
 <template>
-  <div class="flex flex-col content-around min-h-screen">
-    <header role="banner" class="isolate z-10 sticky top-0">
+  <GPageLayout container="full">
+    <template #header>
       <main-presentation-head-nav />
-    </header>
-    <main class="flex-grow z-0 pb-24" role="main">
-      <slot />
-    </main>
-    <lazy-main-presentation-the-footer />
-  </div>
+    </template>
+
+    <div class="pb-24"><slot /></div>
+
+    <template #footer>
+      <lazy-main-presentation-the-footer />
+    </template>
+  </GPageLayout>
 </template>
+
+<script lang="ts" setup>
+import { GPageLayout } from '@graficos/g-page-layout'
+</script>

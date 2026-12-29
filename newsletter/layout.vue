@@ -28,7 +28,7 @@ definePreviewProps({
 A few things I added since the last issue:
 
 - [**FlipTheCoin.app**](https://flipthecoin.app) — a 3D coin flip simulator with real physics.
-- [**Nuxt Comments**](https://github.com/paulmelero/nuxt-comments) — unstyled comments for Nuxt, backed by D1.
+- [**Nuxt Comments**](https://nuxt-comments.graficos.net/) — unstyled comments for Nuxt, backed by D1.
 
 ## Worth a look
 

@@ -9,6 +9,12 @@ tags:
   - PWA
   - Privacy
   - Anarchy
+topics:
+  - nuxt
+  - cloudflare
+  - privacy
+  - open-source
+  - web-apis
 lang: EN
 date: 2026-02-12
 modifiedDate: 2026-02-13

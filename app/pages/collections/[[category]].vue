@@ -1,6 +1,6 @@
 <template>
   <div class="post-container pb-16">
-    <BaseTextsTheTitle class="mb-12">
+    <GSectionTitle class="mb-12">
       <h1 class="text-2xl sm:text-3xl">Collections</h1>
       <template #subtitle>
         <p>
@@ -8,10 +8,10 @@
           3D, games, etc.
         </p>
       </template>
-    </BaseTextsTheTitle>
+    </GSectionTitle>
 
     <nav aria-label="Collection categories" class="mb-10 overflow-x-auto">
-      <ul class="m-0 flex min-w-max list-none gap-1 border-b border-gray-light p-0 dark:border-gray-darkest">
+      <ul class="m-0 flex min-w-max list-none gap-1 border-b border-dark-ages p-0 dark:border-perfect-white/20">
         <li v-for="tab in tabs" :key="tab.label">
           <a
             :href="tab.to"
@@ -29,23 +29,23 @@
       <section v-if="activeCategory">
         <header class="mb-6">
           <h2 class="text-xl font-title sm:text-2xl">{{ activeLabel }}</h2>
-          <p v-if="activeSubline" class="mt-2 text-gray-darker dark:text-gray-lightest">
+          <p v-if="activeSubline" class="mt-2 text-blue-graphite dark:text-perfect-white/75">
             {{ activeSubline }}
           </p>
         </header>
         <CollectionsCollectionGrid v-if="filteredItems.length" :items="filteredItems" minimalInfo />
-        <p v-else class="text-gray-dark dark:text-gray-light">I still need to add something here... 🫶🏽😄</p>
+        <p v-else class="text-blue-graphite dark:text-perfect-white/75">I still need to add something here... 🫶🏽😄</p>
       </section>
 
       <template v-else>
         <section
           v-for="(group, index) in groups"
           :key="group.slug"
-          :class="index > 0 ? 'border-t border-gray-light pt-12 pb-12 dark:border-gray-darkest' : 'pb-12'"
+          :class="index > 0 ? 'border-t border-dark-ages pt-12 pb-12 dark:border-perfect-white/20' : 'pb-12'"
         >
           <header class="mb-6">
             <h2 class="text-xl font-title sm:text-2xl">{{ group.label }}</h2>
-            <p v-if="group.subline" class="mt-2 text-gray-darker dark:text-gray-lightest">
+            <p v-if="group.subline" class="mt-2 text-blue-graphite dark:text-perfect-white/75">
               {{ group.subline }}
             </p>
           </header>
@@ -57,6 +57,7 @@
 </template>
 
 <script setup lang="ts">
+import { GSectionTitle } from '@graficos/g-section-title'
 import {
   collectionCategories,
   collectionCategoryLabel,
@@ -64,6 +65,8 @@ import {
   groupCollectionsByCategory,
   isCollectionCategory,
 } from '~/config/collections'
+
+import { buildCollectionPage } from '~/config/jsonld'
 
 definePageMeta({
   key: 'collections',
@@ -75,6 +78,7 @@ definePageMeta({
 
 const route = useRoute()
 const router = useRouter()
+const { APP_URL } = useRuntimeConfig().public
 
 const navigateTab = async (event: MouseEvent, to: string) => {
   if (
@@ -143,24 +147,41 @@ const filteredItems = computed(() => {
 })
 
 const groups = computed(() => groupCollectionsByCategory(collections.value ?? []))
+
+useJsonLd(
+  'collections-jsonld',
+  computed(() => {
+    const items = activeCategory.value ? filteredItems.value : groups.value.flatMap((group) => group.items)
+    return buildCollectionPage(APP_URL, {
+      url: route.path,
+      name: title.value,
+      description: description.value,
+      items: items.map((item) => ({ name: item.title, url: item.link, description: item.description })),
+    })
+  })
+)
 </script>
 
 <style scoped>
 @reference '../../assets/css/main.css';
 
 .collection-tab {
-  @apply relative inline-flex shrink-0 items-center px-3 py-3 font-ibm text-sm text-gray-dark no-underline transition-colors dark:text-gray-light;
+  @apply relative inline-flex shrink-0 items-center px-3 py-3 font-ibm text-sm text-blue-graphite no-underline transition-colors dark:text-perfect-white/75;
 }
 
 .collection-tab:hover,
 .collection-tab[aria-current='page'] {
-  @apply text-accent dark:text-actionDark;
+  @apply text-lush-aqua dark:text-perfect-white;
 }
 
 .collection-tab[aria-current='page']::after {
   content: '';
   @apply absolute inset-x-0 -bottom-px;
   border-bottom: 3px solid currentColor;
+}
+
+.dark .collection-tab[aria-current='page']::after {
+  border-bottom-color: var(--palette-often-orange);
 }
 </style>
 

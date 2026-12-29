@@ -5,7 +5,7 @@
       class="py-16 bg-image bg-center bg-cover min-h-[50vh] flex-col flex content-center"
       :style="`background-image: url( ${post.thumbnail} )`"
     >
-      <div class="w-3/4 xl:w-1/2 my-auto mx-auto text-white max-w-3xl">
+      <div class="w-3/4 xl:w-1/2 my-auto mx-auto text-perfect-white max-w-3xl">
         <h1 class="mb-8 sm:text-5xl text-3xl font-title">{{ post.title }}</h1>
         <p>
           <BlogArticleDate :date="post.date" :modified-date="post.modifiedDate" />
@@ -16,29 +16,33 @@
       </div>
     </header>
     <div v-if="post" class="post-container">
+      <BaseTextsTheBreadcrumb class="mt-10" :parent="{ to: '/blog', label: 'Blog' }" :current="post.title" />
       <ContentRenderer :value="post" class="py-10" />
+      <div v-if="post.topics?.length" class="mb-10">
+        <TopicsTopicLinks :topics="post.topics" />
+      </div>
+      <BlogComments :resource="route.path" />
       <NewsletterSignup variant="post" />
     </div>
   </article>
 </template>
 
 <script lang="ts" setup>
+import { buildBlogPosting } from '~/config/jsonld'
+
 definePageMeta({
   layout: 'post',
-})
-
-defineRouteRules({
-  prerender: true,
 })
 
 const route = useRoute()
 
 // Post
 const { data: post } = await useAsyncData(
+  `blog-${route.path}`,
   () => {
     return queryCollection('blog')
       .where('path', '=', route.path)
-      .select('title', 'lang', 'summary', 'tags', 'date', 'thumbnail', 'body', 'description', 'modifiedDate')
+      .select('title', 'lang', 'summary', 'tags', 'topics', 'date', 'thumbnail', 'body', 'description', 'modifiedDate')
       .first()
   },
   {
@@ -75,6 +79,24 @@ useSeoMeta({
 
 useCanonicalUrl(route.fullPath)
 
+useJsonLd(
+  'blog-posting-jsonld',
+  computed(() => {
+    const current = post.value
+    if (!current) return {}
+    return buildBlogPosting(APP_URL, {
+      url: route.path,
+      title: current.title,
+      description: current.description || current.summary,
+      image: socialImageUrl,
+      datePublished: current.date,
+      dateModified: current.modifiedDate,
+      lang: current.lang,
+      keywords: current.tags,
+    })
+  })
+)
+
 useHead({
   // preload LCP iamge with fetchpriority="high"
   link: [
@@ -98,7 +120,7 @@ const { formattedMinutesToRead, emojisWhileReading } = useMinutesToRead({ post }
 
   &:after {
     content: '';
-    @apply inset-0 absolute bg-black;
+    @apply inset-0 absolute bg-corbeau;
     opacity: 0.75;
     z-index: -1;
   }

@@ -2,12 +2,12 @@
   <section ref="sectionRef" class="relative w-screen min-h-[max(2000px,220svh)] sm:min-h-[max(1700px,180vh)]">
     <div class="sticky top-0 flex min-h-[max(2000px,220svh)] sm:min-h-[max(1700px,180vh)] flex-col">
       <div class="container mx-auto py-4 px-10">
-        <BaseTextsTheTitle>
+        <GSectionTitle>
           <h2 class="text-2xl sm:text-3xl">Personal Interests</h2>
           <template #subtitle>
             <p>I consider myself a multi-faceted individual with a wide range of interests and skills.</p>
           </template>
-        </BaseTextsTheTitle>
+        </GSectionTitle>
       </div>
 
       <div
@@ -34,6 +34,7 @@
 </template>
 
 <script lang="ts" setup>
+import { GSectionTitle } from '@graficos/g-section-title'
 import { lerp, clamp } from 'three/src/math/MathUtils.js'
 
 const activeTopic = ref<number | null>(null)

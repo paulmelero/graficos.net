@@ -1,11 +1,11 @@
 <template>
   <article class="post-container">
-    <BaseTextsTheTitle class="mb-24">
+    <GSectionTitle class="mb-24">
       <h1 class="text-2xl sm:text-3xl">GRAFICOZZ (graficos.net's Newsletter)</h1>
       <template #subtitle>
         <p>Curated news in Web development, drops of cool links curated by hand.</p>
       </template>
-    </BaseTextsTheTitle>
+    </GSectionTitle>
 
     <div class="article-post font-ibm">
       <p>
@@ -17,8 +17,8 @@
       <h2>What to expect</h2>
       <ul>
         <li>New entries in the collections</li>
-        <li>Links and tools that did not make the blog</li>
-        <li>Baseline and browser platform news</li>
+        <li>Links and tools that I found interesting</li>
+        <li>Browser platform news, AI-related news</li>
         <li>Random thoughts, sometimes</li>
       </ul>
 
@@ -27,7 +27,7 @@
 
     <NewsletterSignup variant="page" class="mt-12" />
 
-    <p class="mt-6 text-sm text-gray-dark dark:text-gray-light">
+    <p class="mt-6 text-sm text-blue-graphite dark:text-perfect-white/75">
       I only use your email to send GRAFICOZZ. Read the
       <NuxtLink to="/privacy">privacy policy</NuxtLink>.
     </p>
@@ -39,9 +39,17 @@
 </template>
 
 <script lang="ts" setup>
+import { GSectionTitle } from '@graficos/g-section-title'
+import { buildPeriodical } from '~/config/jsonld'
+
+const { APP_URL } = useRuntimeConfig().public
+const description =
+  'GRAFICOZZ is a newsletter about the web platform, collections, and things worth sharing. Each issue is a Drop. No fixed schedule.'
+
 useSeoMeta({
   title: 'GRAFICOZZ',
-  description:
-    'GRAFICOZZ is a newsletter about the web platform, collections, and things worth sharing. Each issue is a Drop. No fixed schedule.',
+  description,
 })
+
+useJsonLd('newsletter-jsonld', buildPeriodical(APP_URL, { name: 'GRAFICOZZ', description }))
 </script>
