@@ -55,13 +55,13 @@ importers:
         version: 0.2.0(vue@3.5.46(typescript@5.9.3))
       '@graficos/nuxt-comments':
         specifier: ^0.5.2
-        version: 0.5.2(@nuxt/schema@4.7.0)(@nuxtjs/better-auth@0.3.19(@nuxt/schema@4.7.0)(@nuxt/test-utils@4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@20.14.5)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3)))(better-auth@1.7.32(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3)))(nitro@3.0.261103-rc))
+        version: 0.5.2(@nuxt/schema@4.7.0)(@nuxtjs/better-auth@0.3.19(@nuxt/schema@4.7.0)(@nuxt/test-utils@4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@21.0.4)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3)))(better-auth@1.7.32(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3)))(nitro@3.0.261103-rc))
       '@nuxt/fonts':
         specifier: ^1.2.2
         version: 1.2.2(@nuxt/schema@4.7.0)(lightningcss@1.33.0)
       '@nuxtjs/better-auth':
         specifier: ^0.3.19
-        version: 0.3.19(@nuxt/schema@4.7.0)(@nuxt/test-utils@4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@20.14.5)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3)))(better-auth@1.7.32(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3)))(nitro@3.0.261103-rc)
+        version: 0.3.19(@nuxt/schema@4.7.0)(@nuxt/test-utils@4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@21.0.4)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3)))(better-auth@1.7.32(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3)))(nitro@3.0.261103-rc)
       '@types/three':
         specifier: ^0.182.0
         version: 0.182.0
@@ -73,7 +73,7 @@ importers:
         version: 15.0.0(@nuxt/schema@4.7.0)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vue@3.5.46(typescript@5.9.3))
       better-auth:
         specifier: ^1.7.32
-        version: 1.7.32(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3))
+        version: 1.7.32(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3))
       better-sqlite3:
         specifier: ^13.2.0
         version: 13.2.0
@@ -122,7 +122,7 @@ importers:
         version: 4.7.0
       '@nuxt/test-utils':
         specifier: ^4.4.0
-        version: 4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@20.14.5)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3))
+        version: 4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@21.0.4)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3))
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5
@@ -133,8 +133,8 @@ importers:
         specifier: ^2.4.6
         version: 2.4.6
       happy-dom:
-        specifier: ^20.14.5
-        version: 20.14.5
+        specifier: ^21.0.4
+        version: 21.0.4
       lightningcss:
         specifier: ^1.31.1
         version: 1.33.0
@@ -161,7 +161,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^4.0.2
-        version: 4.1.11(@types/node@25.0.9)(happy-dom@20.14.5)
+        version: 4.1.11(@types/node@25.0.9)(happy-dom@21.0.4)
       wrangler:
         specifier: ^4.59.3
         version: 4.59.3
@@ -3997,8 +3997,8 @@ packages:
       ocache:
         optional: true
 
-  happy-dom@20.14.5:
-    resolution: {integrity: sha512-x/RzkpWO40bTjIoT30iQtt64FLLmH/iRcUCN2X//bLx7H3ifkdfPXyqsro/OYtqzIAhiLMMA7mmiOR9C3NOKjQ==}
+  happy-dom@21.0.4:
+    resolution: {integrity: sha512-tFm+GaLBgo6o0awHnvHaNoraVo27qJ+2tZEtZ+cIa08hXbeitrxAJajLI05hsUy/2/YTKcUjQYzHe5mCcraLBw==}
     engines: {node: '>=20.0.0'}
 
   has-flag@4.0.0:
@@ -6916,10 +6916,10 @@ snapshots:
       '@graficos/g-theme': 0.2.0
       vue: 3.5.46(typescript@5.9.3)
 
-  '@graficos/nuxt-comments@0.5.2(@nuxt/schema@4.7.0)(@nuxtjs/better-auth@0.3.19(@nuxt/schema@4.7.0)(@nuxt/test-utils@4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@20.14.5)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3)))(better-auth@1.7.32(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3)))(nitro@3.0.261103-rc))':
+  '@graficos/nuxt-comments@0.5.2(@nuxt/schema@4.7.0)(@nuxtjs/better-auth@0.3.19(@nuxt/schema@4.7.0)(@nuxt/test-utils@4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@21.0.4)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3)))(better-auth@1.7.32(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3)))(nitro@3.0.261103-rc))':
     dependencies:
       '@nuxt/kit': 4.7.0(@nuxt/schema@4.7.0)
-      '@nuxtjs/better-auth': 0.3.19(@nuxt/schema@4.7.0)(@nuxt/test-utils@4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@20.14.5)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3)))(better-auth@1.7.32(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3)))(nitro@3.0.261103-rc)
+      '@nuxtjs/better-auth': 0.3.19(@nuxt/schema@4.7.0)(@nuxt/test-utils@4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@21.0.4)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3)))(better-auth@1.7.32(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3)))(nitro@3.0.261103-rc)
       defu: 6.1.7
       ofetch: 1.5.1
       ulidx: 2.4.1
@@ -7990,7 +7990,7 @@ snapshots:
       rc9: 3.1.0
       std-env: 4.3.0
 
-  '@nuxt/test-utils@4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@20.14.5)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3))':
+  '@nuxt/test-utils@4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@21.0.4)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3))':
     dependencies:
       '@clack/prompts': 1.8.1
       '@nuxt/devtools-kit': 3.4.4(@nuxt/schema@4.7.0)(magic-string@1.4.5)(unplugin@3.7.0)
@@ -8011,13 +8011,13 @@ snapshots:
       tinyexec: 1.3.1
       ufo: 1.6.4
       unplugin: 3.7.0
-      vitest-environment-nuxt: 2.0.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@20.14.5)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3))
+      vitest-environment-nuxt: 2.0.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@21.0.4)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3))
       vue: 3.5.46(typescript@5.9.3)
     optionalDependencies:
       '@vue/test-utils': 2.4.6
-      happy-dom: 20.14.5
+      happy-dom: 21.0.4
       nuxt: 4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3)
-      vitest: 4.1.11(@types/node@25.0.9)(happy-dom@20.14.5)
+      vitest: 4.1.11(@types/node@25.0.9)(happy-dom@21.0.4)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@nuxt/schema'
@@ -8130,12 +8130,12 @@ snapshots:
       - rolldown
       - unplugin
 
-  '@nuxtjs/better-auth@0.3.19(@nuxt/schema@4.7.0)(@nuxt/test-utils@4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@20.14.5)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3)))(better-auth@1.7.32(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3)))(nitro@3.0.261103-rc)':
+  '@nuxtjs/better-auth@0.3.19(@nuxt/schema@4.7.0)(@nuxt/test-utils@4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@21.0.4)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3)))(better-auth@1.7.32(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3)))(nitro@3.0.261103-rc)':
     dependencies:
       '@nuxt/devtools-kit': 4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)
       '@nuxt/kit': 4.7.0(@nuxt/schema@4.7.0)(jiti@2.7.0)
       '@types/node': 26.6.12
-      better-auth: 1.7.32(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3))
+      better-auth: 1.7.32(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3))
       consola: 3.4.2
       cookie-es: 3.1.1
       defu: 6.1.7
@@ -8149,7 +8149,7 @@ snapshots:
       ufo: 1.6.4
       zod: 4.6.7
     optionalDependencies:
-      '@nuxt/test-utils': 4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@20.14.5)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3))
+      '@nuxt/test-utils': 4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@21.0.4)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3))
     transitivePeerDependencies:
       - '@nuxt/schema'
       - confbox
@@ -9569,7 +9569,7 @@ snapshots:
 
   baseline-browser-mapping@2.11.38: {}
 
-  better-auth@1.7.32(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3)):
+  better-auth@1.7.32(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3)):
     dependencies:
       '@better-auth/core': 1.7.32(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.18)(kysely@0.29.10)(nanostores@1.5.5)
       '@better-auth/drizzle-adapter': 1.7.32(@better-auth/core@1.7.32(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.18)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)
@@ -9589,7 +9589,7 @@ snapshots:
       nanostores: 1.5.5
       zod: 4.6.7
     optionalDependencies:
-      vitest: 4.1.11(@types/node@25.0.9)(happy-dom@20.14.5)
+      vitest: 4.1.11(@types/node@25.0.9)(happy-dom@21.0.4)
       vue: 3.5.46(typescript@5.9.3)
     transitivePeerDependencies:
       - '@opentelemetry/api'
@@ -10362,7 +10362,7 @@ snapshots:
     optionalDependencies:
       crossws: 0.4.17
 
-  happy-dom@20.14.5:
+  happy-dom@21.0.4:
     dependencies:
       '@types/node': 25.0.9
       '@types/whatwg-mimetype': 3.0.2
@@ -13114,9 +13114,9 @@ snapshots:
       fsevents: 2.3.3
       jiti: 2.7.0
 
-  vitest-environment-nuxt@2.0.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@20.14.5)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3)):
+  vitest-environment-nuxt@2.0.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@21.0.4)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3)):
     dependencies:
-      '@nuxt/test-utils': 4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@20.14.5)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5))(vue@3.5.46(typescript@5.9.3))
+      '@nuxt/test-utils': 4.4.0(@nuxt/schema@4.7.0)(@vue/test-utils@2.4.6)(happy-dom@21.0.4)(nuxt@4.7.0(@nuxt/devtools@4.2.2(@nuxt/kit@4.7.0(@nuxt/schema@4.7.0))(nitro@3.0.261103-rc)(vue@3.5.46(typescript@5.9.3)))(@types/node@25.0.9)(better-sqlite3@13.2.0)(lightningcss@1.33.0)(nitro@3.0.261103-rc)(oxlint@1.94.0)(typescript@5.9.3))(vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4))(vue@3.5.46(typescript@5.9.3))
     transitivePeerDependencies:
       - '@cucumber/cucumber'
       - '@farmfe/core'
@@ -13150,7 +13150,7 @@ snapshots:
       - vue
       - webpack
 
-  vitest@4.1.11(@types/node@25.0.9)(happy-dom@20.14.5):
+  vitest@4.1.11(@types/node@25.0.9)(happy-dom@21.0.4):
     dependencies:
       '@vitest/expect': 4.1.11
       '@vitest/mocker': 4.1.11(vite@8.3.8(@types/node@25.0.9))
@@ -13174,7 +13174,7 @@ snapshots:
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 25.0.9
-      happy-dom: 20.14.5
+      happy-dom: 21.0.4
     transitivePeerDependencies:
       - '@vitejs/devtools'
       - esbuild
