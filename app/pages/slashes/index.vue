@@ -24,14 +24,25 @@
 <script lang="ts" setup>
 import { GExternalLink } from '@graficos/g-external-link'
 import { GSectionTitle } from '@graficos/g-section-title'
-useHead({
-  title: 'Slashes',
-  meta: [
-    {
-      name: 'description',
-      content: 'Slash pages list of graficos.net.',
-    },
-  ],
+import { ogImages } from '~/config/og'
+
+const { APP_URL } = useRuntimeConfig().public
+const title = 'Slashes'
+const description = 'Slash pages list of graficos.net.'
+const ogImage = new URL(ogImages.slashes, APP_URL).href
+
+useSeoMeta({
+  title,
+  description,
+  ogTitle: title,
+  ogDescription: description,
+  ogUrl: new URL('/slashes', APP_URL).href,
+  ogType: 'website',
+  ogImage,
+  twitterTitle: title,
+  twitterDescription: description,
+  twitterImage: ogImage,
+  twitterCard: 'summary_large_image',
 })
 
 const { data: list } = await useAsyncData('slashes', () => queryCollection('slashes').select('path', 'title').all())

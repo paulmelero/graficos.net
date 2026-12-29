@@ -56,6 +56,7 @@
 import { GButton } from '@graficos/g-button'
 import { GSectionTitle } from '@graficos/g-section-title'
 import { buildCollectionPage } from '~/config/jsonld'
+import { ogImages } from '~/config/og'
 import { findTopic, topicContentItems, topicSlugFromPath } from '~/config/topics'
 
 const route = useRoute()
@@ -84,6 +85,7 @@ const relatedTopics = computed(() =>
 const feedPath = `/topics/${slug.value}/feed.xml`
 const title = `${topicData.title} - Topics`
 const ogUrl = new URL(route.path, APP_URL).href
+const ogImage = new URL(ogImages.topic(slug.value), APP_URL).href
 
 useSeoMeta({
   title,
@@ -93,9 +95,11 @@ useSeoMeta({
   ogUrl,
   ogType: 'website',
   ogSiteName: APP_NAME,
+  ogImage,
   twitterTitle: title,
   twitterDescription: topicData.description,
-  twitterCard: 'summary',
+  twitterImage: ogImage,
+  twitterCard: 'summary_large_image',
 })
 
 useCanonicalUrl(route.path)

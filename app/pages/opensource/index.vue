@@ -42,18 +42,25 @@
 import { GCard } from '@graficos/g-card'
 import { GSectionTitle } from '@graficos/g-section-title'
 import { buildCollectionPage } from '~/config/jsonld'
+import { ogImages } from '~/config/og'
 
 const { APP_URL } = useRuntimeConfig().public
+const title = 'Open Source'
 const description = 'Open Source projects of graficos.net.'
+const ogImage = new URL(ogImages.openSource, APP_URL).href
 
-useHead({
-  title: 'Open Source',
-  meta: [
-    {
-      name: 'description',
-      content: description,
-    },
-  ],
+useSeoMeta({
+  title,
+  description,
+  ogTitle: title,
+  ogDescription: description,
+  ogUrl: new URL('/opensource', APP_URL).href,
+  ogType: 'website',
+  ogImage,
+  twitterTitle: title,
+  twitterDescription: description,
+  twitterImage: ogImage,
+  twitterCard: 'summary_large_image',
 })
 
 const { data: projects } = await useAsyncData('openSourceList', async () => {

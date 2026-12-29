@@ -15,18 +15,27 @@
 <script setup lang="ts">
 import { GSectionTitle } from '@graficos/g-section-title'
 import { buildCollectionPage } from '~/config/jsonld'
+import { ogImages } from '~/config/og'
 
 const route = useRoute()
 const { APP_URL } = useRuntimeConfig().public
 const tag = computed(() => route.params.tag as string)
+const title = `Blog posts on "${tag.value}"`
+const description = `Blog posts on "${tag.value}" by Paul Melero. Web Engineer located in Spain.`
+const ogImage = new URL(ogImages.blogTag(tag.value), APP_URL).href
 
 useSeoMeta({
-  title: `Blog posts on "${tag.value}"`,
-  description: `Blog posts on "${tag.value}" by Paul Melero. Web Engineer located in Spain.`,
-  ogTitle: `Blog posts on "${tag.value}"`,
-  ogDescription: `Blog posts on "${tag.value}" by Paul Melero. Web Engineer located in Spain.`,
+  title,
+  description,
+  ogTitle: title,
+  ogDescription: description,
   ogUrl: route.fullPath,
   ogType: 'article',
+  ogImage,
+  twitterTitle: title,
+  twitterDescription: description,
+  twitterImage: ogImage,
+  twitterCard: 'summary_large_image',
 })
 
 const { allTags } = useBlogTags()

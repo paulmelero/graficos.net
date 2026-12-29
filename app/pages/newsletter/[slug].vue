@@ -29,6 +29,7 @@
 <script lang="ts" setup>
 import { GSectionTitle } from '@graficos/g-section-title'
 import { buildNewsletterArticle } from '~/config/jsonld'
+import { ogImages } from '~/config/og'
 
 definePageMeta({
   layout: 'post',
@@ -58,6 +59,8 @@ if (!drop.value || drop.value.draft) {
 const dropData = drop.value
 const { APP_NAME, APP_URL } = useRuntimeConfig().public
 const ogUrl = new URL(route.fullPath, APP_URL).href
+const socialImagePath = ogImages.newsletterDrop(String(route.params.slug))
+const socialImageUrl = new URL(socialImagePath, APP_URL).href
 
 useSeoMeta({
   title: dropData.title,
@@ -68,9 +71,11 @@ useSeoMeta({
   ogDescription: dropData.summary,
   ...(dropData.date && { publishedTime: dropData.date }),
   ogSiteName: APP_NAME,
+  ogImage: socialImageUrl,
   twitterTitle: dropData.title,
   twitterDescription: dropData.summary,
-  twitterCard: 'summary',
+  twitterImage: socialImageUrl,
+  twitterCard: 'summary_large_image',
 })
 
 useCanonicalUrl(route.fullPath)
@@ -81,6 +86,7 @@ useJsonLd(
     url: route.path,
     title: dropData.title,
     description: dropData.summary,
+    image: socialImagePath,
     datePublished: dropData.date,
   })
 )

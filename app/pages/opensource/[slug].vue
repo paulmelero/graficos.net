@@ -41,6 +41,7 @@
 import { GExternalLink } from '@graficos/g-external-link'
 import { GSectionTitle } from '@graficos/g-section-title'
 import { buildSoftwareSourceCode } from '~/config/jsonld'
+import { ogImages } from '~/config/og'
 
 definePageMeta({
   layout: 'post',
@@ -48,6 +49,7 @@ definePageMeta({
 
 const route = useRoute()
 const { APP_URL } = useRuntimeConfig().public
+const ogImage = new URL(ogImages.openSourceProject(String(route.params.slug)), APP_URL).href
 
 const { data: page } = await useAsyncData(`opensource-${route.path}`, () =>
   queryCollection('openSource').where('path', '=', route.path).first()
@@ -78,7 +80,11 @@ useSeoMeta({
   description: page.value?.description,
   ogDescription: page.value?.description,
   ogSiteName: 'graficos.net',
+  ogImage,
   twitterTitle: page.value?.title,
+  twitterDescription: page.value?.description,
+  twitterImage: ogImage,
+  twitterCard: 'summary_large_image',
 })
 </script>
 

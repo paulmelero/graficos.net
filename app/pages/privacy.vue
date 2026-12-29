@@ -96,8 +96,24 @@
 <script lang="ts" setup>
 import { GExternalLink } from '@graficos/g-external-link'
 import { GSectionTitle } from '@graficos/g-section-title'
+import { ogImages } from '~/config/og'
+
+const { APP_URL } = useRuntimeConfig().public
+const title = 'Privacy'
+const description = 'What graficos.net collects, why, and how to exercise your data rights.'
+const ogImage = new URL(ogImages.privacy, APP_URL).href
+
 useSeoMeta({
-  title: 'Privacy',
-  description: 'What graficos.net collects, why, and how to exercise your data rights.',
+  title,
+  description,
+  ogTitle: title,
+  ogDescription: description,
+  ogUrl: new URL('/privacy', APP_URL).href,
+  ogType: 'website',
+  ogImage,
+  twitterTitle: title,
+  twitterDescription: description,
+  twitterImage: ogImage,
+  twitterCard: 'summary_large_image',
 })
 </script>

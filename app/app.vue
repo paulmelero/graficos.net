@@ -6,10 +6,13 @@
 
 <script lang="ts" setup>
 import pkg from '../package.json'
+import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, ogImages } from './config/og'
 
 const APP_NAME = 'graficos.net'
 const APP_URL = 'https://graficos.net' // do not end it in slash
-const APP_COVER_IMG = '/cover.png'
+const APP_COVER_IMG = ogImages.home
+const APP_COVER_URL = APP_URL + APP_COVER_IMG
+const APP_COVER_ALT = `${APP_NAME} — Paul Melero, Web Engineer`
 
 useHead({
   htmlAttrs: {
@@ -28,34 +31,37 @@ useHead({
     { property: 'og:title', content: APP_NAME },
     { property: 'og:site_name', content: APP_NAME },
     { property: 'og:url', content: APP_URL },
-    { property: 'og:image', content: APP_URL + APP_COVER_IMG },
+    { property: 'og:description', content: pkg.description },
+    { property: 'og:image', content: APP_COVER_URL },
+    { property: 'og:image:type', content: 'image/png' },
+    { property: 'og:image:width', content: String(OG_IMAGE_WIDTH) },
+    { property: 'og:image:height', content: String(OG_IMAGE_HEIGHT) },
+    { property: 'og:image:alt', content: APP_COVER_ALT },
     { property: 'profile:first_name', content: 'Paul' },
     { property: 'profile:last_name', content: 'Melero' },
     // Twitter
-    { name: 'twitter:card', content: 'summary' },
+    { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:site', content: '@paul_melero' },
     { name: 'twitter:title', content: APP_NAME },
     { name: 'twitter:description', content: pkg.description },
-    { name: 'twitter:image', content: APP_URL + APP_COVER_IMG },
-    { name: 'twitter:image:src', content: APP_URL + APP_COVER_IMG },
+    { name: 'twitter:image', content: APP_COVER_URL },
+    { name: 'twitter:image:alt', content: APP_COVER_ALT },
     // Search engines
-    { name: 'image', content: APP_URL + APP_COVER_IMG },
+    { name: 'image', content: APP_COVER_URL },
     // Google
     { name: 'google-site-verification', content: 'i9WbOFWpz5buDSxx-_jC7DjtnD8Xrin3p2lPHhBOlkM' },
+    { name: 'theme-color', content: '#FF714E' },
   ],
   link: [
     // @ts-expect-error unhead v3 does not type the non-standard `publisher` rel
     { rel: 'publisher', href: APP_URL },
     // Favicons
     { rel: 'icon', href: '/favicon.ico' },
+    { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+    { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/favicon-96x96.png' },
     { rel: 'shortcut icon', href: '/favicon.ico' },
 
-    { rel: 'apple-touch-icon', sizes: '120x120', href: '/apple-touch-icon.png' },
-
-    { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/favicon-96x96.png' },
-    { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
-
-    { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
+    { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
 
     { rel: 'manifest', href: '/site.webmanifest' },
 
