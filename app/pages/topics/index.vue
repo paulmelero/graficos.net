@@ -44,6 +44,7 @@
 import { GCard } from '@graficos/g-card'
 import { GSectionTitle } from '@graficos/g-section-title'
 import { buildCollectionPage } from '~/config/jsonld'
+import { ogImages } from '~/config/og'
 import { groupTopics, topicContentCount, topicSlugFromPath } from '~/config/topics'
 
 const { APP_URL } = useRuntimeConfig().public
@@ -68,6 +69,7 @@ const groups = computed(() => {
 
 const title = 'Topics'
 const description = 'Browse topics across articles, newsletter drops and collections on graficos.net.'
+const ogImage = new URL(ogImages.topics, APP_URL).href
 
 useSeoMeta({
   title,
@@ -76,6 +78,11 @@ useSeoMeta({
   ogDescription: description,
   ogUrl: new URL('/topics', APP_URL).href,
   ogType: 'website',
+  ogImage,
+  twitterTitle: title,
+  twitterDescription: description,
+  twitterImage: ogImage,
+  twitterCard: 'summary_large_image',
 })
 
 useCanonicalUrl('/topics')

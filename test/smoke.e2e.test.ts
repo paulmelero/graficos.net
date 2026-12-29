@@ -68,6 +68,30 @@ describe('smoke', () => {
     expect(response.status).toBe(404)
   })
 
+  it.each([
+    ['/', 'https://graficos.net/cover.png'],
+    ['/blog', 'https://graficos.net/og/blog/index.png'],
+    [
+      '/blog/2026-01-13-what-is-a-senior-engineer',
+      'https://graficos.net/og/blog/2026-01-13-what-is-a-senior-engineer.png',
+    ],
+    ['/blog/tag/typescript', 'https://graficos.net/og/blog/tag/typescript.png'],
+    ['/collections/fonts', 'https://graficos.net/og/collections/fonts.png'],
+    ['/newsletter/drop-001', 'https://graficos.net/og/newsletter/drop-001.png'],
+    ['/topics/css', 'https://graficos.net/og/topics/css.png'],
+    ['/opensource/graficos-net', 'https://graficos.net/og/open-source/graficos-net.png'],
+    ['/slashes/uses', 'https://graficos.net/og/slashes/uses.png'],
+    ['/contact', 'https://graficos.net/og/pages/contact.png'],
+  ])('sets the Open Graph image on %s', async (route, image) => {
+    const response = await fetch(url(route))
+    expect(response.status).toBe(200)
+
+    const body = await response.text()
+    expect(body).toContain(`property="og:image" content="${image}"`)
+    expect(body).toContain('content="summary_large_image"')
+    expect(existsSync(fileURLToPath(new URL(`../public${new URL(image).pathname}`, import.meta.url)))).toBe(true)
+  })
+
   it('ships the static 404 page used by Cloudflare assets', () => {
     const context = useTestContext()
     const page = resolve(context.nuxt!.options.nitro.output.dir, 'public', '404.html')

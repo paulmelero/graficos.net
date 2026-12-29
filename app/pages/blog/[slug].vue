@@ -29,6 +29,7 @@
 
 <script lang="ts" setup>
 import { buildBlogPosting } from '~/config/jsonld'
+import { ogImages } from '~/config/og'
 
 definePageMeta({
   layout: 'post',
@@ -54,9 +55,7 @@ const { data: post } = await useAsyncData(
 
 const { APP_NAME, APP_URL } = useRuntimeConfig().public
 const ogUrl = new URL(route.fullPath, APP_URL).href
-const socialImageUrl = post.value?.thumbnail
-  ? new URL(post.value.thumbnail.replace(/\.avif(?=($|[?#]))/i, '.png'), APP_URL).href
-  : undefined
+const socialImageUrl = new URL(ogImages.blogPost(String(route.params.slug)), APP_URL).href
 
 // Head - SEO
 useSeoMeta({

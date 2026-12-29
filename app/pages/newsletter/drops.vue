@@ -20,8 +20,11 @@
 import { GSectionTitle } from '@graficos/g-section-title'
 import type { PostInList } from '~/types'
 import { buildCollectionPage } from '~/config/jsonld'
+import { ogImages } from '~/config/og'
 
 const { APP_URL } = useRuntimeConfig().public
+const description = 'Every GRAFICOZZ Drop, newest first.'
+const ogImage = new URL(ogImages.newsletterDrops, APP_URL).href
 
 const { data: drops } = await useAsyncData<PostInList[]>('newsletter-drops', async () => {
   const content = await queryCollection('newsletter')
@@ -43,7 +46,16 @@ const { data: drops } = await useAsyncData<PostInList[]>('newsletter-drops', asy
 
 useSeoMeta({
   title: 'Drops',
-  description: 'Every GRAFICOZZ Drop, newest first.',
+  description,
+  ogTitle: 'Drops',
+  ogDescription: description,
+  ogUrl: new URL('/newsletter/drops', APP_URL).href,
+  ogType: 'website',
+  ogImage,
+  twitterTitle: 'Drops',
+  twitterDescription: description,
+  twitterImage: ogImage,
+  twitterCard: 'summary_large_image',
 })
 
 useJsonLd(

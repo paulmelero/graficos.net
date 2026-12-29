@@ -41,14 +41,25 @@
 <script lang="ts" setup>
 import { GSectionTitle } from '@graficos/g-section-title'
 import { buildPeriodical } from '~/config/jsonld'
+import { ogImages } from '~/config/og'
 
 const { APP_URL } = useRuntimeConfig().public
 const description =
   'GRAFICOZZ is a newsletter about the web platform, collections, and things worth sharing. Each issue is a Drop. No fixed schedule.'
+const ogImage = new URL(ogImages.newsletter, APP_URL).href
 
 useSeoMeta({
   title: 'GRAFICOZZ',
   description,
+  ogTitle: 'GRAFICOZZ',
+  ogDescription: description,
+  ogUrl: new URL('/newsletter', APP_URL).href,
+  ogType: 'website',
+  ogImage,
+  twitterTitle: 'GRAFICOZZ',
+  twitterDescription: description,
+  twitterImage: ogImage,
+  twitterCard: 'summary_large_image',
 })
 
 useJsonLd('newsletter-jsonld', buildPeriodical(APP_URL, { name: 'GRAFICOZZ', description }))

@@ -16,14 +16,25 @@
 import { GSectionTitle } from '@graficos/g-section-title'
 import type { PostInList } from '~/types'
 import { buildBlog } from '~/config/jsonld'
+import { ogImages } from '~/config/og'
 
 const { APP_URL } = useRuntimeConfig().public
 const title = 'Blog'
 const description = 'Blog - Web development related posts by Paul Melero. Web Engineer located in Spain.'
+const ogImage = new URL(ogImages.blog, APP_URL).href
 
 useSeoMeta({
   title,
   description,
+  ogTitle: title,
+  ogDescription: description,
+  ogUrl: new URL('/blog', APP_URL).href,
+  ogType: 'website',
+  ogImage,
+  twitterTitle: title,
+  twitterDescription: description,
+  twitterImage: ogImage,
+  twitterCard: 'summary_large_image',
 })
 
 const { data: posts } = await useAsyncData<PostInList[]>('blog', async () => {

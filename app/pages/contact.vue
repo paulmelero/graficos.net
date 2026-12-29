@@ -36,8 +36,26 @@ import { useClipboard } from '@vueuse/core'
 import { GButton } from '@graficos/g-button'
 
 import BaseTextsEmail from '~/components/base-texts/email.vue'
+import { ogImages } from '~/config/og'
 
+const { APP_URL } = useRuntimeConfig().public
 const title = 'Contact'
+const description = 'Feel free to reach out to me via email or through my social media accounts.'
+const ogImage = new URL(ogImages.contact, APP_URL).href
+
+useSeoMeta({
+  title,
+  description,
+  ogTitle: title,
+  ogDescription: description,
+  ogUrl: new URL('/contact', APP_URL).href,
+  ogType: 'website',
+  ogImage,
+  twitterTitle: title,
+  twitterDescription: description,
+  twitterImage: ogImage,
+  twitterCard: 'summary_large_image',
+})
 
 const emailComp = useTemplateRef('emailComp')
 const email = computed(() => emailComp.value?.el?.innerText)

@@ -10,7 +10,7 @@ The blog stays a static, assets-only Worker (`.output/public` from the `static` 
 - `comments/wrangler.json` deploys it with a Cloudflare route `graficos.net/api/*` on zone `graficos.net`. Routes take precedence over the static custom domain, so `/api/_comments/*` and `/api/auth/*` are same-origin with the blog (session cookies work, no CORS, no API base override needed).
 - The static site keeps the module for `<Comments>`/composables only. In dev, `/api/**` is proxied to the comments Worker via a `routeRules` proxy (`nitro.devProxy` was shadowed by the module's own server handlers).
 - `comments/server/plugins/cloudflare-context.ts` bridges Nitro 3's Cloudflare bindings into `event.context.cloudflare`.
-- `commentsD1Compat` in `comments/nuxt.config.ts` patches the D1 provider template from the module.
+- `@graficos/nuxt-comments@0.6.0` exports `isRequestScopedDatabase` itself, so the previous `commentsD1Compat` patch in `comments/nuxt.config.ts` was removed.
 
 ## Local development
 
@@ -57,7 +57,7 @@ Build error:
 
 `@0.3.19` imports `{ createDatabase, db, isRequestScopedDatabase }` from `#auth/database`. The generated code from `@graficos/nuxt-comments@0.5.2` (`buildD1DatabaseCode` in `src/module.ts`) only exports `createDatabase` and `db`. The module's peer range (`>=0.3.0 <1.0.0`) still claims compatibility.
 
-**Workaround here:** `commentsD1Compat` in `comments/nuxt.config.ts` appends `export function isRequestScopedDatabase() { return false }` to the provider's code.
+**Status:** fixed in `@graficos/nuxt-comments@0.6.0`; the temporary `commentsD1Compat` workaround was removed.
 
 **Suggested fix:** emit that export from `buildD1DatabaseCode`; pin/test against the newest `@nuxtjs/better-auth` and document the tested version in the README.
 

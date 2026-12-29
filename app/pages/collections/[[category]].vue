@@ -67,6 +67,7 @@ import {
 } from '~/config/collections'
 
 import { buildCollectionPage } from '~/config/jsonld'
+import { ogImages } from '~/config/og'
 
 definePageMeta({
   key: 'collections',
@@ -131,11 +132,24 @@ const description = computed(() =>
     : 'A collection of fonts, web projects, movements, websites, animation, 3D and web games discovered by Paul Melero.'
 )
 
+const ogImage = computed(
+  () =>
+    new URL(activeCategory.value ? ogImages.collectionCategory(activeCategory.value) : ogImages.collections, APP_URL)
+      .href
+)
+
 useSeoMeta({
   title,
   description,
   ogTitle: title,
   ogDescription: description,
+  ogUrl: () => new URL(route.path, APP_URL).href,
+  ogType: 'website',
+  ogImage,
+  twitterTitle: title,
+  twitterDescription: description,
+  twitterImage: ogImage,
+  twitterCard: 'summary_large_image',
 })
 
 const { collections } = useCollections()

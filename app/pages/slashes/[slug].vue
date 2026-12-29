@@ -19,26 +19,35 @@
 
 <script lang="ts" setup>
 import { GSectionTitle } from '@graficos/g-section-title'
+import { ogImages } from '~/config/og'
 definePageMeta({
   layout: 'post',
 })
 
 const route = useRoute()
+const { APP_URL } = useRuntimeConfig().public
 
 // Page
 const { data: page } = await useAsyncData(`slash-${route.path}`, () =>
   queryCollection('slashes').where('path', '=', route.path).first()
 )
 
+const description = page.value?.description || 'Slash page of graficos.net.'
+const ogImage = new URL(ogImages.slash(String(route.params.slug)), APP_URL).href
+
 // Head - SEO
 useSeoMeta({
   title: page.value?.title,
   ogTitle: page.value?.title,
-  description: page.value?.description,
-  ogDescription: page.value?.description,
+  description,
+  ogDescription: description,
   ogUrl: route.fullPath,
   ogType: 'article',
   ogSiteName: 'graficos.net',
+  ogImage,
   twitterTitle: page.value?.title,
+  twitterDescription: description,
+  twitterImage: ogImage,
+  twitterCard: 'summary_large_image',
 })
 </script>
